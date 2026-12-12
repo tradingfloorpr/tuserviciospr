@@ -512,10 +512,232 @@ input[type=range].clock-range{height:52px}
   .loss-num{font-size:47px}
   .final h2{font-size:35px}
 }
+/* ============================================================
+   UI LAPTOP — pasada dedicada a pantallas grandes (≥901px).
+   El móvil no se toca: todo vive dentro de este bloque.
+   Objetivo: usar el ancho real de la laptop, llenar las
+   tarjetas-app, dar ritmo (zigzag), jerarquía y respuesta
+   al cursor en cada control.
+   ============================================================ */
+.side-nav{display:none}
+@media(min-width:901px){
+  html{scrollbar-color:#3a3a40 #000}
+  body{font-size:17px}
+  section.blk,.scene{scroll-margin-top:84px}
+
+  /* ---------- barra superior: cristal, nav en píldora, sección activa ---------- */
+  .top{padding:14px clamp(24px,3.5vw,52px);background:rgba(0,0,0,.72);transition:opacity .45s,transform .45s}
+  .brand{font-size:21px}
+  .brand small{font-size:9.5px}
+  .top nav{gap:2px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:5px}
+  .top nav a{font-size:14px;padding:9px 15px;transition:background .2s,color .2s}
+  .top nav a.on{background:rgba(232,38,28,.18);color:#ff8a7d}
+  .top nav a.cta{padding:11px 20px;margin-left:6px}
+  .top nav a.cta:hover{transform:translateY(-1px)}
+
+  /* ---------- entrada: teléfono protagonista, fondo con profundidad ---------- */
+  .journey{height:182vh}
+  .stage{background:radial-gradient(1100px 760px at calc(50% + var(--mx,0)*36px) calc(46% + var(--my,0)*24px),rgba(232,38,28,.2),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(232,38,28,.07),transparent 65%),radial-gradient(700px 500px at 88% 12%,rgba(255,255,255,.05),transparent 65%),#000}
+  .stage:before{content:"";position:absolute;inset:auto -10% -12% -10%;height:46%;background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:76px 76px;transform:perspective(900px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000 55%);-webkit-mask-image:linear-gradient(transparent,#000 55%);pointer-events:none}
+  .phone{width:min(520px,92vw,47dvh)}
+  .entry-copy h1{font-size:clamp(56px,6.4vw,96px)}
+  .entry-copy p{font-size:20px;max-width:56ch}
+  .chip{padding:9px 16px;font-size:12.5px}
+  .hint{bottom:26px}
+
+  /* ---------- escenas: ancho real, zigzag, tarjeta-app llena ---------- */
+  .inside{background:radial-gradient(1000px 640px at 85% 2%,rgba(232,38,28,.09),transparent 60%),radial-gradient(900px 700px at 8% 46%,rgba(232,38,28,.06),transparent 62%),radial-gradient(1000px 640px at 88% 92%,rgba(232,38,28,.08),transparent 60%),#000}
+  .scene{grid-template-columns:minmax(400px,560px) minmax(400px,472px);gap:clamp(48px,6vw,112px);max-width:1340px;margin-inline:auto;padding:96px clamp(32px,5vw,72px) 64px}
+  .scene:nth-child(even) .scene-copy{order:2}
+  .scene:nth-child(even) .visual{order:1}
+  .scene-copy h2{font-size:clamp(44px,4.6vw,68px);margin:20px 0}
+  .scene-copy p{font-size:18.5px;line-height:1.62;max-width:44ch}
+  .scene-copy .proof{margin-top:28px;gap:12px}
+  .visual{height:min(704px,84dvh);border-radius:46px;box-shadow:0 54px 110px rgba(0,0,0,.68),0 0 0 6px rgba(255,255,255,.06),0 0 90px rgba(232,38,28,.14)}
+  .app{padding:42px 34px 36px;display:flex;flex-direction:column}
+  .app h3{font-size:28px}
+  .app .sub{font-size:14.5px}
+  /* panel */
+  .dash-head .dash-ava{width:62px;height:62px;font-size:27px}
+  .dash-head b{font-size:22px}
+  .stat-grid{gap:13px;margin-top:30px}
+  .stat{padding:20px;border-radius:21px}
+  .stat b{font-size:35px}
+  .stat span{font-size:13.5px}
+  #app-dash .menu{margin-top:auto;gap:11px}
+  .menu-row{padding:17px 19px;border-radius:19px;transition:border-color .2s,background .2s,transform .2s}
+  .menu-row:hover{border-color:rgba(232,38,28,.55);background:rgba(232,38,28,.08);transform:translateX(4px)}
+  .menu-row .mt{width:46px;height:46px;border-radius:14px}
+  .menu-row b{font-size:16px}
+  .menu-row span{font-size:13.5px}
+  /* llamada */
+  #app-call{align-items:center}
+  .avatar{width:134px;height:134px;font-size:54px;margin:52px auto 20px}
+  #call-name{font-size:34px}
+  #call-state{font-size:16px}
+  .wave{height:64px;margin:26px 0 8px}
+  .call-btns{gap:42px;margin-top:30px}
+  .cbtn{width:80px;height:80px;transition:transform .18s,background .18s}
+  .cbtn:hover{transform:scale(1.07)}
+  .sofia-tag{margin-top:auto;max-width:340px;font-size:14px;padding:15px 17px}
+  /* conversación */
+  #app-chat .bubbles{margin-block:auto;gap:14px}
+  .bub{font-size:15.5px;padding:15px 18px;border-radius:22px}
+  /* calendario */
+  .cal-head b{font-size:24px}
+  .week{gap:8px;margin-top:24px}
+  .day{font-size:17px;border-radius:15px}
+  #app-cal .slots{margin-top:auto;gap:12px}
+  .slot{padding:18px;font-size:15.5px;border-radius:17px;transition:border-color .2s,transform .18s}
+  .slot:hover{border-color:rgba(255,255,255,.45);transform:translateY(-2px)}
+  .confirm{margin-top:16px;padding:17px 19px;font-size:15px}
+  /* resumen */
+  .doc-card{margin-top:26px;padding:24px;border-radius:24px}
+  .row{padding:15px 0;font-size:15px}
+  .row b{font-size:15px}
+  .row span{font-size:13.5px}
+  #app-doc .lines{margin-top:auto}
+  .line-dots i{height:40px;font-size:12px}
+  /* planes en la app */
+  #app-plan .plan-row:first-of-type{margin-top:auto}
+  .plan-row{margin-top:15px;padding:20px 22px;border-radius:20px;transition:border-color .2s,background .2s,transform .2s}
+  .plan-row:hover{border-color:rgba(255,255,255,.45)}
+  .plan-row b{font-size:17px}
+  .plan-row .price{font-size:24px}
+
+  /* ---------- secciones: más aire, titulares a escala de laptop ---------- */
+  section.blk{max-width:1300px;padding:104px clamp(32px,5vw,72px)}
+  section.blk h2{font-size:clamp(46px,4.8vw,70px);margin:18px auto}
+  .lead{font-size:18.5px;line-height:1.62}
+  .sec-k{font-size:11.5px}
+  .sim-tag{margin-top:18px}
+  .btn{padding:16px 26px;font-size:15.5px;border-radius:15px;transition:transform .18s,background .18s,box-shadow .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.45)}
+  .card{padding:38px;border-radius:28px}
+
+  /* llamada jugable */
+  .demo{margin-top:42px}
+  .demo-grid{grid-template-columns:1.02fr .98fr;gap:28px}
+  .choice{padding:15px 20px;font-size:15.5px;transition:border-color .2s,background .2s,transform .15s}
+  .choice:not(:disabled):hover{transform:translateY(-2px)}
+  .ring-stage{padding:38px 30px;border-radius:28px}
+  .ring-ava{width:104px;height:104px;font-size:43px}
+  #ring-state{font-size:23px}
+  .answer-btn{width:86px;height:86px}
+  .answer-btn:not(:disabled):hover{transform:scale(1.06)}
+  .transcript{min-height:150px}
+  .t-line{font-size:15px;padding:13px 17px}
+  .mini-cal{padding:20px;border-radius:22px}
+
+  /* hora pico */
+  .peak-btn{font-size:18px;padding:20px 38px;border-radius:19px}
+  .split{gap:22px;margin-top:36px}
+  .split-col{padding:30px;border-radius:27px}
+  .split-col h3{font-size:19px}
+  .split-col .sub2{font-size:14px}
+  .big-count{font-size:68px;margin:20px 0 6px}
+  .call-chips{gap:9px;margin-top:22px}
+  .call-chip{padding:13px 4px;font-size:12px;border-radius:13px}
+  .peak-verdict{margin-top:30px;font-size:27px}
+
+  /* reloj 24h */
+  .clock-panel{margin-top:42px;border-radius:32px}
+  .sky{padding:44px 40px 14px}
+  .sky .sun{width:64px;height:64px}
+  .clock-time{font-size:clamp(84px,8vw,118px)}
+  .clock-body{gap:30px;padding:32px 40px 38px}
+  .clock-events{min-height:230px}
+  .clock-ev{padding:14px 17px;font-size:15px;border-radius:16px}
+  .clock-now{padding:22px;border-radius:20px}
+  .clock-stats div{padding:16px}
+  .clock-stats b{font-size:30px}
+
+  /* calculadora: etiquetas legibles, sliders con pulgar propio */
+  .calc{gap:28px;margin-top:42px}
+  .card label{justify-content:space-between;font-size:16px}
+  .card label output{font-size:16px}
+  input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:44px;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--red),rgba(255,255,255,.16))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#f5f2ec;border:3px solid var(--red);box-shadow:0 6px 18px rgba(232,38,28,.5);transition:transform .15s}
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.16)}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#f5f2ec;border:3px solid var(--red)}
+  .loss-num{font-size:clamp(62px,6vw,88px)}
+  .vs{gap:22px;margin-top:28px}
+  .vs div{padding:26px;border-radius:22px;text-align:left;transition:border-color .25s,background .25s,transform .2s}
+  .vs div:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+  .vs b{font-size:18px}
+  .vs ul{font-size:15px}
+
+  /* crea tu Sofia */
+  .pers{gap:28px;margin-top:42px}
+  .field label{text-align:left}
+  .field input{text-align:left;font-size:16.5px;padding:16px 18px}
+  .seg{justify-content:flex-start}
+  .seg button{padding:12px 20px;transition:border-color .2s,background .2s,transform .15s}
+  .seg button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+  .preview-phone{padding:32px;border-radius:34px}
+  #greet-text{font-size:29px}
+  .activate-row{justify-content:flex-start}
+
+  /* planes */
+  .plans{gap:20px;margin-top:42px}
+  .plan{padding:34px 30px;border-radius:27px}
+  .plan h3{font-size:22px}
+  .plan .amt{font-size:52px;margin:22px 0 4px}
+  .plan .first{font-size:14px;line-height:1.55}
+  .plan.hot{box-shadow:0 34px 74px rgba(232,38,28,.32)}
+  .enterprise{margin-top:36px;font-size:16px}
+
+  /* preguntas: columna de lectura, pregunta a la izquierda */
+  #preguntas details{max-width:920px;margin-inline:auto}
+  summary{justify-content:space-between;text-align:left;font-size:18.5px;padding:26px 8px;transition:color .2s}
+  summary:hover{color:#ff8a7d}
+  details p{text-align:left;margin-inline:0;padding:0 8px 28px;font-size:16px;max-width:74ch}
+
+  /* cierre y pie */
+  .final{padding:140px 24px 128px}
+  .final h2{font-size:clamp(58px,6.8vw,98px)}
+  .final p{font-size:19px}
+  footer{flex-direction:row;justify-content:space-between;text-align:left;max-width:1300px;margin-inline:auto;padding:40px clamp(32px,5vw,72px) 48px;line-height:1.7}
+  footer a{transition:color .2s}
+  footer a:hover{color:#ff8a7d}
+
+  /* navegación lateral por puntos (solo laptops anchas) */
+  .side-nav{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .side-nav.show{opacity:1;pointer-events:auto}
+  .side-nav a{position:relative;width:11px;height:11px;min-height:0;border-radius:50%;border:2px solid rgba(255,255,255,.4);transition:background .25s,border-color .25s,transform .25s}
+  .side-nav a:hover{transform:scale(1.3);border-color:#fff}
+  .side-nav a.on{background:var(--red);border-color:var(--red);transform:scale(1.25)}
+  .side-nav a span{position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font:600 11px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:#f5f2ec;background:rgba(16,16,19,.92);border:1px solid var(--line);border-radius:99px;padding:6px 12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .side-nav a:hover span,.side-nav a:focus-visible span{opacity:1;transform:translateY(-50%)}
+}
+@media(min-width:901px) and (max-width:1179px){.side-nav{display:none}}
+@media(min-width:1600px){
+  section.blk{max-width:1400px}
+  .scene{max-width:1460px}
+  .scene-copy h2{font-size:72px}
+  section.blk h2{font-size:74px}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){
+  .top,.btn,.choice,.seg button,.menu-row,.slot,.vs div,.side-nav,.side-nav a,.side-nav a span{transition:none}
+  .btn:hover,.choice:not(:disabled):hover,.seg button:hover,.vs div:hover,.slot:hover,.cbtn:hover,.answer-btn:not(:disabled):hover{transform:none}
+}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
+<nav class="side-nav" id="side-nav" aria-label="Secciones">
+  <a href="#jugable" data-sec="jugable" aria-label="Llamada en vivo"><span>Llamada en vivo</span></a>
+  <a href="#hora-pico" data-sec="hora-pico" aria-label="Hora pico"><span>Hora pico</span></a>
+  <a href="#reloj" data-sec="reloj" aria-label="Reloj 24 horas"><span>Reloj 24h</span></a>
+  <a href="#perdida" data-sec="perdida" aria-label="Lo que pierdes"><span>Lo que pierdes</span></a>
+  <a href="#prueba" data-sec="prueba" aria-label="Crea tu Sofia"><span>Crea tu Sofia</span></a>
+  <a href="#planes" data-sec="planes" aria-label="Planes"><span>Planes</span></a>
+  <a href="#preguntas" data-sec="preguntas" aria-label="Preguntas"><span>Preguntas</span></a>
+</nav>
 <header class="top hide" id="topbar">
   <a class="brand" href="#inicio"><span>Servicios <b>PR</b><small>RECEPCIONISTA CON IA</small></span></a>
   <nav>
@@ -950,7 +1172,9 @@ for(var li=1;li<=10;li++){var d=document.createElement("i");d.textContent=li;$("
    mientras escroleas. Nada queda oculto esperando: no hay huecos. */
 var journey=$(".journey"),phoneZoom=$("#phoneZoom"),entryCopy=$("#entryCopy"),topbar=$("#topbar"),sprApp=$("#sprApp");
 var scenes=$$(".scene"),mouseX=0,mouseY=0,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-addEventListener("pointermove",function(e){mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2});
+addEventListener("pointermove",function(e){mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2;
+  document.documentElement.style.setProperty("--mx",mouseX.toFixed(3));
+  document.documentElement.style.setProperty("--my",mouseY.toFixed(3));});
 var callStart=null,slotBooked=null,counted=false,countAnim=null,greetDone=false;
 
 var _lastY=-1,_lastMX=99,_frame=0;
@@ -1036,8 +1260,11 @@ function render(){
   if(!RM){if(!_fx||!_fx.length)_fx=$$("[data-fx]");_fx.forEach(function(el){
     var r=el.getBoundingClientRect();
     var entry=smooth(clamp((vh*.97-r.top)/(vh*.55)-(parseFloat(el.dataset.fx)||0),0,1));
-    el.style.opacity=(mobile?.5+.5*entry:.25+.75*entry).toFixed(3);
-    el.style.transform="translateY("+((1-entry)*(mobile?30:54)).toFixed(1)+"px) scale("+(.97+.03*entry).toFixed(3)+") rotate("+((1-entry)*(parseFloat(el.dataset.rot)||0)).toFixed(2)+"deg)";
+    if(entry>=.999){ /* ya entró: se suelta el transform para que el hover de laptop funcione */
+      if(el.style.transform){el.style.removeProperty("transform");el.style.removeProperty("opacity")}}
+    else{
+      el.style.opacity=(mobile?.5+.5*entry:.35+.65*entry).toFixed(3);
+      el.style.transform="translateY("+((1-entry)*(mobile?30:54)).toFixed(1)+"px) scale("+(.97+.03*entry).toFixed(3)+") rotate("+((1-entry)*(parseFloat(el.dataset.rot)||0)).toFixed(2)+"deg)";}
   });}
 
   /* la pérdida se cuenta sola la primera vez que llegas */
@@ -1391,6 +1618,27 @@ addEventListener("scroll",function(){
   if(!ctaTick){ctaTick=true;requestAnimationFrame(updateStickyCta)}},{passive:true});
 addEventListener("resize",updateStickyCta);
 updateStickyCta();
+
+/* ============ LAPTOP: sección activa en la barra y puntos laterales ============ */
+(function(){
+  var sideNav=$("#side-nav"),dots=$$("#side-nav a"),navLinks=$$(".top nav a:not(.cta)");
+  var ids=dots.map(function(d){return d.dataset.sec});
+  function mark(id){
+    dots.forEach(function(d){d.classList.toggle("on",d.dataset.sec===id)});
+    navLinks.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id)});}
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting)mark(en.target.id)});},
+      {rootMargin:"-42% 0px -52% 0px"});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});}
+  var tick=false;
+  function toggleSide(){tick=false;
+    sideNav.classList.toggle("show",
+      scrollY>journey.offsetTop+journey.offsetHeight-innerHeight-6);}
+  addEventListener("scroll",function(){
+    if(!tick){tick=true;requestAnimationFrame(toggleSide)}},{passive:true});
+  toggleSide();
+})();
 </script>
 </body>
 </html>
