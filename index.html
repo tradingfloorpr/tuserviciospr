@@ -366,6 +366,152 @@ input[type=range].clock-range{height:52px}
  html{scroll-behavior:auto}
 }
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ============================================================
+   UI MÓVIL — pasada dedicada a celular (≤900px).
+   La vista de laptop no se toca: todo vive dentro de este bloque.
+   ============================================================ */
+@media(max-width:900px){
+  html{-webkit-text-size-adjust:100%}
+  body{-webkit-tap-highlight-color:transparent}
+  button,a,summary,input,select{touch-action:manipulation}
+  section.blk,.scene{scroll-margin-top:66px}
+
+  /* barra superior: compacta, objetivo táctil cómodo */
+  .top{padding:10px 14px;gap:10px;transition:opacity .45s,transform .45s}
+  .brand{font-size:17px;min-height:44px}
+  .top nav a.cta{padding:12px 17px;font-size:14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+
+  /* entrada: menos scroll muerto antes del contenido */
+  .journey{height:165dvh}
+  .entry-copy{padding:20px 22px}
+  .entry-copy h1{font-size:39px;margin:14px 0 12px}
+  .entry-copy p{font-size:15px;line-height:1.55}
+  .entry-copy .kicker{font-size:10px;letter-spacing:.2em}
+  .entry-copy .proof{margin-top:18px;gap:8px}
+  .chip{padding:7px 12px;font-size:11.5px}
+  .hint{bottom:max(14px,env(safe-area-inset-bottom,0px))}
+
+  /* escenas: la tarjeta-app crece con su contenido, nada se recorta */
+  .scene{gap:18px;padding:52px 16px 40px}
+  .scene-copy h2{font-size:30px;line-height:1.04}
+  .scene-copy p{font-size:14.5px;line-height:1.55;max-width:38ch}
+  .kicker{font-size:10px;letter-spacing:.2em}
+  .visual{height:auto;width:100%;max-width:420px;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.06)}
+  .app{position:relative;inset:auto;padding:24px 20px 22px}
+  .menu-row{min-height:52px}
+  .slot{min-height:56px}
+  .stamp{bottom:64px}
+
+  /* secciones generales */
+  section.blk{padding:46px 16px}
+  section.blk h2{font-size:32px;line-height:1.04;margin:12px auto}
+  .lead{font-size:15.5px;line-height:1.58}
+  .sec-k{font-size:10.5px;letter-spacing:.22em}
+  .sim-tag{font-size:10px;letter-spacing:.16em;line-height:1.5;margin-top:12px}
+  .card{padding:20px;border-radius:22px}
+  .btn{justify-content:center;min-height:52px;padding:15px 20px}
+
+  /* llamada jugable */
+  .demo{margin-top:24px}
+  .demo-grid{gap:16px}
+  .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .choice{min-height:52px;padding:13px 12px;font-size:14.5px;text-align:center}
+  .choice-row .choice:last-child{grid-column:1/-1}
+  .phrase{text-align:left;font-size:14.5px;padding:14px 16px;min-height:52px}
+  .step-k{margin:18px 0 10px;font-size:10.5px;letter-spacing:.18em}
+  .ring-stage{padding:26px 18px 22px;border-radius:22px}
+  .ring-ava{width:84px;height:84px;font-size:35px}
+  #ring-state{font-size:20px;line-height:1.25}
+  .transcript{min-height:0;margin-top:14px}
+  .t-line{max-width:92%;font-size:14.5px}
+  .mini-cal{margin-top:14px;padding:15px;border-radius:18px}
+  .cal-drop{font-size:14.5px}
+
+  /* hora pico: comparación legible en dos columnas estrechas */
+  .peak-btn{width:100%;font-size:16px;padding:17px 18px}
+  .split{gap:10px;margin-top:20px}
+  .split-col{padding:16px 13px;border-radius:20px}
+  .split-col h3{font-size:15.5px;line-height:1.25}
+  .split-col .sub2{font-size:12px;line-height:1.45}
+  .big-count{font-size:36px;margin:13px 0 3px;white-space:nowrap}
+  .big-count small{display:block;font-size:12.5px;margin-top:3px}
+  .call-chips{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:13px}
+  .call-chip{padding:8px 0;font-size:10.5px;border-radius:9px}
+  .peak-verdict{font-size:18px;margin-top:18px}
+
+  /* reloj 24h */
+  .clock-panel{margin-top:24px;border-radius:24px}
+  .sky{padding:28px 20px 8px}
+  .sky .sun{width:46px;height:46px}
+  .clock-time{font-size:54px}
+  .clock-phase{font-size:10.5px;letter-spacing:.2em;line-height:1.6}
+  .clock-body{gap:18px;padding:20px 18px 22px}
+  .clock-stats{gap:8px}
+  .clock-stats div{padding:11px 7px;border-radius:14px}
+  .clock-stats b{font-size:22px}
+  .clock-stats span{font-size:11px}
+  .clock-now{padding:16px}
+  .clock-events{min-height:0}
+  .clock-ev{flex-wrap:wrap;row-gap:5px;padding:12px 14px;font-size:14px}
+  .clock-ev>span:not(.tag){flex:1 1 100%;order:3}
+  .clock-ev .tag{order:2}
+
+  /* calculadora */
+  .calc{gap:16px;margin-top:24px}
+  .card label{flex-direction:column;gap:3px;font-size:15px;line-height:1.4}
+  .card label output{font-size:17px}
+  input[type=range]{height:46px}
+  .loss-num{font-size:54px}
+  .tick-line{font-size:14.5px;padding:13px 15px}
+  .reco{padding:16px}
+  .reco b{font-size:20px}
+  .reco .btn,.loss-card>.btn{width:100%}
+  .vs{gap:12px;margin-top:16px}
+  .vs div{padding:17px;text-align:left}
+  .vs ul{font-size:14px}
+
+  /* crea tu Sofia */
+  .pers{gap:16px;margin-top:24px}
+  .seg{gap:8px}
+  .seg button{flex:1 1 30%;min-height:50px;padding:12px 8px;font-size:14px}
+  .field input{min-height:54px}
+  .preview-phone{padding:20px;border-radius:24px}
+  #greet-text{font-size:20px;min-height:0;margin:20px 0 14px}
+  .activate-row{gap:10px}
+  .activate-row .btn{flex:1 1 100%}
+
+  /* planes */
+  .plans{gap:14px;margin-top:24px}
+  .plan{padding:24px 20px;border-radius:22px}
+  .plan .amt{font-size:42px}
+  .plan a{width:100%}
+  .enterprise{font-size:15px}
+  .enterprise a{min-height:44px;align-items:center}
+
+  /* preguntas y cierre */
+  summary{font-size:16.5px;padding:19px 2px;min-height:58px;line-height:1.35}
+  details p{font-size:15px;padding-bottom:20px}
+  .final{padding:58px 18px 64px}
+  .final h2{font-size:39px}
+  .final p{font-size:15.5px}
+  .final .btn{flex:1 1 100%;max-width:360px}
+  footer{padding:30px 18px 40px;line-height:1.9}
+  footer a{display:inline-block;padding:7px 3px}
+
+  /* CTA fijo: más bajo, sin tapar de más */
+  .sticky-cta{left:14px;right:14px}
+  .sticky-cta a{font-size:15.5px;padding:16px 18px;margin-bottom:12px;border-radius:16px;min-height:54px}
+}
+@media(max-width:380px){
+  .entry-copy h1{font-size:35px}
+  .scene-copy h2{font-size:27px}
+  section.blk h2{font-size:29px}
+  .clock-time{font-size:47px}
+  .split-col{padding:14px 11px}
+  .big-count{font-size:31px}
+  .loss-num{font-size:47px}
+  .final h2{font-size:35px}
+}
 </style>
 </head>
 <body>
@@ -838,7 +984,7 @@ function render(){
   topbar.classList.toggle("hide",scrollY<journey.offsetTop+journey.offsetHeight-vh-6);
 
   /* escenas en flujo: movimiento continuo durante todo su paso */
-  var amp=mobile?.45:1,qs=[];
+  var amp=mobile?.25:1,qs=[];
   scenes.forEach(function(sc){
     var r=sc.getBoundingClientRect();
     var q=clamp((vh-r.top)/(r.height+vh),0,1);qs.push(q);
@@ -890,8 +1036,8 @@ function render(){
   if(!RM){if(!_fx||!_fx.length)_fx=$$("[data-fx]");_fx.forEach(function(el){
     var r=el.getBoundingClientRect();
     var entry=smooth(clamp((vh*.97-r.top)/(vh*.55)-(parseFloat(el.dataset.fx)||0),0,1));
-    el.style.opacity=(.25+.75*entry).toFixed(3);
-    el.style.transform="translateY("+((1-entry)*54).toFixed(1)+"px) scale("+(.97+.03*entry).toFixed(3)+") rotate("+((1-entry)*(parseFloat(el.dataset.rot)||0)).toFixed(2)+"deg)";
+    el.style.opacity=(mobile?.5+.5*entry:.25+.75*entry).toFixed(3);
+    el.style.transform="translateY("+((1-entry)*(mobile?30:54)).toFixed(1)+"px) scale("+(.97+.03*entry).toFixed(3)+") rotate("+((1-entry)*(parseFloat(el.dataset.rot)||0)).toFixed(2)+"deg)";
   });}
 
   /* la pérdida se cuenta sola la primera vez que llegas */
@@ -1230,7 +1376,10 @@ function updateStickyCta(){
   var journeyEnd=journey.offsetTop+journey.offsetHeight;
   var planes=$("#planes").getBoundingClientRect();
   var inPlanes=planes.top<vh*.55&&planes.bottom>vh*.35;
-  if(scrollY<journeyEnd-vh*.65||inPlanes){bar.classList.add("hide");return}
+  /* en celular el CTA fijo no tapa la entrada ni las escenas de la app:
+     aparece recién en la llamada jugable y se retira en el cierre */
+  var jug=$("#jugable").getBoundingClientRect(),fin=$(".final").getBoundingClientRect();
+  if(scrollY<journeyEnd-vh*.65||inPlanes||jug.top>vh*.6||fin.top<vh*.78){bar.classList.add("hide");return}
   bar.classList.remove("hide");
   var current=CTA_MAP[CTA_MAP.length-1];
   CTA_MAP.forEach(function(m){var el=document.getElementById(m[0]);
