@@ -1394,7 +1394,7 @@ input[type=range].clock-range{height:52px}
       <div class="preview-sample" id="preview-sample"></div>
       <p style="color:#a7a29a;font-size:13.5px;margin-top:16px" id="greet-note">Simulación. En tu línea real, Sofia responde con tu información exacta y agenda en tu calendario.</p>
       <div class="activate-row">
-        <a class="btn btn-red" id="btn-activate" href="mailto:tuserviciospr@gmail.com?subject=Quiero%20activar%20mi%20Sofia">Activar mi Sofia con estos datos →</a>
+        <a class="btn btn-red" id="btn-activate" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Quiero%20activar%20mi%20Sofia" target="_blank" rel="noopener">Activar mi Sofia con estos datos →</a>
         <a class="btn btn-ghost" id="btn-activate-plan" href="#planes">Ver mi plan</a>
       </div>
     </div>
@@ -1407,7 +1407,7 @@ input[type=range].clock-range{height:52px}
   <h2>Elige por volumen. <em>Sin sorpresas.</em></h2>
   <p class="lead">Todos los planes incluyen la misma recepcionista profesional 24/7 en español e inglés, hasta 10 llamadas simultáneas y resumen de cada llamada. El primer pago incluye la configuración inicial de $500 (una sola vez); desde el segundo mes pagas solo tu mensualidad. Pago seguro con Stripe.</p>
   <div class="plans" id="plan-grid"></div>
-  <p class="enterprise">¿5,000+ llamadas al mes o varias localidades?<a href="mailto:tuserviciospr@gmail.com?subject=Cotizaci%C3%B3n%20plan%20Empresarial">Pide la cotización Empresarial →</a></p>
+  <p class="enterprise">¿5,000+ llamadas al mes o varias localidades?<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Cotizaci%C3%B3n%20plan%20Empresarial" target="_blank" rel="noopener">Pide la cotización Empresarial →</a></p>
 </section>
 
 <!-- ============ FAQ ============ -->
@@ -1429,12 +1429,12 @@ input[type=range].clock-range{height:52px}
   <p>Activa tu recepcionista hoy y que ninguna llamada de tu negocio se quede sin contestar — ni de noche, ni en hora pico, ni en feriado.</p>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
     <a class="btn btn-red" href="#planes">Activar mi recepcionista</a>
-    <a class="btn btn-ghost" href="mailto:tuserviciospr@gmail.com?subject=Quiero%20mi%20recepcionista%20con%20IA">tuserviciospr@gmail.com</a>
+    <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Quiero%20mi%20recepcionista%20con%20IA" target="_blank" rel="noopener">tuserviciospr@gmail.com</a>
   </div>
 </div>
 <footer>
   <span><b style="color:var(--ink)">Servicios PR</b> · Recepcionista con IA para negocios en Puerto Rico</span>
-  <span><a href="#jugable">Llamada en vivo</a> · <a href="#hora-pico">Hora pico</a> · <a href="#reloj">Reloj 24h</a> · <a href="#perdida">Lo que pierdes</a> · <a href="#prueba">Crea tu Sofia</a> · <a href="#planes">Planes</a> · <a href="mailto:tuserviciospr@gmail.com">tuserviciospr@gmail.com</a></span>
+  <span><a href="#jugable">Llamada en vivo</a> · <a href="#hora-pico">Hora pico</a> · <a href="#reloj">Reloj 24h</a> · <a href="#perdida">Lo que pierdes</a> · <a href="#prueba">Crea tu Sofia</a> · <a href="#planes">Planes</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a></span>
 </footer>
 
 <div class="sticky-cta hide" id="sticky-cta"><a id="sticky-cta-link" href="#planes">Activar mi recepcionista →</a></div>
@@ -1886,7 +1886,7 @@ function updateActivate(){
     "\nLlamadas aproximadas al mes: "+(+$("#r-total").value)+
     "\nPlan recomendado: "+r.plan.n+" ($"+r.plan.p.toLocaleString("en-US")+"/mes)\n\n"+
     "Quedo atento(a) para la configuración.";
-  $("#btn-activate").href="mailto:tuserviciospr@gmail.com?subject="+
+  $("#btn-activate").href="https://mail.google.com/mail/?view=cm&fs=1&to=tuserviciospr@gmail.com&su="+
     encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   var bp=$("#btn-activate-plan");
   bp.href=r.plan.url;bp.target="_blank";bp.rel="noopener";
@@ -1948,6 +1948,45 @@ updateStickyCta();
     if(!tick){tick=true;requestAnimationFrame(toggleSide)}},{passive:true});
   toggleSide();
 })();
+
+/* ============ CONTACTO: abrir la app de Gmail (no la app de correo) ============
+   En el celular se intenta primero la app de Gmail; si no está instalada,
+   se abre Gmail en el navegador. En computadora, Gmail web en pestaña nueva. */
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a[href]"):null;
+  if(!a)return;
+  var href=a.href||"";
+  if(href.indexOf("https://mail.google.com/mail/")!==0)return;
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||
+    (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/i.test(ua);
+  if(!isIOS&&!isAndroid)return; /* computadora: Gmail web (pestaña nueva) */
+  e.preventDefault();
+  var q={};
+  href.split("?")[1].split("&").forEach(function(part){
+    var i=part.indexOf("=");if(i>0)q[part.slice(0,i)]=decodeURIComponent(part.slice(i+1).replace(/\+/g," "));});
+  var to=q.to||"tuserviciospr@gmail.com",su=q.su||q.subject||"",body=q.body||"";
+  if(isIOS){
+    var opened=false;
+    var onHide=function(){opened=true;};
+    document.addEventListener("visibilitychange",onHide);
+    addEventListener("pagehide",onHide);
+    location.href="googlegmail:///co?to="+encodeURIComponent(to)+
+      (su?"&subject="+encodeURIComponent(su):"")+
+      (body?"&body="+encodeURIComponent(body):"");
+    setTimeout(function(){
+      document.removeEventListener("visibilitychange",onHide);
+      removeEventListener("pagehide",onHide);
+      if(!opened&&!document.hidden)location.href=href; /* sin la app: Gmail web */
+    },1400);
+  }else{
+    location.href="intent:mailto:"+encodeURIComponent(to)+
+      "?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(body)+
+      "#Intent;scheme=mailto;package=com.google.android.gm;"+
+      "S.browser_fallback_url="+encodeURIComponent(href)+";end";
+  }
+});
 </script>
 </body>
 </html>
