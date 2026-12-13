@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/img/logo-spr.png">
-<title>Servicios PR — Asegura todas las llamadas de tu negocio</title>
-<meta name="description" content="Recepcionista con IA 24/7 en español e inglés. Hasta 10 llamadas simultáneas, agenda citas y documenta cada llamada. Tu negocio nunca se queda en silencio.">
-<meta property="og:title" content="Servicios PR — Tu negocio nunca se queda en silencio">
-<meta property="og:description" content="Sofia contesta todas las llamadas de tu negocio, 24/7, en español e inglés. Hasta 10 llamadas simultáneas, citas agendadas y resumen al instante.">
+<title>Servicios PR | Recepcionista con IA 24/7 para negocios</title>
+<meta name="description" content="Sofia contesta las llamadas de tu negocio 24/7 en español e inglés, agenda citas y envía el resumen de cada llamada. Hasta 10 llamadas simultáneas. Planes desde $440/mes.">
+<meta property="og:title" content="Servicios PR — Recepcionista con IA 24/7">
+<meta property="og:description" content="Contesta, agenda y documenta cada llamada. Español e inglés, hasta 10 llamadas simultáneas y planes desde $440/mes.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tuserviciospr.com/assets/img/logo-spr.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1034,26 +1034,107 @@ input[type=range].clock-range{height:52px}
   .top,.btn,.choice,.seg button,.menu-row,.slot,.vs div,.side-nav,.side-nav a,.side-nav a span{transition:none}
   .btn:hover,.choice:not(:disabled):hover,.seg button:hover,.vs div:hover,.slot:hover,.cbtn:hover,.answer-btn:not(:disabled):hover{transform:none}
 }
+/* ============================================================
+   CAPA PROFESIONAL — información directa, jerarquía sobria y
+   lectura rápida. Mantiene la marca negra/roja y las demos,
+   pero reduce el ruido visual y ordena cada decisión.
+   ============================================================ */
+:root{--panel:#0d0d10;--panel-2:#121216;--mut:#b8b2a8;--line:rgba(255,255,255,.13)}
+body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.skip-link{position:fixed;z-index:100;left:16px;top:-80px;background:#f5f2ec;color:#000;font-weight:900;text-decoration:none;border-radius:12px;padding:13px 17px;transition:top .2s}
+.skip-link:focus{top:14px}
+.kicker,.sec-k{letter-spacing:.24em}
+.lead{color:#d8d3ca}
+.btn{border-radius:13px;min-height:52px;box-shadow:none}
+.btn-red{box-shadow:0 12px 30px rgba(232,38,28,.28)}
+.btn-ghost{background:rgba(255,255,255,.035)}
+.card,.split-col,.clock-panel,.ring-stage,.preview-phone,.mini-cal{border-color:var(--line);box-shadow:0 22px 54px rgba(0,0,0,.42)}
+.card,.split-col,.preview-phone{border-radius:22px}
+.choice,.seg button{border-radius:12px}
+.sim-tag{letter-spacing:.18em}
+.plan{border-radius:21px;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.plan:hover{transform:translateY(-3px)}
+.plan.hot{box-shadow:0 24px 58px rgba(232,38,28,.22)}
+.per-call{display:inline-block;margin:8px auto 0;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.045);border-radius:99px;padding:7px 12px;color:#e8e3da;font:600 12px 'IBM Plex Mono';letter-spacing:.02em}
+.plan.hot .per-call{border-color:rgba(255,138,125,.45);background:rgba(232,38,28,.12)}
+.include-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 18px;margin:28px auto 0;max-width:980px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:18px;padding:16px 20px;color:#d8d3ca;font-size:14.5px;line-height:1.5}
+.include-strip b{color:#fff}
+.include-strip span:before{content:"✓";color:var(--red2);font-weight:900;margin-right:7px}
+.formula-note{margin-top:8px;color:#a7a29a;font-size:13.5px;line-height:1.55;text-align:center}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;text-align:left}
+.fact-card{border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:21px;padding:23px;min-height:218px}
+.fact-card small{display:block;font:600 10.5px 'IBM Plex Mono';letter-spacing:.2em;text-transform:uppercase;color:#ff8a7d}
+.fact-card b{display:block;font-size:27px;line-height:1.08;letter-spacing:-.025em;margin:13px 0 10px}
+.fact-card p{color:#cfc9be;font-size:14.5px;line-height:1.58}
+.process{margin-top:16px;border:1px solid rgba(232,38,28,.42);background:linear-gradient(150deg,rgba(232,38,28,.12),rgba(255,255,255,.025) 55%);border-radius:23px;padding:26px;text-align:left}
+.process-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.process-head h3{font-size:25px;letter-spacing:-.02em}
+.process-head p{color:#cfc9be;line-height:1.55;max-width:48ch}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.process-step{border:1px solid var(--line);background:rgba(0,0,0,.34);border-radius:18px;padding:20px}
+.process-step i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:900;margin-bottom:14px}
+.process-step b{display:block;font-size:17px;margin-bottom:7px}
+.process-step p{color:#cfc9be;font-size:14.5px;line-height:1.58}
+.summary-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.summary-note{margin-top:16px;color:#a7a29a;font-size:13.5px;line-height:1.55}
+.menu-row[role="button"],.slot[role="button"]{width:100%;font:inherit;text-align:left}
+.menu-row[data-rise]{opacity:1;transform:none}
+.menu-row:focus-visible,.slot:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.stamp{right:10px;font-size:13px;letter-spacing:.1em;padding:6px 10px}
+@media(min-width:901px) and (max-width:1180px){
+  .top{padding-inline:20px}
+  .top nav a{padding:8px 10px;font-size:13px}
+  .top nav a[href="#hora-pico"],.top nav a[href="#prueba"],.top nav a[href="#preguntas"]{display:none}
+}
+@media(max-width:980px){
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr}
+  .process-head{display:block}
+  .process-head p{margin-top:8px}
+}
+@media(max-width:900px){
+  .summary-grid{gap:10px;margin-top:26px}
+  .fact-card{min-height:0;padding:18px 16px;border-radius:18px}
+  .fact-card b{font-size:22px;margin:10px 0 8px}
+  .fact-card p{font-size:13.5px;line-height:1.52}
+  .process{padding:20px 16px;border-radius:20px}
+  .process-head h3{font-size:22px}
+  .process-step{padding:17px}
+  .summary-actions .btn{flex:1 1 100%}
+  .include-strip{justify-content:flex-start;text-align:left;padding:16px;gap:8px 14px}
+  .include-strip span{flex:1 1 42%}
+}
+@media(max-width:430px){
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .fact-card{padding:16px 14px}
+  .fact-card small{font-size:9.5px;letter-spacing:.15em}
+  .fact-card b{font-size:20px}
+  .include-strip span{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}.plan:hover{transform:none}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#resumen">Saltar al resumen del servicio</a>
 <div class="progress" id="progress"></div>
 <nav class="side-nav" id="side-nav" aria-label="Secciones">
-  <a href="#jugable" data-sec="jugable" aria-label="Llamada en vivo"><span>Llamada en vivo</span></a>
-  <a href="#hora-pico" data-sec="hora-pico" aria-label="Hora pico"><span>Hora pico</span></a>
-  <a href="#reloj" data-sec="reloj" aria-label="Reloj 24 horas"><span>Reloj 24h</span></a>
-  <a href="#perdida" data-sec="perdida" aria-label="Lo que pierdes"><span>Lo que pierdes</span></a>
-  <a href="#prueba" data-sec="prueba" aria-label="Crea tu Sofia"><span>Crea tu Sofia</span></a>
-  <a href="#planes" data-sec="planes" aria-label="Planes"><span>Planes</span></a>
-  <a href="#preguntas" data-sec="preguntas" aria-label="Preguntas"><span>Preguntas</span></a>
+  <a href="#resumen" data-sec="resumen" aria-label="Resumen del servicio"><span>Resumen</span></a>
+  <a href="#jugable" data-sec="jugable" aria-label="Demostración interactiva"><span>Demostración</span></a>
+  <a href="#hora-pico" data-sec="hora-pico" aria-label="Capacidad de llamadas"><span>10 llamadas</span></a>
+  <a href="#reloj" data-sec="reloj" aria-label="Cobertura 24 horas"><span>Cobertura 24/7</span></a>
+  <a href="#perdida" data-sec="perdida" aria-label="Calculadora de llamadas perdidas"><span>Calculadora</span></a>
+  <a href="#prueba" data-sec="prueba" aria-label="Personalizar a Sofia"><span>Personalizar</span></a>
+  <a href="#planes" data-sec="planes" aria-label="Planes y precios"><span>Planes</span></a>
+  <a href="#preguntas" data-sec="preguntas" aria-label="Preguntas frecuentes"><span>Preguntas</span></a>
 </nav>
 <header class="top hide" id="topbar">
-  <a class="brand" href="#inicio"><span>Servicios <b>PR</b><small>RECEPCIONISTA CON IA</small></span></a>
+  <a class="brand" href="#inicio"><span>Servicios <b>PR</b><small>RECEPCIONISTA CON IA 24/7</small></span></a>
   <nav>
-    <a href="#jugable">Llamada en vivo</a><a href="#hora-pico">Hora pico</a><a href="#perdida">Lo que pierdes</a><a href="#prueba">Crea tu Sofia</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a>
-    <a class="cta" href="#planes">Empezar ahora</a>
+    <a href="#resumen">Resumen</a><a href="#jugable">Demostración</a><a href="#hora-pico">Capacidad</a><a href="#perdida">Calculadora</a><a href="#prueba">Personalizar</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a>
+    <a class="cta" href="#planes">Ver planes</a>
   </nav>
 </header>
+<main>
 
 <!-- ============ EL VIAJE: teléfono → app ServiciosPR → adentro ============ -->
 <div class="journey" id="inicio">
@@ -1063,12 +1144,12 @@ input[type=range].clock-range{height:52px}
     <div class="layer-phone">
       <div id="phoneZoom">
         <div class="phone">
-          <img class="frame" src="assets/img/iphone.png" alt="iPhone 17 Pro de frente">
+          <img class="frame" src="assets/img/iphone.png" width="252" height="507" fetchpriority="high" alt="Teléfono con la aplicación de Servicios PR">
           <div class="screen">
             <div class="island"><i></i></div>
 
             <div class="spr-app" id="sprApp">
-              <img src="assets/img/logo-spr.png" alt="App de Servicios PR">
+              <img src="assets/img/logo-spr.png" width="256" height="256" fetchpriority="high" alt="Aplicación de Servicios PR">
             </div>
 
           </div>
@@ -1079,10 +1160,10 @@ input[type=range].clock-range{height:52px}
     <div class="entry-copy" id="entryCopy">
       <div class="kicker">Recepcionista con IA · Puerto Rico</div>
       <h1>Asegura <em>todas</em> las llamadas de tu negocio</h1>
-      <p>Ya estás adentro. Sigue deslizando y mira, escena por escena, cómo cada llamada se contesta, se agenda y queda documentada.</p>
-      <div class="proof"><span class="chip"><b>●</b> En línea 24/7</span><span class="chip">10 llamadas simultáneas</span><span class="chip">Sigue deslizando ↓</span></div>
+      <p>Sofia contesta 24/7 en español e inglés, agenda citas y te envía el resumen de cada llamada. Hasta 10 llamadas simultáneas, sin señal de ocupado.</p>
+      <div class="proof"><span class="chip"><b>24/7</b> cobertura</span><span class="chip"><b>10</b> llamadas simultáneas</span><span class="chip"><b>ES · EN</b></span><span class="chip">Desde <b>$440/mes</b></span></div>
       <div class="wave" id="wave3" style="margin:30px 0 8px"></div>
-      <p style="font:600 11px 'IBM Plex Mono';letter-spacing:.28em;color:#ff8a7d">SOFIA ESTÁ CONTESTANDO AHORA · 0 PERDIDAS</p>
+      <p style="font:600 11px 'IBM Plex Mono';letter-spacing:.28em;color:#ff8a7d">DESLIZA PARA VER CÓMO FUNCIONA</p>
     </div>
     <div class="hint" id="hint" aria-hidden="true"><div class="chev"></div></div>
   </div>
@@ -1094,24 +1175,24 @@ input[type=range].clock-range{height:52px}
       <!-- 1 · PANEL -->
       <div class="scene" data-scene="0">
         <div class="scene-copy">
-          <div class="kicker">Adentro de la app · Tu panel</div>
-          <h2>Tu recepción, <em>trabajando</em> ahora mismo</h2>
-          <p>Esto es lo que hay adentro: tu recepcionista atendiendo, cada llamada registrada y tu calendario llenándose solo. Toca cualquier fila o sigue deslizando y míralo pasar, escena por escena.</p>
-          <div class="proof"><span class="chip"><b>●</b> Atendiendo ahora</span><span class="chip">Sin tocar el teléfono</span></div>
+          <div class="kicker">El servicio, de un vistazo</div>
+          <h2>Contesta. Agenda. <em>Documenta.</em></h2>
+          <p>Sofia atiende a tus clientes con la información de tu negocio, agenda la cita durante la llamada y te entrega el resumen al terminar. Sin que tengas que tocar el teléfono.</p>
+          <div class="proof"><span class="chip">Cobertura 24/7</span><span class="chip">Español e inglés</span><span class="chip">Resumen de cada llamada</span></div>
         </div>
         <div class="visual"><div class="app" id="app-dash">
-          <div class="dash-head"><span class="dash-ava">S</span><div><b>Servicios PR</b><span>● Sofia está en línea</span></div></div>
+          <div class="dash-head"><span class="dash-ava">S</span><div><b>Servicios PR</b><span>● Sofia disponible 24/7</span></div></div>
           <div class="stat-grid">
             <div class="stat" data-rise><b>24<i>/7</i></b><span>Todos los días, a toda hora</span></div>
             <div class="stat" data-rise><b>10</b><span>Llamadas simultáneas, sin ocupado</span></div>
             <div class="stat" data-rise><b>ES<i>·</i>EN</b><span>Español e inglés, sin mezclar</span></div>
-            <div class="stat" data-rise><b>0</b><span>Llamadas perdidas hoy</span></div>
+            <div class="stat" data-rise><b>✓</b><span>Resumen de cada llamada</span></div>
           </div>
           <div class="menu">
-            <div class="menu-row" data-rise><span class="mt t-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><b>Llamada entrante</b><span>Sofia contesta al primer timbre</span></div><span class="go">›</span></div>
-            <div class="menu-row" data-rise><span class="mt t-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><b>Conversación</b><span>Con tu información exacta</span></div><span class="go">›</span></div>
-            <div class="menu-row" data-rise><span class="mt t-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div><b>Calendario</b><span>La cita se agenda sola</span></div><span class="go">›</span></div>
-            <div class="menu-row" data-rise><span class="mt t-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><b>Resumen</b><span>Documentado al instante</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><b>Llamada entrante</b><span>Respuesta inmediata, 24/7</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><b>Conversación</b><span>Con tu información exacta</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div><b>Calendario</b><span>Agenda durante la llamada</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><b>Resumen</b><span>Resumen al terminar</span></div><span class="go">›</span></div>
           </div>
         </div></div>
       </div>
@@ -1119,35 +1200,35 @@ input[type=range].clock-range{height:52px}
       <!-- 2 · LLAMADA -->
       <div class="scene" data-scene="1">
         <div class="scene-copy">
-          <div class="kicker">01 · La llamada entra</div>
-          <h2>Suena. Y alguien <em>siempre</em> contesta.</h2>
-          <p>10 de la mañana o 10 de la noche, ocupado o en pleno trabajo: Sofia contesta al primer timbre saludando con el nombre de tu negocio. La llamada que antes se perdía, ahora entra.</p>
-          <div class="proof"><span class="chip">Respuesta al instante</span><span class="chip">24/7 · sin días libres</span></div>
+          <div class="kicker">01 · Respuesta</div>
+          <h2>Cada llamada recibe <em>respuesta</em>.</h2>
+          <p>De día, de noche, en fin de semana o feriado: Sofia contesta saludando con el nombre de tu negocio, incluso cuando estás ocupado o fuera de horario.</p>
+          <div class="proof"><span class="chip">24/7</span><span class="chip">Fuera de horario incluido</span></div>
         </div>
         <div class="visual"><div class="app" id="app-call">
           <div class="avatar">S</div>
           <div id="call-name">Cliente nuevo</div>
-          <div id="call-state">Llamada entrante · tu número de negocio</div>
+          <div id="call-state">Llamada entrante · línea de tu negocio</div>
           <div id="call-timer"></div>
           <div class="wave" id="wave"></div>
           <div class="call-btns">
-            <div class="cbtn decline" id="btn-decline" title="Rechazar">✕</div>
-            <div class="cbtn answer" id="btn-answer" title="Contestar">☎</div>
+            <button type="button" class="cbtn decline" id="btn-decline" aria-label="Ver qué ocurre si no se contesta">✕</button>
+            <button type="button" class="cbtn answer" id="btn-answer" aria-label="Ver la conversación con Sofia">☎</button>
           </div>
-          <div class="sofia-tag" id="sofia-tag">Sofia, tu recepcionista, contesta al primer timbre — a las 10 a. m. o a las 10 p. m.</div>
+          <div class="sofia-tag" id="sofia-tag">Sofia saluda con el nombre de tu negocio y atiende en español o inglés.</div>
         </div></div>
       </div>
 
       <!-- 3 · CONVERSACIÓN -->
       <div class="scene" data-scene="2">
         <div class="scene-copy">
-          <div class="kicker">02 · La conversación</div>
-          <h2>Habla como tu <em>mejor empleada</em>.</h2>
-          <p>Responde con tus servicios, tus precios y tus horarios exactos, en español o en inglés según el cliente. Sin mezclar idiomas, sin inventar: tu información, tu tono.</p>
+          <div class="kicker">02 · Conversación</div>
+          <h2>Responde con <em>tu información</em>.</h2>
+          <p>Usa tus servicios, precios, horarios y forma de atender. Cada llamada se completa en español o en inglés, según el cliente, sin mezclar idiomas.</p>
           <div class="proof"><span class="chip">ES · EN sin mezclar</span><span class="chip">Tu información exacta</span></div>
         </div>
         <div class="visual"><div class="app" id="app-chat">
-          <h3>Conversación en vivo</h3><p class="sub">Transcrita mientras ocurre. Un solo idioma por llamada.</p>
+          <h3>Conversación</h3><p class="sub">Transcripción en vivo. Un solo idioma por llamada.</p>
           <div class="bubbles" id="bubbles">
             <div class="bub me"><small>SOFIA · TU RECEPCIONISTA</small><span id="greet-bub">Gracias por llamar. ¿En qué le puedo ayudar?</span></div>
             <div class="bub them"><small>CLIENTE</small>Buenas, necesito una cita para esta semana.</div>
@@ -1162,20 +1243,20 @@ input[type=range].clock-range{height:52px}
       <!-- 4 · CALENDARIO -->
       <div class="scene" data-scene="3">
         <div class="scene-copy">
-          <div class="kicker">03 · La cita</div>
-          <h2>La cita queda <em>agendada</em>, no prometida.</h2>
-          <p>Sofia ofrece los espacios reales, confirma cada detalle con el cliente y le envía la confirmación por mensaje. Nada se queda en el aire ni en un papelito.</p>
-          <div class="proof"><span class="chip">Confirmación por mensaje</span><span class="chip">Sin doble reserva</span></div>
+          <div class="kicker">03 · Agenda</div>
+          <h2>La cita queda <em>agendada</em> en la llamada.</h2>
+          <p>Sofia ofrece los espacios disponibles, confirma los detalles con el cliente y envía la confirmación por mensaje antes de terminar la llamada.</p>
+          <div class="proof"><span class="chip">Espacios disponibles</span><span class="chip">Confirmación por mensaje</span></div>
         </div>
         <div class="visual"><div class="app" id="app-cal">
-          <h3>Calendario</h3><p class="sub">La cita se agenda sola, en el momento.</p>
+          <h3>Calendario</h3><p class="sub">La cita se registra durante la llamada.</p>
           <div class="cal-head"><b id="cal-month">—</b><span>● En vivo</span></div>
           <div class="week" id="week"></div>
           <div class="slots">
-            <div class="slot" data-slot>9:00 a. m.<small>Disponible</small></div>
-            <div class="slot" data-slot id="slot-main">10:00 a. m.<small>Disponible</small></div>
-            <div class="slot" data-slot>11:30 a. m.<small>Disponible</small></div>
-            <div class="slot" data-slot>2:00 p. m.<small>Disponible</small></div>
+            <div class="slot" data-slot role="button" tabindex="0" aria-label="Ver cómo Sofia agenda este espacio">9:00 a. m.<small>Disponible</small></div>
+            <div class="slot" data-slot id="slot-main" role="button" tabindex="0" aria-label="Espacio de las 10 de la mañana">10:00 a. m.<small>Disponible</small></div>
+            <div class="slot" data-slot role="button" tabindex="0" aria-label="Ver cómo Sofia agenda este espacio">11:30 a. m.<small>Disponible</small></div>
+            <div class="slot" data-slot role="button" tabindex="0" aria-label="Ver cómo Sofia agenda este espacio">2:00 p. m.<small>Disponible</small></div>
           </div>
           <div class="confirm" id="confirm">✓ <span>Cita confirmada y enviada al cliente por mensaje.</span></div>
         </div></div>
@@ -1184,32 +1265,32 @@ input[type=range].clock-range{height:52px}
       <!-- 5 · RESUMEN -->
       <div class="scene" data-scene="4">
         <div class="scene-copy">
-          <div class="kicker">04 · El resumen</div>
-          <h2>Captura y documenta <em>al instante</em>.</h2>
-          <p>Al colgar, recibes quién llamó, qué pidió y el próximo paso. Y si en ese momento entran diez llamadas a la vez, las diez se atienden: nadie escucha ocupado.</p>
-          <div class="proof"><span class="chip"><b>10</b> llamadas simultáneas</span><span class="chip">0 señales de ocupado</span></div>
+          <div class="kicker">04 · Resumen</div>
+          <h2>Recibes el resumen <em>al terminar</em>.</h2>
+          <p>Al terminar, recibes quién llamó, qué necesitaba, la cita agendada y el próximo paso. Si entran hasta diez llamadas a la vez, todas reciben atención.</p>
+          <div class="proof"><span class="chip"><b>10</b> llamadas simultáneas</span><span class="chip">Resumen documentado</span></div>
         </div>
         <div class="visual"><div class="app" id="app-doc">
-          <h3>Resumen de la llamada</h3><p class="sub">Al colgar, esto ya está en tus manos.</p>
+          <h3>Resumen de la llamada</h3><p class="sub">Información clara para dar seguimiento.</p>
           <div class="doc-card">
             <h4>Cliente nuevo <span>AHORA</span></h4>
-            <div class="row" data-row><span class="ck">✓</span><div><b>Número guardado</b><span>Automáticamente, sin anotar nada</span></div></div>
+            <div class="row" data-row><span class="ck">✓</span><div><b>Número guardado</b><span>Registrado automáticamente</span></div></div>
             <div class="row" data-row><span class="ck">✓</span><div><b>Pidió cita para esta semana</b><span>Jueves · 10:00 a. m. · confirmada</span></div></div>
             <div class="row" data-row><span class="ck">✓</span><div><b>Próximo paso anotado</b><span>Dar seguimiento el día antes</span></div></div>
-            <div class="row" data-row><span class="ck">✓</span><div><b>Resumen enviado a ti</b><span>Sin que tocaras el teléfono</span></div></div>
-            <div class="stamp" id="stamp">ATENDIDA</div>
+            <div class="row" data-row><span class="ck">✓</span><div><b>Resumen enviado a ti</b><span>Listo para tu seguimiento</span></div></div>
+            <div class="stamp" id="stamp">COMPLETADA</div>
           </div>
-          <div class="lines"><p>Y SI ENTRAN 10 A LA VEZ…</p><div class="line-dots" id="lineDots"></div></div>
+          <div class="lines"><p>CAPACIDAD SIMULTÁNEA</p><div class="line-dots" id="lineDots"></div></div>
         </div></div>
       </div>
 
       <!-- 6 · PLANES -->
       <div class="scene" data-scene="5">
         <div class="scene-copy">
-          <div class="kicker">05 · Tu plan</div>
-          <h2>Cuesta menos que <em>una llamada perdida</em>.</h2>
-          <p>Desde $440 al mes, según tu volumen. La misma recepcionista profesional en todos los planes; lo que cambia es cuántas llamadas incluye tu mes.</p>
-          <div class="proof"><span class="chip">Desde $440/mes</span><span class="chip">Pago seguro con Stripe</span></div>
+          <div class="kicker">05 · Precio</div>
+          <h2>Planes desde <em>$440 al mes</em>.</h2>
+          <p>Todos los planes incluyen la misma recepcionista 24/7. Eliges según la cantidad de llamadas que recibes al mes; la configuración inicial es $500, una sola vez.</p>
+          <div class="proof"><span class="chip">Desde $440/mes</span><span class="chip">Configuración inicial $500</span><span class="chip">Pago con Stripe</span></div>
         </div>
         <div class="visual"><div class="app" id="app-plan">
           <h3>Planes según tu volumen</h3><p class="sub">Configuración inicial $500, una sola vez.</p>
@@ -1217,41 +1298,64 @@ input[type=range].clock-range{height:52px}
           <div class="plan-row" data-planrow id="plan-hot"><div><b>Negocio<span class="badge">EL MÁS ELEGIDO</span></b><small>100 llamadas / mes</small></div><div class="price">$660<small>/mes</small></div></div>
           <div class="plan-row" data-planrow><div><b>Empresa</b><small>200 llamadas / mes</small></div><div class="price">$1,100<small>/mes</small></div></div>
           <div class="plan-row" data-planrow><div><b>Alto volumen</b><small>500 llamadas / mes</small></div><div class="price">$2,200<small>/mes</small></div></div>
-          <p class="sub" style="margin-top:16px">Hasta 10 llamadas simultáneas en todos los planes. Pago seguro con Stripe.</p>
+          <p class="sub" style="margin-top:16px">Todos incluyen cobertura 24/7, español e inglés y hasta 10 llamadas simultáneas.</p>
         </div></div>
       </div>
 </div>
 
+<!-- ============ RESUMEN EJECUTIVO ============ -->
+<section class="blk" id="resumen">
+  <div class="sec-k">Resumen del servicio</div>
+  <h2>Lo esencial, en <em>20 segundos</em></h2>
+  <p class="lead">Sofia es una recepcionista con IA configurada para tu negocio. Esto es exactamente lo que hace, la cobertura que recibes y cuánto cuesta empezar.</p>
+  <div class="summary-grid">
+    <article class="fact-card"><small>Qué hace</small><b>Contesta y agenda</b><p>Saluda con el nombre de tu negocio, responde con tu información y agenda citas durante la llamada.</p></article>
+    <article class="fact-card"><small>Cobertura</small><b>24/7 · ES/EN</b><p>Atiende de día, de noche, fines de semana y feriados, en español o en inglés.</p></article>
+    <article class="fact-card"><small>Capacidad</small><b>10 a la vez</b><p>Hasta diez llamadas simultáneas para que tus clientes no escuchen señal de ocupado en hora pico.</p></article>
+    <article class="fact-card"><small>Inversión</small><b>Desde $440/mes</b><p>Configuración inicial de $500, una sola vez, incluida en el primer pago.</p></article>
+  </div>
+  <div class="process">
+    <div class="process-head"><h3>Activación en tres pasos</h3><p>Un proceso claro, revisado contigo antes de que Sofia empiece a contestar en tu línea.</p></div>
+    <div class="process-grid">
+      <div class="process-step"><i>1</i><b>Elige tu plan</b><p>Selecciona el volumen de llamadas que mejor corresponde a tu negocio.</p></div>
+      <div class="process-step"><i>2</i><b>Comparte tu información</b><p>Servicios, precios, horarios y la forma en que quieres que Sofia atienda.</p></div>
+      <div class="process-step"><i>3</i><b>Revisa y activa</b><p>Confirmamos la configuración contigo antes de ponerla a trabajar.</p></div>
+    </div>
+  </div>
+  <div class="summary-actions"><a class="btn btn-red" href="#jugable">Escuchar la demostración</a><a class="btn btn-ghost" href="#planes">Ver planes y precios</a></div>
+  <p class="summary-note">Las demostraciones de esta página están identificadas como simulaciones. En tu línea, Sofia trabaja con la información real de tu negocio.</p>
+</section>
+
 <!-- ============ 1 · LLAMADA JUGABLE ============ -->
 <section class="blk" id="jugable">
-  <div class="sec-k">Tu negocio nunca se queda en silencio</div>
-  <h2>No leas sobre Sofia. <em>Contéstale.</em></h2>
-  <p class="lead">Esta es una llamada de verdad, con su voz grabada. Elige tu tipo de negocio, contesta cuando suene y dile lo que diría tu cliente. Mira la transcripción en vivo y la cita caer en el calendario.</p>
+  <div class="sec-k">Demostración interactiva</div>
+  <h2>Escucha cómo <em>contesta Sofia</em></h2>
+  <p class="lead">Elige un tipo de negocio, contesta la llamada y selecciona lo que diría tu cliente. Escucharás la voz pregrabada de Sofia y verás la transcripción y el resultado en el calendario.</p>
   <div><span class="sim-tag">Simulación interactiva · Voz real pregrabada</span></div>
   <div class="demo demo-grid">
     <div class="card">
-      <div class="step-k">Paso 1 · Tu tipo de negocio</div>
+      <div class="step-k">Paso 1 · Tipo de negocio</div>
       <div class="choice-row" id="play-biz" role="group" aria-label="Tipo de negocio">
         <button class="choice on" data-biz="clinica">Clínica</button>
         <button class="choice" data-biz="restaurante">Restaurante</button>
         <button class="choice" data-biz="taller">Taller / Servicios</button>
       </div>
-      <div class="step-k">Paso 2 · Haz que suene y contesta</div>
-      <button class="btn btn-red" id="btn-ring" style="width:100%;justify-content:center">☎ &nbsp;Llamar a mi negocio</button>
-      <div class="step-k">Paso 3 · ¿Qué le dices a Sofia?</div>
+      <div class="step-k">Paso 2 · Inicia y contesta la llamada</div>
+      <button class="btn btn-red" id="btn-ring" style="width:100%;justify-content:center">☎ &nbsp;Iniciar la llamada</button>
+      <div class="step-k">Paso 3 · Elige la pregunta del cliente</div>
       <div id="play-phrases">
         <button class="choice phrase" data-intent="cita" disabled>“Buenas, necesito una cita para esta semana.”</button>
         <button class="choice phrase" data-intent="horario" disabled>“¿Cuál es el horario? ¿Abren el sábado?”</button>
         <button class="choice phrase" data-intent="precio" disabled>“¿Cuánto cuesta el servicio?”</button>
       </div>
       <button class="btn btn-ghost" id="btn-replay" style="width:100%;justify-content:center;display:none">↻ &nbsp;Repetir la llamada</button>
-      <p style="color:#a7a29a;font-size:13.5px;line-height:1.55;margin-top:16px">El audio solo suena cuando tú tocas. En tu línea real, Sofia responde con tus servicios, tus precios y tus horarios exactos.</p>
+      <p style="color:#a7a29a;font-size:13.5px;line-height:1.55;margin-top:16px">El audio solo se reproduce cuando lo solicitas. En tu línea real, Sofia responde con tus servicios, precios y horarios.</p>
     </div>
     <div>
       <div class="ring-stage" id="ring-stage">
         <div class="ring-ava" aria-hidden="true">S</div>
-        <div id="ring-state">Tu línea está en silencio… por ahora</div>
-        <div id="ring-sub">Toca «Llamar a mi negocio» y escucha quién contesta.</div>
+        <div id="ring-state">Demostración lista</div>
+        <div id="ring-sub">Selecciona «Iniciar la llamada» para comenzar.</div>
         <div class="wave-css" id="wave-play" aria-hidden="true"></div>
         <button class="answer-btn" id="btn-answer-play" disabled aria-label="Contestar la llamada">☎</button>
         <div style="font:600 11px 'IBM Plex Mono';letter-spacing:.22em;color:#8a857a;margin-top:8px">CONTESTAR</div>
@@ -1259,8 +1363,8 @@ input[type=range].clock-range{height:52px}
       <div class="transcript" id="transcript" aria-live="polite" aria-label="Transcripción de la llamada"></div>
       <div class="mini-cal">
         <h4>Tu calendario <span>EN VIVO</span></h4>
-        <div class="cal-empty" id="cal-empty">Aquí cae la cita cuando Sofia la agenda.</div>
-        <div class="cal-drop" id="cal-drop">✓ Jueves · 10:00 a. m. — Cita agendada<small>Confirmación enviada al cliente por mensaje. Tú no tocaste el teléfono.</small></div>
+        <div class="cal-empty" id="cal-empty">La cita agendada aparecerá aquí.</div>
+        <div class="cal-drop" id="cal-drop">✓ Jueves · 10:00 a. m. — Cita agendada<small>Confirmación enviada al cliente por mensaje.</small></div>
       </div>
     </div>
   </div>
@@ -1269,22 +1373,22 @@ input[type=range].clock-range{height:52px}
 
 <!-- ============ 2 · HORA PICO ============ -->
 <section class="blk" id="hora-pico" style="padding-top:20px">
-  <div class="sec-k">Hora pico</div>
-  <h2>Diez llamadas a la vez. <em>¿Quién sobrevive?</em></h2>
-  <p class="lead">Lunes, 9:04 a. m. Todos llaman al mismo tiempo. Dispáralas y mira la diferencia entre una persona contestando y Sofia.</p>
+  <div class="sec-k">Capacidad en hora pico</div>
+  <h2>10 llamadas simultáneas, <em>sin ocupado</em></h2>
+  <p class="lead">Compara el resultado cuando diez clientes llaman al mismo tiempo: una persona solo puede atender una llamada; Sofia puede atender las diez.</p>
   <div><span class="sim-tag">Simulación</span></div>
-  <div style="margin-top:28px"><button class="btn btn-red peak-btn" id="btn-peak">Disparar 10 llamadas a la vez</button></div>
+  <div style="margin-top:28px"><button class="btn btn-red peak-btn" id="btn-peak">Simular 10 llamadas simultáneas</button></div>
   <div class="split">
     <div class="split-col">
       <h3>Una persona contestando</h3>
-      <p class="sub2">Una llamada a la vez. Las demás escuchan ocupado… y llaman a otro negocio.</p>
+      <p class="sub2">Atiende una llamada a la vez; las demás pueden escuchar ocupado o abandonar.</p>
       <div class="big-count"><span id="peak-human">0</span><small> / 10 atendidas</small></div>
       <div style="color:#ff8a7d;font-weight:800" id="peak-human-lost">—</div>
       <div class="call-chips" id="chips-human" aria-hidden="true"></div>
     </div>
     <div class="split-col sofia-col">
       <h3>Sofia · Servicios PR</h3>
-      <p class="sub2">Diez líneas abiertas a la vez. Nadie escucha ocupado, nadie espera.</p>
+      <p class="sub2">Atiende hasta diez llamadas al mismo tiempo, sin señal de ocupado.</p>
       <div class="big-count"><span id="peak-sofia">0</span><small> / 10 atendidas</small></div>
       <div style="color:#f5f2ec;font-weight:800" id="peak-sofia-lost">—</div>
       <div class="call-chips" id="chips-sofia" aria-hidden="true"></div>
@@ -1295,9 +1399,9 @@ input[type=range].clock-range{height:52px}
 
 <!-- ============ 3 · RELOJ 24 HORAS ============ -->
 <section class="blk" id="reloj" style="padding-top:20px">
-  <div class="sec-k">Reloj de 24 horas</div>
-  <h2>Tu negocio duerme. <em>Tu línea, no.</em></h2>
-  <p class="lead">Mueve el reloj de la mañana a la madrugada y mira cómo cambia la luz, qué llamadas entran y qué citas quedan agendadas mientras tú no estás.</p>
+  <div class="sec-k">Cobertura 24/7</div>
+  <h2>Atención también <em>fuera de horario</em></h2>
+  <p class="lead">Recorre un día completo y observa qué puede resolver Sofia antes de abrir, durante la hora pico, después del cierre y de madrugada.</p>
   <div><span class="sim-tag">Simulación ilustrativa de un día</span></div>
   <div class="clock-panel">
     <div class="sky" id="sky">
@@ -1310,16 +1414,16 @@ input[type=range].clock-range{height:52px}
         <label for="clock-range" style="font-weight:800">Hora del día</label>
         <input type="range" class="clock-range" id="clock-range" min="0" max="23" step="1" value="10" aria-label="Hora del día">
         <div style="display:flex;justify-content:space-between;font:600 11px 'IBM Plex Mono';color:#8a857a"><span>12 a. m.</span><span>6 a. m.</span><span>12 p. m.</span><span>6 p. m.</span><span>11 p. m.</span></div>
-        <button class="btn btn-red" id="btn-clock-play" style="margin-top:16px">▶ &nbsp;Ver las 24 horas</button>
+        <button class="btn btn-red" id="btn-clock-play" style="margin-top:16px">▶ &nbsp;Ver el día completo</button>
         <div class="clock-stats">
-          <div><b id="clock-booked">0</b><span>citas agendadas hasta esta hora</span></div>
-          <div><b>0</b><span>llamadas perdidas</span></div>
-          <div><b>24/7</b><span>Sofia en línea, siempre</span></div>
+          <div><b id="clock-booked">0</b><span>citas agendadas en la simulación</span></div>
+          <div><b>0</b><span>llamadas sin atender en la simulación</span></div>
+          <div><b>24/7</b><span>cobertura disponible</span></div>
         </div>
       </div>
       <div>
-        <div class="clock-now"><b id="clock-now-title">Ahora mismo, Sofia está atendiendo</b><p id="clock-now-text"></p></div>
-        <div class="step-k" style="margin-top:18px">Lo que ya pasó hoy en tu línea</div>
+        <div class="clock-now"><b id="clock-now-title">Cobertura activa a esta hora</b><p id="clock-now-text"></p></div>
+        <div class="step-k" style="margin-top:18px">Actividad registrada en la simulación</div>
         <div class="clock-events" id="clock-events"></div>
       </div>
     </div>
@@ -1328,27 +1432,28 @@ input[type=range].clock-range{height:52px}
 
 <!-- ============ AVERSIÓN A LA PÉRDIDA ============ -->
 <section class="blk" id="perdida">
-  <div class="sec-k">Haz la cuenta tú mismo</div>
-  <h2>Cada llamada perdida es un cliente que <em>llamó a otro</em></h2>
-  <p class="lead">No te lo decimos nosotros: muévelo con tus números. ¿Cuántas llamadas se te escapan a la semana — ocupado, fuera de horario, en pleno trabajo — y cuánto vale un cliente nuevo para ti?</p>
+  <div class="sec-k">Calculadora de impacto</div>
+  <h2>Calcula el costo de las <em>llamadas perdidas</em></h2>
+  <p class="lead">Introduce tus propios números. La calculadora estima el ingreso mensual que podrías estar perdiendo por llamadas sin contestar y recomienda un plan según tu volumen total.</p>
   <div class="calc">
     <div class="card">
-      <label>Llamadas que pierdes por semana <output id="o-missed">6</output></label>
+      <label>Llamadas sin contestar por semana <output id="o-missed">6</output></label>
       <input type="range" id="r-missed" min="1" max="40" value="6" aria-label="Llamadas perdidas por semana">
       <label>Valor de un cliente nuevo <output id="o-value">$150</output></label>
       <input type="range" id="r-value" min="25" max="1000" step="25" value="150" aria-label="Valor de un cliente nuevo">
-      <label>De esas, ¿cuántas se convertirían en cliente? <output id="o-rate">40%</output></label>
+      <label>Porcentaje que se convertiría en cliente <output id="o-rate">40%</output></label>
       <input type="range" id="r-rate" min="10" max="90" step="5" value="40" aria-label="Porcentaje que se convierte en cliente">
       <label>Llamadas totales que recibe tu negocio al mes <output id="o-total">100</output></label>
       <input type="range" id="r-total" min="20" max="2000" step="10" value="100" aria-label="Llamadas totales al mes">
+      <p class="formula-note">Estimación mensual = llamadas perdidas por semana × 4.33 × porcentaje de conversión × valor de un cliente nuevo.</p>
     </div>
     <div class="card loss-card">
-      <div class="sec-k">Estás dejando ir, cada mes</div>
+      <div class="sec-k">Pérdida estimada al mes</div>
       <div class="loss-num" id="loss-num">$1,560</div>
       <p id="loss-text">Eso es más del doble del plan Negocio ($660/mes). La recepcionista se paga sola con recuperar una fracción de esas llamadas — y trabaja también de noche y fines de semana.</p>
-      <div class="tick-line" aria-hidden="true">⏱ Mientras lees esto, llevas perdido <b id="tick-num">$0.00</b> en llamadas sin contestar.</div>
+      <div class="tick-line" aria-hidden="true">⏱ Estimación acumulada mientras revisas esta sección: <b id="tick-num">$0.00</b> </div>
       <div class="reco">
-        <div class="sec-k">Plan recomendado para tu volumen</div>
+        <div class="sec-k">Recomendación según tu volumen</div>
         <b id="reco-name">Negocio · $660/mes</b>
         <p id="reco-text"></p>
         <a class="btn btn-red" id="reco-cta" href="https://buy.stripe.com/7sY6oGgw98KwcGh8822oE01" target="_blank" rel="noopener" style="margin-top:14px">Activar el plan Negocio →</a>
@@ -1358,23 +1463,23 @@ input[type=range].clock-range{height:52px}
   </div>
   <div class="vs">
     <div><b>Una persona contestando</b><ul>
-      <li>✕ &nbsp;Una llamada a la vez — la segunda escucha ocupado</li>
-      <li>✕ &nbsp;Horario limitado: noches y feriados, nadie contesta</li>
-      <li>✕ &nbsp;Días libres, enfermedad, vacaciones</li>
-      <li>✕ &nbsp;Notas a mano que se pierden</li></ul></div>
-    <div class="win"><b>Tu recepcionista Servicios PR</b><ul>
-      <li>✓ &nbsp;10 llamadas simultáneas, sin señal de ocupado</li>
-      <li>✓ &nbsp;24/7, todos los días del año</li>
-      <li>✓ &nbsp;Español e inglés, sin mezclar</li>
-      <li>✓ &nbsp;Resumen de cada llamada, al instante</li></ul></div>
+      <li>✕ &nbsp;Una llamada a la vez; las demás pueden escuchar ocupado</li>
+      <li>✕ &nbsp;Cobertura limitada por horario, días libres y vacaciones</li>
+      <li>✕ &nbsp;La atención se detiene cuando esa persona está ocupada</li>
+      <li>✕ &nbsp;Notas manuales y seguimiento inconsistente</li></ul></div>
+    <div class="win"><b>Sofia · Servicios PR</b><ul>
+      <li>✓ &nbsp;Hasta 10 llamadas simultáneas</li>
+      <li>✓ &nbsp;Cobertura 24/7, incluidos fines de semana y feriados</li>
+      <li>✓ &nbsp;Español e inglés, un idioma por llamada</li>
+      <li>✓ &nbsp;Agenda de citas y resumen de cada llamada</li></ul></div>
   </div>
 </section>
 
 <!-- ============ PERSONALIZA ============ -->
 <section class="blk" id="prueba" style="padding-top:20px">
-  <div class="sec-k">Crea tu Sofia</div>
-  <h2>Tu Sofia, con <em>tu nombre</em> y tu industria</h2>
-  <p class="lead">Escribe el nombre de tu negocio, elige tu industria y el idioma. Así contestaría tu recepcionista desde el primer día: tus servicios, tus precios, tus horarios, tu forma de atender.</p>
+  <div class="sec-k">Personalización</div>
+  <h2>Personaliza a Sofia para <em>tu negocio</em></h2>
+  <p class="lead">Escribe el nombre de tu negocio, selecciona la industria y el idioma. Verás el saludo y un ejemplo de conversación antes de activar el servicio.</p>
   <div><span class="sim-tag">Vista previa · Simulación</span></div>
   <div class="pers">
     <div class="card">
@@ -1385,17 +1490,17 @@ input[type=range].clock-range{height:52px}
         </div></div>
       <div class="field"><label>Idioma de la llamada</label>
         <div class="seg" id="seg-lang"><button class="on" data-l="es">Español</button><button data-l="en">English</button></div></div>
-      <button class="btn btn-red" id="btn-play" style="width:100%;justify-content:center">▶ &nbsp;Simular la llamada</button>
+      <button class="btn btn-red" id="btn-play" style="width:100%;justify-content:center">▶ &nbsp;Ver el saludo personalizado</button>
     </div>
     <div class="greet preview-phone">
-      <div class="who"><div class="ava">S</div><div><b id="preview-title">Sofia · tu recepcionista</b><span>● En línea ahora · 24/7</span></div></div>
+      <div class="who"><div class="ava">S</div><div><b id="preview-title">Sofia · tu recepcionista</b><span>● Disponible 24/7</span></div></div>
       <p id="greet-text">“Gracias por llamar a <span class="hl">tu negocio</span>. Le atiende Sofia, ¿en qué le puedo ayudar?”</p>
       <div class="wave" id="wave2" style="justify-content:center;margin:0"></div>
       <div class="preview-sample" id="preview-sample"></div>
-      <p style="color:#a7a29a;font-size:13.5px;margin-top:16px" id="greet-note">Simulación. En tu línea real, Sofia responde con tu información exacta y agenda en tu calendario.</p>
+      <p style="color:#a7a29a;font-size:13.5px;margin-top:16px" id="greet-note">Vista previa. En tu línea real, Sofia responde con tu información y agenda en tu calendario.</p>
       <div class="activate-row">
-        <a class="btn btn-red" id="btn-activate" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Quiero%20activar%20mi%20Sofia" target="_blank" rel="noopener">Activar mi Sofia con estos datos →</a>
-        <a class="btn btn-ghost" id="btn-activate-plan" href="#planes">Ver mi plan</a>
+        <a class="btn btn-red" id="btn-activate" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Quiero%20activar%20mi%20Sofia" target="_blank" rel="noopener">Enviar estos datos por Gmail →</a>
+        <a class="btn btn-ghost" id="btn-activate-plan" href="#planes">Ver plan recomendado</a>
       </div>
     </div>
   </div>
@@ -1404,8 +1509,9 @@ input[type=range].clock-range{height:52px}
 <!-- ============ PLANES ============ -->
 <section class="blk" id="planes" style="padding-top:20px">
   <div class="sec-k">Planes y precios</div>
-  <h2>Elige por volumen. <em>Sin sorpresas.</em></h2>
-  <p class="lead">Todos los planes incluyen la misma recepcionista profesional 24/7 en español e inglés, hasta 10 llamadas simultáneas y resumen de cada llamada. El primer pago incluye la configuración inicial de $500 (una sola vez); desde el segundo mes pagas solo tu mensualidad. Pago seguro con Stripe.</p>
+  <h2>Precios claros según <em>tu volumen</em></h2>
+  <p class="lead">Elige por la cantidad de llamadas mensuales. El primer pago incluye tu mensualidad y la configuración inicial de $500; desde el segundo mes pagas solo la mensualidad indicada. El pago se procesa con Stripe.</p>
+  <div class="include-strip" aria-label="Incluido en todos los planes"><b>Todos los planes incluyen</b><span>Recepcionista 24/7</span><span>Español e inglés</span><span>Hasta 10 llamadas simultáneas</span><span>Agenda de citas</span><span>Resumen de cada llamada</span></div>
   <div class="plans" id="plan-grid"></div>
   <p class="enterprise">¿5,000+ llamadas al mes o varias localidades?<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Cotizaci%C3%B3n%20plan%20Empresarial" target="_blank" rel="noopener">Pide la cotización Empresarial →</a></p>
 </section>
@@ -1413,7 +1519,7 @@ input[type=range].clock-range{height:52px}
 <!-- ============ FAQ ============ -->
 <section class="blk" id="preguntas" style="padding-top:20px">
   <div class="sec-k">Preguntas frecuentes</div>
-  <h2>Lo que todo dueño pregunta <em>antes</em></h2>
+  <h2>Preguntas frecuentes antes de <em>activar</em></h2>
   <div style="margin-top:22px">
     <details><summary>¿Contesta con el nombre de mi negocio?</summary><p>Sí. Sofia saluda con el nombre de tu negocio y responde con tu información: servicios, precios, horarios y la forma en que quieres que atienda. Se configura contigo antes de activarla.</p></details>
     <details><summary>¿Qué pasa si entran varias llamadas a la vez?</summary><p>Se atienden todas. Un agente atiende hasta 10 llamadas simultáneas, así que en tu hora pico nadie escucha señal de ocupado ni espera en fila.</p></details>
@@ -1421,23 +1527,26 @@ input[type=range].clock-range{height:52px}
     <details><summary>¿Cómo me entero de lo que pasó en cada llamada?</summary><p>Al colgar recibes el resumen: quién llamó, qué pidió, la cita agendada si aplica y el próximo paso. Tú solo das seguimiento y cierras la venta.</p></details>
     <details><summary>¿Cuánto cuesta empezar?</summary><p>Tu plan mensual más $500 de configuración inicial, que se paga una sola vez y va incluida en el primer pago. Desde el segundo mes pagas únicamente tu mensualidad. El pago es seguro con Stripe.</p></details>
     <details><summary>¿Y si necesito que una persona tome la llamada?</summary><p>Sofia puede transferir la llamada a tu equipo presentando el caso, para que quien conteste ya sepa quién llama y qué necesita.</p></details>
+    <details><summary>¿Cómo se activa el servicio?</summary><p>Eliges el plan según tu volumen, compartes la información de tu negocio y revisamos la configuración contigo antes de activar a Sofia en tu línea.</p></details>
+    <details><summary>¿La demostración usa información real de mi negocio?</summary><p>No. La demostración es una simulación con ejemplos generales. Tu servicio real se configura con tus servicios, precios, horarios y forma de atender.</p></details>
   </div>
 </section>
 
 <div class="final">
-  <h2>La próxima llamada ya viene. <em>¿Quién la contesta?</em></h2>
-  <p>Activa tu recepcionista hoy y que ninguna llamada de tu negocio se quede sin contestar — ni de noche, ni en hora pico, ni en feriado.</p>
+  <h2>Activa tu recepcionista <em>24/7</em></h2>
+  <p>Elige tu plan desde $440/mes o escríbenos por Gmail si quieres confirmar cuál volumen corresponde a tu negocio antes de pagar.</p>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <a class="btn btn-red" href="#planes">Activar mi recepcionista</a>
+    <a class="btn btn-red" href="#planes">Ver planes y activar</a>
     <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Quiero%20mi%20recepcionista%20con%20IA" target="_blank" rel="noopener">tuserviciospr@gmail.com</a>
   </div>
 </div>
+</main>
 <footer>
-  <span><b style="color:var(--ink)">Servicios PR</b> · Recepcionista con IA para negocios en Puerto Rico</span>
-  <span><a href="#jugable">Llamada en vivo</a> · <a href="#hora-pico">Hora pico</a> · <a href="#reloj">Reloj 24h</a> · <a href="#perdida">Lo que pierdes</a> · <a href="#prueba">Crea tu Sofia</a> · <a href="#planes">Planes</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a></span>
+  <span><b style="color:var(--ink)">Servicios PR</b> · Recepcionista con IA 24/7 para negocios en Puerto Rico<br>Contesta, agenda y documenta cada llamada.</span>
+  <span><a href="#resumen">Resumen</a> · <a href="#jugable">Demostración</a> · <a href="#hora-pico">Capacidad</a> · <a href="#reloj">Cobertura 24/7</a> · <a href="#perdida">Calculadora</a> · <a href="#prueba">Personalizar</a> · <a href="#planes">Planes</a> · <a href="#preguntas">Preguntas</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a></span>
 </footer>
 
-<div class="sticky-cta hide" id="sticky-cta"><a id="sticky-cta-link" href="#planes">Activar mi recepcionista →</a></div>
+<div class="sticky-cta hide" id="sticky-cta"><a id="sticky-cta-link" href="#planes">Ver planes desde $440/mes →</a></div>
 <script>
 "use strict";
 var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
@@ -1535,7 +1644,7 @@ function render(){
   /* llamada: timbra → Sofia contesta sola */
   var answered=qs[1]>.32,callVisible=qs[1]>.08&&qs[1]<.92;
   waveOn=answered&&callVisible;
-  $("#call-state").textContent=answered?"En llamada · Sofia atendiendo":"Llamada entrante · tu número de negocio";
+  $("#call-state").textContent=answered?"En llamada · Sofia atendiendo":"Llamada entrante · línea de tu negocio";
   $("#call-name").textContent=answered?"Sofia · tu recepcionista":"Cliente nuevo";
   if(answered&&callVisible){if(!callStart)callStart=Date.now();
     var sec=Math.floor((Date.now()-callStart)/1000);$("#call-timer").textContent="● "+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);}
@@ -1595,10 +1704,11 @@ function render(){
 }
 requestAnimationFrame(render);
 $("#btn-answer").onclick=function(){scenes[2].scrollIntoView({behavior:"smooth"})};
-$("#btn-decline").onclick=function(){$("#sofia-tag").textContent="Eso es lo que pasa hoy: se rechaza, se pierde, llama a otro. Con Sofia, esa llamada siempre se contesta."};
+$("#btn-decline").onclick=function(){$("#sofia-tag").textContent="Sin cobertura, esa llamada puede perderse. Con Sofia, el cliente recibe respuesta también fuera de horario."};
 $$(".menu-row").forEach(function(row,i){row.onclick=function(){scenes[i+1].scrollIntoView({behavior:"smooth"})}});
 $$("[data-planrow]").forEach(function(row){row.style.cursor="pointer";row.onclick=function(){$("#planes").scrollIntoView({behavior:"smooth"})}});
-$$("[data-slot]").forEach(function(s){s.onclick=function(){if(s.id!=="slot-main"){$("#confirm").classList.add("show");$("#confirm span").textContent="Ese espacio también lo puede agendar Sofia, en vivo, durante la llamada."}}});
+$$("[data-slot]").forEach(function(s){s.onclick=function(){if(s.id!=="slot-main"){$("#confirm").classList.add("show");$("#confirm span").textContent="Sofia puede ofrecer y agendar cualquier espacio disponible durante la llamada."}}});
+$$("[role=button]").forEach(function(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})});
 
 /* ============ calculadora de pérdida ============ */
 function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
@@ -1609,8 +1719,8 @@ function calcLoss(){
   $("#loss-num").textContent=money(loss);
   var plan=loss>=660?"el plan Negocio ($660/mes)":loss>=440?"el plan Básico ($440/mes)":null;
   $("#loss-text").textContent=plan
-    ?"Eso supera "+plan+". Tu recepcionista se paga sola recuperando una fracción de esas llamadas — y además trabaja de noche, fines de semana y feriados."
-    :"Incluso así, cada una de esas llamadas es un cliente que hoy le compra a otro. Y tu recepcionista también atiende noches, fines de semana y feriados, cuando tú no puedes.";
+    ?"La pérdida estimada supera "+plan+". Recuperar una parte de esas llamadas puede cubrir el plan, además de la cobertura nocturna y de fines de semana."
+    :"La estimación es menor que el plan inicial, pero Sofia también cubre noches, fines de semana, feriados y hasta 10 llamadas simultáneas.";
 }
 ["r-missed","r-value","r-rate"].forEach(function(id){$("#"+id).addEventListener("input",calcLoss)});calcLoss();
 
@@ -1636,27 +1746,28 @@ $("#btn-play").onclick=function(){
   clearInterval(typeTimer);playActive=true;el.textContent="";
   typeTimer=setInterval(function(){i+=2;el.textContent=full.slice(0,i);
     if(i>=full.length){clearInterval(typeTimer);playActive=false;refreshGreet();
-      $("#greet-note").textContent="Así contestaría en tu línea, con tu información exacta. Elige tu plan abajo y la activamos contigo.";}},28);
+      $("#greet-note").textContent="Así saludaría en tu línea. Envía estos datos por Gmail o activa directamente el plan recomendado.";}},28);
 };
 
 /* ============ planes ============ */
 var plans=[
- {n:"Básico",c:"50 llamadas / mes · 1 línea",p:440,hot:false,url:"https://buy.stripe.com/eVqeVc6VzbWI49LgEy2oE00"},
- {n:"Negocio",c:"100 llamadas / mes · 1 línea",p:660,hot:true,url:"https://buy.stripe.com/7sY6oGgw98KwcGh8822oE01"},
- {n:"Empresa",c:"200 llamadas / mes · 2 líneas",p:1100,hot:false,url:"https://buy.stripe.com/3cIfZg93Hd0M9u5aga2oE02"},
- {n:"Alto volumen",c:"500 llamadas / mes · 3 líneas",p:2200,hot:false,url:"https://buy.stripe.com/00wdR8bbP2m8gWxewq2oE03"},
- {n:"Escala",c:"1,000 llamadas / mes · 4 líneas",p:4000,hot:false,url:"https://buy.stripe.com/14A4gydjX9OA5dP3RM2oE04"},
- {n:"Escala Plus",c:"2,000 llamadas / mes · 5 líneas",p:7000,hot:false,url:"https://buy.stripe.com/bJedR8eo19OA0Xzdsm2oE05"}
+ {n:"Básico",cap:50,c:"50 llamadas / mes · 1 línea",p:440,hot:false,url:"https://buy.stripe.com/eVqeVc6VzbWI49LgEy2oE00"},
+ {n:"Negocio",cap:100,c:"100 llamadas / mes · 1 línea",p:660,hot:true,url:"https://buy.stripe.com/7sY6oGgw98KwcGh8822oE01"},
+ {n:"Empresa",cap:200,c:"200 llamadas / mes · 2 líneas",p:1100,hot:false,url:"https://buy.stripe.com/3cIfZg93Hd0M9u5aga2oE02"},
+ {n:"Alto volumen",cap:500,c:"500 llamadas / mes · 3 líneas",p:2200,hot:false,url:"https://buy.stripe.com/00wdR8bbP2m8gWxewq2oE03"},
+ {n:"Escala",cap:1000,c:"1,000 llamadas / mes · 4 líneas",p:4000,hot:false,url:"https://buy.stripe.com/14A4gydjX9OA5dP3RM2oE04"},
+ {n:"Escala Plus",cap:2000,c:"2,000 llamadas / mes · 5 líneas",p:7000,hot:false,url:"https://buy.stripe.com/bJedR8eo19OA0Xzdsm2oE05"}
 ];
 $("#plan-grid").innerHTML=plans.map(function(pl){
   return '<div class="plan'+(pl.hot?" hot":"")+'"><h3>'+pl.n+'</h3>'
   +'<div class="plan-badges">'+(pl.hot?'<span class="badge">EL MÁS ELEGIDO</span>':"")+'<span class="reco-badge">RECOMENDADO PARA TI</span></div>'
   +'<div class="calls">'+pl.c+'</div><div class="amt">$'+pl.p.toLocaleString("en-US")+'<small>/mes</small></div>'
+  +'<div><span class="per-call">Equivale a $'+(pl.p/pl.cap).toFixed(2)+' por llamada incluida</span></div>'
   +'<div class="first">Primer pago $'+(pl.p+500).toLocaleString("en-US")+' (incluye configuración inicial de $500, una sola vez). Desde el segundo mes: $'+pl.p.toLocaleString("en-US")+'/mes.</div>'
   +'<a class="btn '+(pl.hot?"btn-red":"btn-ghost")+'" href="'+pl.url+'" target="_blank" rel="noopener">Comprar '+pl.n+'</a></div>';
 }).join("");
 /* secciones vivas: se revelan al bajar y responden al toque */
-$$("section.blk > .sec-k, section.blk > h2, section.blk > .lead, section.blk > div > .sim-tag, .demo > *, .split > *, .clock-panel, .calc > .card, .vs > div, .pers > *, .plan, details, .final > *").forEach(function(el,i){
+$$("section.blk > .sec-k, section.blk > h2, section.blk > .lead, section.blk > div > .sim-tag, .fact-card, .process, .summary-actions, .demo > *, .split > *, .clock-panel, .calc > .card, .vs > div, .pers > *, .include-strip, .plan, details, .final > *").forEach(function(el,i){
   el.setAttribute("data-fx",((i%3)*.07).toFixed(2));
   if(el.classList.contains("plan")||el.parentNode.classList.contains("vs"))el.dataset.rot=(i%2?1.6:-1.6);});
 $$(".vs > div").forEach(function(card){card.onclick=function(){
@@ -1707,7 +1818,7 @@ function resetPlay(){
   $$("#play-phrases .phrase").forEach(function(b){b.disabled=true;b.classList.remove("on")});
   $("#btn-answer-play").disabled=true;$("#btn-ring").style.display="";
   $("#btn-replay").style.display="none";
-  setRing("Tu línea está en silencio… por ahora","Toca «Llamar a mi negocio» y escucha quién contesta.");
+  setRing("Demostración lista","Selecciona «Iniciar la llamada» para comenzar.");
 }
 $$("#play-biz .choice").forEach(function(b){b.onclick=function(){
   $$("#play-biz .choice").forEach(function(x){x.classList.remove("on")});
@@ -1715,27 +1826,27 @@ $$("#play-biz .choice").forEach(function(b){b.onclick=function(){
 $("#btn-ring").onclick=function(){
   resetPlay();$("#btn-ring").style.display="none";
   ringStage.classList.add("ringing");
-  setRing("☎ Llamada entrante a tu negocio…","Suena una vez. ¿Quién contesta?");
+  setRing("☎ Llamada entrante","La línea de tu negocio está sonando.");
   setTimeout(function(){$("#btn-answer-play").disabled=false;
-    setRing("☎ Está sonando…","Toca el botón y contesta tú, como tu cliente.");},RM?250:1400);};
+    setRing("☎ Está sonando","Selecciona el botón para contestar como tu cliente.");},RM?250:1400);};
 $("#btn-answer-play").onclick=function(){
   this.disabled=true;ringStage.classList.remove("ringing");
-  setRing("Sofia contestó al primer timbre","Escúchala saludar como saludaría en tu línea.");
+  setRing("Sofia contestó la llamada","Escucha el saludo que recibiría tu cliente.");
   speakLine(GREET[playBiz].file,"SOFIA · TU RECEPCIONISTA",GREET[playBiz].text,function(){
-    setRing("Tu turno","Elige qué le dirías a Sofia.");
+    setRing("Turno del cliente","Selecciona una de las preguntas disponibles.");
     $$("#play-phrases .phrase").forEach(function(b){b.disabled=false});});};
 $$("#play-phrases .phrase").forEach(function(b){b.onclick=function(){
   var intent=b.dataset.intent;
   $$("#play-phrases .phrase").forEach(function(x){x.disabled=true;x.classList.toggle("on",x===b)});
   addLine("client","TÚ · EL CLIENTE",RESP[intent].client);
-  setRing("Sofia está respondiendo…","Transcripción en vivo, palabra por palabra.");
+  setRing("Sofia está respondiendo","La transcripción aparece en vivo.");
   speakLine(RESP[intent].file,"SOFIA",RESP[intent].text,function(){
     var drop=$("#cal-drop");
-    if(intent==="cita"){drop.innerHTML="✓ Jueves · 10:00 a. m. — Cita agendada<small>Confirmación enviada al cliente por mensaje. Tú no tocaste el teléfono.</small>"}
+    if(intent==="cita"){drop.innerHTML="✓ Jueves · 10:00 a. m. — Cita agendada<small>Confirmación enviada al cliente por mensaje.</small>"}
     else if(intent==="horario"){drop.innerHTML="✓ Jueves · 10:00 a. m. — Cita ofrecida y agendada<small>Sofia respondió el horario y convirtió la pregunta en una cita.</small>"}
     else{drop.innerHTML="✓ Próximo paso anotado en tu calendario<small>Sofia explicó sin inventar precios y dejó el seguimiento listo para ti.</small>"}
     $("#cal-empty").classList.add("hide");drop.classList.add("show");
-    setRing("Llamada atendida. Cliente capturado.","Eso pasó sin que tocaras el teléfono. Así, en cada llamada.");
+    setRing("Llamada completada","La solicitud quedó atendida y registrada en el calendario.");
     $("#btn-replay").style.display="";});};});
 $("#btn-replay").onclick=resetPlay;
 
@@ -1746,7 +1857,7 @@ buildChips("#chips-human");buildChips("#chips-sofia");
 var peakRunning=false;
 $("#btn-peak").onclick=function(){
   if(peakRunning)return;peakRunning=true;
-  var btn=this;btn.disabled=true;btn.textContent="Sonando las 10 a la vez…";
+  var btn=this;btn.disabled=true;btn.textContent="Simulando las 10 llamadas…";
   var human=$$("#chips-human .call-chip"),sofia=$$("#chips-sofia .call-chip");
   human.concat(sofia).forEach(function(c){c.className="call-chip"});
   $("#peak-human").textContent="0";$("#peak-sofia").textContent="0";
@@ -1763,10 +1874,10 @@ $("#btn-peak").onclick=function(){
         $("#peak-human").textContent="1";
         $("#peak-sofia").textContent=String(i+1);
         if(i===9){
-          $("#peak-human-lost").textContent="9 escucharon ocupado y llamaron a otro";
-          $("#peak-sofia-lost").textContent="0 perdidas · las 10 atendidas";
-          $("#peak-verdict").innerHTML="En tu hora pico, una persona pierde <em>9 de cada 10</em>. Sofia las atiende <em>todas</em>.";
-          btn.disabled=false;btn.textContent="↻ Disparar otra hora pico";peakRunning=false;
+          $("#peak-human-lost").textContent="9 no pudieron ser atendidas al mismo tiempo";
+          $("#peak-sofia-lost").textContent="Las 10 fueron atendidas";
+          $("#peak-verdict").innerHTML="Resultado: una persona atiende <em>1 de 10</em> al mismo tiempo. Sofia atiende <em>las 10</em>.";
+          btn.disabled=false;btn.textContent="↻ Repetir la simulación";peakRunning=false;
         }
       },RM?0:340);
     },i*step);
@@ -1783,7 +1894,7 @@ var CLOCK_EVENTS=[
  {h:15,t:"3:20 p. m.",x:"Confirmaciones enviadas por mensaje. Menos ausencias, menos huecos en tu agenda.",tag:"CONFIRMADO",n:1},
  {h:18,t:"6:40 p. m.",x:"Ya cerraste. Entran dos llamadas más: Sofia las captura para mañana en vez de perderlas.",tag:"CITAS",n:2},
  {h:21,t:"9:15 p. m.",x:"Un cliente compara opciones de noche. Sofia responde al instante y lo agenda contigo.",tag:"CITA",n:1},
- {h:23,t:"11:30 p. m.",x:"Resumen del día en tus manos: quién llamó, qué pidió y el próximo paso. A dormir tranquilo.",tag:"RESUMEN",n:0}];
+ {h:23,t:"11:30 p. m.",x:"Resumen del día disponible: quién llamó, qué pidió y cuál es el próximo paso.",tag:"RESUMEN",n:0}];
 var PHASES=[
  [0,5,"Madrugada","linear-gradient(#05070f,#0d0d10)",true,"Mientras duermes, Sofia sigue en línea. Ninguna llamada de madrugada se pierde: se anota, se agenda y amanece resuelta."],
  [5,8,"Amanecer","linear-gradient(#3a2b3f,#14101c)",false,"El negocio aún no abre, pero tu línea sí. Los clientes madrugadores agendan antes que con tu competencia."],
@@ -1812,12 +1923,12 @@ function renderClock(){
 $("#clock-range").addEventListener("input",renderClock);renderClock();
 var clockTimer=null;
 $("#btn-clock-play").onclick=function(){
-  if(clockTimer){clearInterval(clockTimer);clockTimer=null;this.textContent="▶  Ver las 24 horas";return}
+  if(clockTimer){clearInterval(clockTimer);clockTimer=null;this.textContent="▶  Ver el día completo";return}
   var btn=this,r=$("#clock-range");r.value=0;renderClock();
   btn.textContent="⏸  Pausar el día";
   clockTimer=setInterval(function(){
     var v=+r.value+1;
-    if(v>23){clearInterval(clockTimer);clockTimer=null;btn.textContent="↻  Ver las 24 horas otra vez";return}
+    if(v>23){clearInterval(clockTimer);clockTimer=null;btn.textContent="↻  Ver el día completo otra vez";return}
     r.value=v;renderClock();
   },RM?120:520);};
 
@@ -1826,7 +1937,7 @@ function currentLoss(){return (+$("#r-missed").value)*4.33*((+$("#r-rate").value
 function recommendedPlan(){
   var total=+$("#r-total").value;
   for(var i=0;i<plans.length;i++){
-    var cap=[50,100,200,500,1000,2000][i];
+    var cap=plans[i].cap;
     if(total<=cap)return{plan:plans[i],idx:i,cap:cap};}
   return{plan:plans[plans.length-1],idx:plans.length-1,cap:2000};}
 function updateReco(){
@@ -1899,12 +2010,13 @@ updateReco();updatePreview();
 
 /* ============ 6 · CTA FIJO MÓVIL QUE CAMBIA POR SECCIÓN ============ */
 var CTA_MAP=[
- ["jugable","Quiero que Sofia conteste así →","#planes"],
- ["hora-pico","Que nadie escuche ocupado →","#planes"],
- ["reloj","Activar mi línea 24/7 →","#planes"],
- ["perdida","Dejar de perder llamadas →","#planes"],
- ["prueba","Activar mi Sofia con estos datos →",null],
- ["preguntas","Activar mi recepcionista →","#planes"]];
+ ["resumen","Ver planes desde $440/mes →","#planes"],
+ ["jugable","Ver planes y precios →","#planes"],
+ ["hora-pico","Activar capacidad para 10 llamadas →","#planes"],
+ ["reloj","Activar cobertura 24/7 →","#planes"],
+ ["perdida","Ver el plan recomendado →","#planes"],
+ ["prueba","Enviar mis datos por Gmail →",null],
+ ["preguntas","Ver planes y activar →","#planes"]];
 var ctaTick=false;
 function updateStickyCta(){
   ctaTick=false;
