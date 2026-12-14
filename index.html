@@ -230,7 +230,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:44px}
 .enterprise{margin-top:28px;color:var(--mut);font-size:15px;line-height:1.55;text-align:center}
 .enterprise a{display:block;width:fit-content;margin:9px auto 0;color:var(--red2);font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .plan .amt{font-size:44px;font-weight:900;letter-spacing:-.03em;margin:18px 0 2px}.plan .amt small{font-size:15px;color:var(--mut);font-weight:600}
-.plan .first{color:#cfc9be;font-size:13.5px;line-height:1.5;margin-bottom:20px}
+.plan .first{color:#cfc9be;font-size:13.5px;line-height:1.5;margin-top:12px;margin-bottom:20px}
 .plan a{margin-top:auto;text-align:center}
 @media(max-width:960px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:600px){.plans{grid-template-columns:1fr}}
 details{border-bottom:1px solid var(--line)}summary{padding:22px 4px;font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:center;gap:14px;align-items:center;text-align:center}
@@ -950,8 +950,6 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
 .plan{border-radius:21px;box-shadow:0 18px 44px rgba(0,0,0,.42)}
 .plan:hover{transform:translateY(-3px)}
 .plan.hot{box-shadow:0 24px 58px rgba(232,38,28,.22)}
-.per-call{display:inline-block;margin:8px auto 0;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.045);border-radius:99px;padding:7px 12px;color:#e8e3da;font:600 12px 'IBM Plex Mono';letter-spacing:.02em}
-.plan.hot .per-call{border-color:rgba(255,138,125,.45);background:rgba(232,38,28,.12)}
 .include-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 18px;margin:28px auto 0;max-width:980px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:18px;padding:16px 20px;color:#d8d3ca;font-size:14.5px;line-height:1.5}
 .include-strip b{color:#fff}
 .include-strip span:before{content:"✓";color:var(--red2);font-weight:900;margin-right:7px}
@@ -1561,7 +1559,6 @@ $("#plan-grid").innerHTML=plans.map(function(pl){
   return '<div class="plan'+(pl.hot?" hot":"")+'"><h3>'+pl.n+'</h3>'
   +'<div class="plan-badges">'+(pl.hot?'<span class="badge">EL MÁS ELEGIDO</span>':"")+'<span class="reco-badge">RECOMENDADO PARA TI</span></div>'
   +'<div class="calls">'+pl.c+'</div><div class="amt">$'+pl.p.toLocaleString("en-US")+'<small>/mes</small></div>'
-  +'<div><span class="per-call">Equivale a $'+(pl.p/pl.cap).toFixed(2)+' por llamada incluida</span></div>'
   +'<div class="first">Primer pago $'+(pl.p+500).toLocaleString("en-US")+' (incluye configuración inicial de $500, una sola vez). Desde el segundo mes: $'+pl.p.toLocaleString("en-US")+'/mes.</div>'
   +'<a class="btn '+(pl.hot?"btn-red":"btn-ghost")+'" href="'+pl.url+'" target="_blank" rel="noopener">Comprar '+pl.n+'</a></div>';
 }).join("");
