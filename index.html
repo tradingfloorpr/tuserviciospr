@@ -960,6 +960,23 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
   .include-strip span{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}.plan:hover{transform:none}}
+/* ============ SEGURIDAD Y CUMPLIMIENTO ============ */
+.trust-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
+.trust-badge{flex:1 1 148px;max-width:180px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-radius:21px;padding:24px 14px 20px;transition:border-color .25s,transform .2s}
+.trust-badge:hover{border-color:rgba(232,38,28,.65);transform:translateY(-3px)}
+.trust-badge svg{width:94px;height:94px;display:block;margin:0 auto}
+.trust-badge text{font-family:Archivo,system-ui,sans-serif}
+.trust-badge .mono{font-family:'IBM Plex Mono',monospace}
+.trust-badge b{display:block;font-size:16px;margin-top:15px;letter-spacing:-.01em}
+.trust-badge span{display:block;color:var(--mut);font-size:13px;line-height:1.45;margin-top:5px}
+.trust-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;text-align:left}
+.trust-point{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(232,38,28,.42);background:linear-gradient(150deg,rgba(232,38,28,.11),rgba(255,255,255,.02) 55%);border-radius:21px;padding:24px}
+.trust-point .tp-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(232,38,28,.16);color:#ff6b5e;border:1px solid rgba(232,38,28,.45)}
+.trust-point .tp-ico svg{width:23px;height:23px}
+.trust-point p{font-size:16.5px;font-weight:700;line-height:1.5}
+.trust-note{margin-top:20px;color:#a7a29a;font-size:13.5px;line-height:1.6;max-width:72ch;margin-inline:auto}
+@media(max-width:700px){.trust-points{grid-template-columns:1fr}.trust-badge{flex-basis:140px;padding:20px 10px 17px}.trust-badge svg{width:84px;height:84px}.trust-point{padding:20px}.trust-point p{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.trust-badge{transition:none}.trust-badge:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -971,6 +988,7 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
   <a href="#hora-pico" data-sec="hora-pico" aria-label="Capacidad de llamadas"><span>10 llamadas</span></a>
   <a href="#perdida" data-sec="perdida" aria-label="Calculadora de llamadas perdidas"><span>Calculadora</span></a>
   <a href="#planes" data-sec="planes" aria-label="Planes y precios"><span>Planes</span></a>
+  <a href="#seguridad" data-sec="seguridad" aria-label="Seguridad y cumplimiento"><span>Seguridad</span></a>
   <a href="#preguntas" data-sec="preguntas" aria-label="Preguntas frecuentes"><span>Preguntas</span></a>
 </nav>
 <header class="top hide" id="topbar">
@@ -1276,6 +1294,48 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
   <p class="enterprise">¿5,000+ llamadas al mes o varias localidades?<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Cotizaci%C3%B3n%20plan%20Empresarial" target="_blank" rel="noopener">Pide la cotización Empresarial →</a></p>
 </section>
 
+<!-- ============ SEGURIDAD Y CUMPLIMIENTO ============ -->
+<section class="blk" id="seguridad">
+  <div class="sec-k">Seguridad y cumplimiento</div>
+  <h2>Confianza respaldada por <em>estándares internacionales</em></h2>
+  <p class="lead">Nuestro servicio opera sobre infraestructura certificada SOC 2 Tipo I y II e ISO 27001.</p>
+  <div class="trust-grid">
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M60 20l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19V25z" fill="none" stroke="#ff4a3d" stroke-width="2.5" stroke-linejoin="round"/><path d="M53 36l5 5 9-10" fill="none" stroke="#f5f2ec" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="82" text-anchor="middle" font-size="19" font-weight="900" fill="#f5f2ec">SOC 2</text><text class="mono" x="60" y="97" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">TIPO I · II</text></svg>
+      <b>SOC 2</b><span>Tipo I y II · controles de seguridad</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M54 24h12v8h8v12h-8v8H54v-8h-8V32h8z" fill="#ff4a3d"/><text x="60" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#f5f2ec">HIPAA</text><text class="mono" x="60" y="98" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">ACUERDOS BAA</text></svg>
+      <b>HIPAA</b><span>Protección de información de salud</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><g fill="#ff4a3d"><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(30 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(60 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(90 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(120 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(150 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(180 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(210 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(240 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(270 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(300 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(330 60 54)"/></g><text x="60" y="62" text-anchor="middle" font-size="18" font-weight="900" fill="#f5f2ec">GDPR</text><text class="mono" x="60" y="104" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">PRIVACIDAD</text></svg>
+      <b>GDPR</b><span>Protección de datos personales</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">27001</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2022</text></svg>
+      <b>ISO 27001:2022</b><span>Seguridad de la información</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">27701</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2019</text></svg>
+      <b>ISO 27701:2019</b><span>Privacidad de la información</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">42001</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2023</text></svg>
+      <b>ISO 42001:2023</b><span>Gestión responsable de IA</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="92" height="92" rx="18" fill="#141419" stroke="#e8261c" stroke-width="2"/><rect x="22" y="22" width="76" height="76" rx="13" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M53 40v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#ff4a3d" stroke-width="2.5"/><rect x="47" y="40" width="26" height="19" rx="4" fill="none" stroke="#ff4a3d" stroke-width="2.5"/><circle cx="60" cy="49.5" r="3" fill="#f5f2ec"/><text x="60" y="86" text-anchor="middle" font-size="19" font-weight="900" fill="#f5f2ec">CCPA</text><text class="mono" x="60" y="99" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">PRIVACIDAD</text></svg>
+      <b>CCPA</b><span>Privacidad del consumidor</span>
+    </div>
+  </div>
+  <div class="trust-points">
+    <div class="trust-point"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><p>Firmamos acuerdos BAA para proteger la información de salud de tus pacientes.</p></div>
+    <div class="trust-point"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span><p>Cumplimiento HIPAA y GDPR en el manejo de datos.</p></div>
+  </div>
+  <p class="trust-note">Las certificaciones y distintivos corresponden a la infraestructura tecnológica sobre la que opera el servicio.</p>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section class="blk" id="preguntas" style="padding-top:20px">
   <div class="sec-k">Preguntas frecuentes</div>
@@ -1303,7 +1363,7 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
 </main>
 <footer>
   <span><b style="color:var(--ink)">Servicios PR</b> · Recepcionista con IA 24/7 para negocios en Puerto Rico<br>Contesta, agenda y documenta cada llamada.</span>
-  <span><a href="#resumen">Resumen</a> · <a href="#jugable">Demostración</a> · <a href="#hora-pico">Capacidad</a> · <a href="#perdida">Calculadora</a> · <a href="#planes">Planes</a> · <a href="#preguntas">Preguntas</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a></span>
+  <span><a href="#resumen">Resumen</a> · <a href="#jugable">Demostración</a> · <a href="#hora-pico">Capacidad</a> · <a href="#perdida">Calculadora</a> · <a href="#planes">Planes</a> · <a href="#seguridad">Seguridad</a> · <a href="#preguntas">Preguntas</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a></span>
 </footer>
 
 <div class="sticky-cta hide" id="sticky-cta"><a id="sticky-cta-link" href="#planes">Ver planes desde $440/mes →</a></div>
@@ -1490,7 +1550,7 @@ $("#plan-grid").innerHTML=plans.map(function(pl){
   +'<a class="btn '+(pl.hot?"btn-red":"btn-ghost")+'" href="'+pl.url+'" target="_blank" rel="noopener">Comprar '+pl.n+'</a></div>';
 }).join("");
 /* secciones vivas: se revelan al bajar y responden al toque */
-$$("section.blk > .sec-k, section.blk > h2, section.blk > .lead, section.blk > div > .sim-tag, .fact-card, .process, .summary-actions, .demo > *, .split > *, .calc > .card, .vs > div, .include-strip, .plan, details, .final > *").forEach(function(el,i){
+$$("section.blk > .sec-k, section.blk > h2, section.blk > .lead, section.blk > div > .sim-tag, .fact-card, .process, .summary-actions, .demo > *, .split > *, .calc > .card, .vs > div, .include-strip, .plan, .trust-badge, .trust-point, .trust-note, details, .final > *").forEach(function(el,i){
   el.setAttribute("data-fx",((i%3)*.07).toFixed(2));
   if(el.classList.contains("plan")||el.parentNode.classList.contains("vs"))el.dataset.rot=(i%2?1.6:-1.6);});
 $$(".vs > div").forEach(function(card){card.onclick=function(){
