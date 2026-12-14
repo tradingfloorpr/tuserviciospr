@@ -67,7 +67,7 @@ img{max-width:100%}button{font:inherit;cursor:pointer}
 .spr-app .spr-label span{font:600 11px 'IBM Plex Mono';letter-spacing:.16em;color:var(--green)}
 .icons{position:absolute;left:22px;right:22px;bottom:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;text-align:center;opacity:.82}
 .icon{font-size:10.5px;color:#ddd;font-weight:600;min-width:0;white-space:nowrap}.icon .tile{width:min(52px,100%);aspect-ratio:1;height:auto;margin:0 auto 5px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35)}.icon .tile svg,.menu-row .mt svg{width:24px;height:24px}
-.t-call,.t-chat,.t-cal,.t-doc{background:#1c1c22;color:#ff4a3d!important;border:1px solid rgba(255,255,255,.14)}
+.t-call,.t-chat,.t-cal,.t-plan{background:#1c1c22;color:#ff4a3d!important;border:1px solid rgba(255,255,255,.14)}
 .hint{position:absolute;z-index:12;bottom:12px;left:50%;transform:translateX(-50%);text-align:center;font:600 11px 'IBM Plex Mono';letter-spacing:.3em;color:#6f6a5f;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
 .hint .chev{width:18px;height:18px;margin:0 auto;border-right:3px solid #ff4a3d;border-bottom:3px solid #ff4a3d;transform:rotate(45deg);animation:chev 1.6s ease-in-out infinite}
 @keyframes chev{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.5}50%{transform:rotate(45deg) translate(5px,5px);opacity:1}}
@@ -146,18 +146,6 @@ img{max-width:100%}button{font:inherit;cursor:pointer}
 .slot small{display:block;font-weight:500;color:#a7a29a;margin-top:2px}
 .slot.taken{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.03);box-shadow:0 14px 30px #e8261c55}.slot.taken small{color:#fff}
 .confirm{margin-top:18px;background:var(--red);color:#fff;border-radius:16px;padding:15px 17px;font-weight:700;font-size:14.5px;display:flex;gap:11px;align-items:center;opacity:0;transform:translateY(14px);transition:all .5s}.confirm.show{opacity:1;transform:none}
-/* resumen */
-#app-doc{background:linear-gradient(#141419,#0b0b0e)}
-.doc-card{margin-top:20px;background:#17171d;color:#f5f2ec;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px;box-shadow:0 24px 50px #0008;position:relative;overflow:hidden}
-.doc-card h4{font-size:17px;display:flex;justify-content:space-between}.doc-card h4 span{color:var(--red);font:600 11px 'IBM Plex Mono';letter-spacing:.12em}
-.row{display:flex;gap:11px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:14px;align-items:flex-start;opacity:.25;transition:opacity .4s}
-.row.done{opacity:1}.row .ck{width:22px;height:22px;flex:none;border-radius:50%;background:#26262e;display:grid;place-items:center;font-size:12px;color:transparent;transition:all .3s}
-.row.done .ck{background:var(--red);color:#fff}.row b{display:block;font-size:14px}.row span{color:#b9b4aa;font-size:12.5px}
-.stamp{position:absolute;right:14px;bottom:52px;border:3px solid var(--red);color:var(--red);font-weight:900;letter-spacing:.14em;padding:6px 12px;border-radius:8px;transform:rotate(-12deg) scale(2.4);opacity:0;transition:all .35s cubic-bezier(.2,2,.4,1)}
-.stamp.show{transform:rotate(-12deg) scale(1);opacity:.92}
-.lines{margin-top:18px}.lines p{font:600 11px 'IBM Plex Mono';letter-spacing:.18em;color:#b9b4aa;margin-bottom:10px}
-.line-dots{display:flex;gap:7px}.line-dots i{flex:1;height:34px;border-radius:9px;background:#26262e;display:grid;place-items:center;font:600 11px 'IBM Plex Mono';color:#777;transition:all .3s}
-.line-dots i.on{background:var(--red);color:#fff;box-shadow:0 6px 18px #e8261c55}
 /* planes dentro de la app */
 #app-plan{background:linear-gradient(#191920,#0b0b0e)}
 .plan-row{margin-top:13px;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;background:#ffffff06;transition:all .4s}
@@ -198,8 +186,6 @@ img{max-width:100%}button{font:inherit;cursor:pointer}
  .bubbles{gap:8px;margin-top:14px}.bub{font-size:13.5px;padding:10px 13px}
  .week{margin-top:12px;gap:5px}.slots{gap:8px;margin-top:14px}
  .slot{padding:11px 12px;font-size:13.5px}.confirm{margin-top:12px;padding:12px 14px;font-size:13.5px}
- .doc-card{margin-top:14px;padding:16px}.row{padding:9px 0;font-size:13.5px}
- .lines{margin-top:13px}.line-dots i{height:29px}
  .plan-row{margin-top:10px;padding:13px 15px}.plan-row .price{font-size:19px}
 }
 /* ---------- después del viaje ---------- */
@@ -364,7 +350,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
   .app{position:relative;inset:auto;padding:24px 20px 22px}
   .menu-row{min-height:52px}
   .slot{min-height:56px}
-  .stamp{bottom:64px}
 
   /* secciones generales */
   section.blk{padding:46px 16px}
@@ -532,13 +517,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
   .slot{padding:18px;font-size:15.5px;border-radius:17px;transition:border-color .2s,transform .18s}
   .slot:hover{border-color:rgba(255,255,255,.45);transform:translateY(-2px)}
   .confirm{margin-top:16px;padding:17px 19px;font-size:15px}
-  /* resumen */
-  .doc-card{margin-top:26px;padding:24px;border-radius:24px}
-  .row{padding:15px 0;font-size:15px}
-  .row b{font-size:15px}
-  .row span{font-size:13.5px}
-  #app-doc .lines{margin-top:auto}
-  .line-dots i{height:40px;font-size:12px}
   /* planes en la app */
   #app-plan .plan-row:first-of-type{margin-top:auto}
   .plan-row{margin-top:15px;padding:20px 22px;border-radius:20px;transition:border-color .2s,background .2s,transform .2s}
@@ -708,14 +686,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
   #app-cal .slots{padding-top:14px;gap:10px}
   .slot{padding:14px 16px;font-size:15px;border-radius:16px}
   .confirm{margin-top:14px;padding:14px 16px;font-size:14.5px}
-  /* resumen */
-  .doc-card{margin-top:18px;padding:20px;border-radius:22px}
-  .row{padding:11px 0;font-size:14.5px}
-  .row b{font-size:14.5px}
-  .row span{font-size:13px}
-  .stamp{bottom:44px}
-  #app-doc .lines{padding-top:16px}
-  .line-dots i{height:34px}
   /* planes en la app */
   #app-plan h3+.sub{margin-bottom:14px}
   .plan-row{margin-top:11px;padding:15px 19px;border-radius:18px}
@@ -803,13 +773,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
   #app-cal .slots{padding-top:11px;gap:9px}
   .slot{padding:12px 14px;font-size:14.5px;border-radius:14px}
   .confirm{margin-top:11px;padding:12px 14px;font-size:14px}
-  .doc-card{margin-top:13px;padding:15px;border-radius:20px}
-  .row{padding:7px 0;font-size:14px}
-  .row b{font-size:14px}
-  .row span{font-size:12.5px}
-  .stamp{bottom:38px}
-  #app-doc .lines{padding-top:11px}
-  .line-dots i{height:28px}
   #app-plan h3+.sub{margin-bottom:11px}
   .plan-row{margin-top:8px;padding:11px 15px;border-radius:16px}
   .plan-row b{font-size:15px}
@@ -890,13 +853,6 @@ footer a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
   #app-cal .slots{padding-top:9px;gap:7px}
   .slot{padding:10px 12px;font-size:14px;border-radius:13px}
   .confirm{margin-top:9px;padding:10px 12px;font-size:13.5px}
-  .doc-card{margin-top:11px;padding:13px;border-radius:18px}
-  .row{padding:6px 0;font-size:13.5px}
-  .row b{font-size:13.5px}
-  .row span{font-size:12px}
-  .stamp{bottom:32px}
-  #app-doc .lines{padding-top:9px}
-  .line-dots i{height:25px}
   #app-plan h3+.sub{margin-bottom:9px}
   .plan-row{margin-top:7px;padding:10px 14px;border-radius:14px}
   .plan-row b{font-size:14.5px}
@@ -973,7 +929,6 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
 .menu-row[role="button"],.slot[role="button"]{width:100%;font:inherit;text-align:left}
 .menu-row[data-rise]{opacity:1;transform:none}
 .menu-row:focus-visible,.slot:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
-.stamp{right:10px;font-size:13px;letter-spacing:.1em;padding:6px 10px}
 @media(min-width:901px) and (max-width:1180px){
   .top{padding-inline:20px}
   .top nav a{padding:8px 10px;font-size:13px}
@@ -1083,7 +1038,7 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
             <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><b>Llamada entrante</b><span>Respuesta inmediata, 24/7</span></div><span class="go">›</span></div>
             <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><b>Conversación</b><span>Con tu información exacta</span></div><span class="go">›</span></div>
             <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div><b>Calendario</b><span>Agenda durante la llamada</span></div><span class="go">›</span></div>
-            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><div><b>Resumen</b><span>Resumen al terminar</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><div><b>Planes</b><span>Desde $440 al mes</span></div><span class="go">›</span></div>
           </div>
         </div></div>
       </div>
@@ -1153,32 +1108,10 @@ body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoot
         </div></div>
       </div>
 
-      <!-- 5 · RESUMEN -->
+      <!-- 5 · PLANES -->
       <div class="scene" data-scene="4">
         <div class="scene-copy">
-          <div class="kicker">04 · Resumen</div>
-          <h2>Recibes el resumen <em>al terminar</em>.</h2>
-          <p>Al terminar, recibes quién llamó, qué necesitaba, la cita agendada y el próximo paso. Si entran hasta diez llamadas a la vez, todas reciben atención.</p>
-          <div class="proof"><span class="chip"><b>10</b> llamadas simultáneas</span><span class="chip">Resumen documentado</span></div>
-        </div>
-        <div class="visual"><div class="app" id="app-doc">
-          <h3>Resumen de la llamada</h3><p class="sub">Información clara para dar seguimiento.</p>
-          <div class="doc-card">
-            <h4>Cliente nuevo <span>AHORA</span></h4>
-            <div class="row" data-row><span class="ck">✓</span><div><b>Número guardado</b><span>Registrado automáticamente</span></div></div>
-            <div class="row" data-row><span class="ck">✓</span><div><b>Pidió cita para esta semana</b><span>Jueves · 10:00 a. m. · confirmada</span></div></div>
-            <div class="row" data-row><span class="ck">✓</span><div><b>Próximo paso anotado</b><span>Dar seguimiento el día antes</span></div></div>
-            <div class="row" data-row><span class="ck">✓</span><div><b>Resumen enviado a ti</b><span>Listo para tu seguimiento</span></div></div>
-            <div class="stamp" id="stamp">COMPLETADA</div>
-          </div>
-          <div class="lines"><p>CAPACIDAD SIMULTÁNEA</p><div class="line-dots" id="lineDots"></div></div>
-        </div></div>
-      </div>
-
-      <!-- 6 · PLANES -->
-      <div class="scene" data-scene="5">
-        <div class="scene-copy">
-          <div class="kicker">05 · Precio</div>
+          <div class="kicker">04 · Precio</div>
           <h2>Planes desde <em>$440 al mes</em>.</h2>
           <p>Todos los planes incluyen la misma recepcionista 24/7. Eliges según la cantidad de llamadas que recibes al mes; la configuración inicial es $500, una sola vez.</p>
           <div class="proof"><span class="chip">Desde $440/mes</span><span class="chip">Configuración inicial $500</span><span class="chip">Pago con Stripe</span></div>
@@ -1407,8 +1340,6 @@ var waveOn=false,entryWaveOn=false,t0=performance.now();
   wave3Bars.forEach(function(b,i){b.style.height=(entryWaveOn?10+Math.abs(Math.sin(t*6.4+i*.5))*44:8)+"px"});
   requestAnimationFrame(animWave)})(t0);
 
-/* líneas 1-10 */
-for(var li=1;li<=10;li++){var d=document.createElement("i");d.textContent=li;$("#lineDots").appendChild(d)}
 
 /* ============ EL VIAJE + TODO LO DEMÁS, CON SCROLL ============
    Teléfono grande → entras por el logo → titular → y de inmediato,
@@ -1422,8 +1353,8 @@ addEventListener("pointermove",function(e){mouseX=(e.clientX/innerWidth-.5)*2;mo
 var callStart=null,slotBooked=null,counted=false,countAnim=null;
 
 var _lastY=-1,_lastMX=99,_frame=0;
-var _rise=$$("[data-rise]"),_bubs=$$("#bubbles .bub"),_rows=$$("[data-row]"),
-    _dots=$$("#lineDots i"),_prows=$$("[data-planrow]"),_fx=null;
+var _rise=$$("[data-rise]"),_bubs=$$("#bubbles .bub"),
+    _prows=$$("[data-planrow]"),_fx=null;
 function render(){
   _frame++;
   if(scrollY===_lastY&&mouseX===_lastMX&&(_frame%24)!==0){requestAnimationFrame(render);return}
@@ -1489,16 +1420,12 @@ function render(){
     slot.innerHTML=booked?'10:00 a. m.<small>✓ Cliente nuevo · cita agendada</small>':'10:00 a. m.<small>Disponible</small>';}
   $("#confirm").classList.toggle("show",qs[3]>.43);
 
-  /* resumen + las 10 líneas se encienden */
-  _rows.forEach(function(r,i){r.classList.toggle("done",qs[4]>.13+i*.06)});
-  $("#stamp").classList.toggle("show",qs[4]>.46);
-  _dots.forEach(function(dd,i){dd.classList.toggle("on",qs[4]>.35+i*.02)});
 
   /* planes dentro de la app */
-  _prows.forEach(function(r,i){var on=qs[5]>.09+i*.06;
+  _prows.forEach(function(r,i){var on=qs[4]>.09+i*.06;
     r.style.opacity=on?1:.25;
-    r.style.transform=on?(r.id==="plan-hot"&&qs[5]>.4?"scale(1.035)":"none"):"translateY(14px)"});
-  $("#plan-hot").classList.toggle("hot",qs[5]>.4);
+    r.style.transform=on?(r.id==="plan-hot"&&qs[4]>.4?"scale(1.035)":"none"):"translateY(14px)"});
+  $("#plan-hot").classList.toggle("hot",qs[4]>.4);
 
   /* bloques de abajo: entran y se mueven con el scroll, nunca quietos ni invisibles */
   if(!RM){if(!_fx||!_fx.length)_fx=$$("[data-fx]");_fx.forEach(function(el){
