@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios PR | Recepcionista con IA 24/7 para negocios</title>
+<meta name="description" content="Sofia contesta las llamadas de tu negocio 24/7 en español e inglés, agenda citas y envía el resumen de cada llamada. Hasta 10 llamadas simultáneas. Planes desde $440/mes.">
+<link rel="icon" href="assets/img/logo-spr.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrumental+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a09; --bg2:#100e0c; --panel:#15120f; --panel2:#1a1712;
+  --line:#292219; --line2:#3a3125;
+  --ink:#f5f1ea; --mut:#a89d8d; --dim:#6f6656;
+  --red:#e5322d; --red-d:#b91f1a;
+  --rad:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.mono{font-family:'IBM Plex Mono',monospace}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,10,9,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.01em;font-size:17px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand small{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:9.5px;letter-spacing:.24em;color:var(--mut)}
+/* ---------- botones / CTA único ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:999px;border:1px solid var(--red);text-decoration:none;cursor:pointer;transition:transform .12s ease,background .2s}
+.btn:hover{background:var(--red-d)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--mut);background:transparent}
+.btn.sm{padding:10px 20px;font-size:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* ---------- hero ---------- */
+.hero{padding:64px 0 30px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 78% -60px,rgba(229,50,45,.14),transparent 65%);pointer-events:none}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.4rem);font-weight:900;line-height:1.02;letter-spacing:-.015em;margin:20px 0 20px;max-width:15.5ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:clamp(1.06rem,2vw,1.28rem);color:#ddd5c7;max-width:56ch}
+.lede b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 30px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;color:#d9d1c2}
+.chip b{color:#fff}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* ---------- demo ---------- */
+.demo-card{margin-top:44px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:26px;padding:26px;position:relative}
+.sim-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line2);padding:6px 11px;border-radius:999px}
+.demo-grid{display:grid;grid-template-columns:340px 1fr;gap:26px;margin-top:20px}
+.step-k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin:18px 0 9px}
+.step-k:first-child{margin-top:0}
+.choice-row{display:flex;flex-wrap:wrap;gap:8px}
+.choice{background:#0e0c0a;color:#d9d1c2;border:1px solid var(--line2);border-radius:999px;padding:10px 16px;font:600 14px 'Archivo',sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
+.choice:hover{border-color:var(--mut)}
+.choice.on{border-color:var(--red);color:#fff;background:rgba(229,50,45,.13)}
+.choice.phrase{display:block;width:100%;text-align:left;border-radius:14px;margin-bottom:8px;font-weight:500}
+.choice.phrase[disabled]{opacity:.4;pointer-events:none}
+.wfull{width:100%;justify-content:center}
+.stagebox{background:#0a0908;border:1px solid var(--line);border-radius:20px;padding:22px;min-height:340px;display:flex;flex-direction:column}
+.ring-head{display:flex;align-items:center;gap:14px}
+.ring-ava{width:46px;height:46px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;flex:none}
+#ring-state{font-weight:700;font-size:17px}
+#ring-sub{color:var(--mut);font-size:13.5px}
+.wave{display:flex;gap:3px;align-items:center;height:26px;margin:16px 0 4px}
+.wave i{width:3.5px;border-radius:2px;background:#4a4133;height:6px}
+.wave.live i{background:var(--red);animation:wv 0.9s ease-in-out infinite alternate}
+.wave i:nth-child(3n){animation-delay:.15s}.wave i:nth-child(4n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
+@keyframes wv{from{height:5px}to{height:24px}}
+#transcript{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.bub{max-width:88%;padding:11px 14px;border-radius:15px;font-size:14.5px;line-height:1.45}
+.bub small{display:block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.18em;color:var(--mut);margin-bottom:4px}
+.bub.sofia{background:#1d1913;border:1px solid var(--line2);align-self:flex-start;border-bottom-left-radius:5px}
+.bub.client{background:#262019;border:1px solid var(--line2);align-self:flex-end;border-bottom-right-radius:5px}
+.bub.speaking{outline:2px solid var(--red);outline-offset:2px}
+.mini-cal{margin-top:14px;border:1px dashed var(--line2);border-radius:14px;padding:13px 15px;font-size:14px;color:var(--mut);display:none}
+.mini-cal.show{display:block}
+.mini-cal b{color:var(--ink)}
+
+/* ===== capítulos scrollytelling (v5) ===== */
+.story-sec{padding:70px 0 10px}
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:start;margin-top:26px}
+.stage{position:sticky;top:84px;height:520px;background:linear-gradient(180deg,#171410,#100e0c);border:1px solid var(--line2);border-radius:26px;overflow:hidden}
+.stage-panel{position:absolute;inset:0;padding:30px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(26px) scale(.985);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+.stage-panel.on{opacity:1;transform:none;pointer-events:auto}
+.call-card{text-align:center}
+.call-ava{width:96px;height:96px;border-radius:50%;background:var(--red);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;color:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,50,45,.45)}50%{box-shadow:0 0 0 26px rgba(229,50,45,0)}}
+.call-name{font-size:1.5rem;font-weight:800}
+.call-sub{color:var(--mut);font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.stage .bub{max-width:92%}
+.cal-card,.sum-card{border:1px solid var(--line2);border-radius:18px;padding:22px;background:#0c0a09}
+.cal-card b,.sum-card b{font-size:1.15rem}
+.cal-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d9d1c2}
+.cal-row:last-child{border-bottom:none}
+.cal-row span{color:var(--mut)}
+.okline{color:var(--red);font-weight:700}
+.chapter{min-height:72vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.chapter .cnum{font-family:'IBM Plex Mono',monospace;color:var(--red);font-weight:600;letter-spacing:.3em;font-size:12px}
+.chapter h3{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:900;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em;margin:12px 0 14px}
+.chapter p{color:var(--mut);font-size:1.08rem;max-width:42ch}
+.ring-strip{display:flex;align-items:center;gap:14px;margin-top:30px}
+.ring-dot{width:52px;height:52px;flex:none;border-radius:50%;border:1.5px solid var(--red);color:var(--red);display:flex;align-items:center;justify-content:center;font-size:21px;animation:pulse 1.6s infinite}
+.ring-strip p{color:var(--mut);font-size:14px}
+@media (max-width:900px){
+ .story{grid-template-columns:1fr}
+ .stage{top:70px;height:330px}
+ .stage-panel{padding:20px}
+ .chapter{min-height:52vh}
+}
+/* ---------- secciones editoriales ---------- */
+section.blk{padding:84px 0 10px}
+.sec-head{display:flex;align-items:flex-end;gap:20px;border-top:1px solid var(--line);padding-top:34px;margin-bottom:12px}
+.sec-num{font-size:clamp(3.4rem,8vw,5.6rem);font-weight:900;line-height:.85;color:transparent;-webkit-text-stroke:1.5px #453a2c;flex:none}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+.sec-head h2 em{font-style:normal;color:var(--red)}
+.lead{color:var(--mut);font-size:1.05rem;max-width:62ch}
+/* calculadora */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:26px}
+.f-row{margin-bottom:22px}
+.f-row:last-child{margin-bottom:0}
+.f-lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;margin-bottom:9px}
+.f-lab output{font-family:'IBM Plex Mono',monospace;color:#fff;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--red);height:28px;cursor:pointer}
+.formula{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim);margin-top:16px;line-height:1.7}
+.loss-lab{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+#loss-num{font-size:clamp(3rem,7.5vw,4.6rem);font-weight:900;color:var(--red);line-height:1.02;letter-spacing:-.02em;margin:8px 0 4px}
+#loss-text{color:#ddd5c7;font-size:15.5px}
+.anchor-strip{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.anchor{flex:1;min-width:230px;border:1px solid var(--line2);border-radius:16px;padding:18px 20px;background:var(--bg2)}
+.anchor small{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:6px}
+.anchor b{font-size:1.65rem;font-weight:900}
+.anchor.win{border-color:var(--red)}
+.reco{margin-top:22px;border:1px solid var(--line2);border-radius:16px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--bg2)}
+.reco b{font-size:1.2rem}
+.reco p{color:var(--mut);font-size:14px;max-width:52ch}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.compare ul{list-style:none}
+.compare li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:#d9d1c2}
+.compare li:last-child{border-bottom:none}
+.compare h3{font-size:1.05rem;margin-bottom:8px}
+.x{color:var(--dim);font-weight:700;margin-right:8px}
+.ok{color:var(--red);font-weight:800;margin-right:8px}
+/* hora pico */
+.peak-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.peak-count{font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:600;margin:10px 0 2px}
+.peak-note{color:var(--mut);font-size:14.5px;min-height:44px}
+.peak-dots{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.peak-dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--line2);display:block}
+.peak-dots i.good{border-color:var(--red);background:var(--red)}
+.peak-dots i.bad{border-color:#57503f;background:#57503f}
+/* resumen / hechos */
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.fact small{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.fact b{display:block;font-size:1.28rem;font-weight:800;margin:9px 0 7px;line-height:1.15}
+.fact p{color:var(--mut);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.step i{font-style:normal;font-family:'IBM Plex Mono',monospace;color:var(--red);font-weight:600;font-size:13px}
+.step b{display:block;font-size:1.08rem;margin:8px 0 6px}
+.step p{color:var(--mut);font-size:14.5px}
+/* planes */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:var(--red)}
+.plan .tag{position:absolute;top:-12px;left:22px;background:var(--red);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.16em;padding:5px 11px;border-radius:999px}
+.plan h3{font-size:1.25rem;font-weight:800}
+.plan .vol{color:var(--mut);font-size:13.5px;font-family:'IBM Plex Mono',monospace;margin:5px 0 16px}
+.plan .price{font-size:2.5rem;font-weight:900;line-height:1}
+.plan .price small{font-size:1rem;color:var(--mut);font-weight:600}
+.plan .first{color:var(--mut);font-size:13.5px;margin:11px 0 20px}
+.plan .btn{margin-top:auto;justify-content:center}
+.includes{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.ent-note{margin-top:20px;color:var(--mut);font-size:15px}
+.ent-note a{color:#fff;font-weight:600}
+/* seguridad */
+.risk-list{margin-top:26px;border-top:1px solid var(--line)}
+.risk-row{display:flex;justify-content:space-between;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
+.risk-name{color:#d9d1c2}
+.risk-ok{color:var(--red);font-weight:700;white-space:nowrap}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin-top:28px}
+.trust-badge{text-align:center;color:var(--mut);font-size:12px}
+.trust-badge svg{width:86px;height:86px}
+.fineprint{color:var(--dim);font-size:13px;margin-top:20px;max-width:70ch}
+/* faq */
+.faq{margin-top:26px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:19px 2px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-weight:800}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{color:var(--mut);padding:0 2px 20px;max-width:68ch}
+/* cta band + cierre */
+.cta-band{margin-top:44px;border:1px solid var(--line2);border-radius:22px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.cta-band p{font-size:1.25rem;font-weight:700}
+.cta-band p b{color:var(--red)}
+.final{padding:90px 0 30px;text-align:center}
+.final h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.05;max-width:20ch;margin:0 auto 16px}
+.final p{color:var(--mut);max-width:52ch;margin:0 auto 28px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0 40px;color:var(--dim);font-size:13.5px}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:var(--mut)}
+.topbar .btn{white-space:nowrap}
+.brand small{white-space:nowrap}
+@media (max-width:480px){.brand small{display:none}}
+@media (max-width:900px){
+  .demo-grid,.calc-grid,.compare,.peak-grid{grid-template-columns:1fr}
+  .fact-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .plan-grid{grid-template-columns:1fr}
+  section.blk{padding:60px 0 6px}
+  .risk-row{flex-direction:column;gap:2px}
+  .cta-band{justify-content:center;text-align:center}
+}
+</style>
+<style>
+#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;z-index:80}
+#glow{position:fixed;width:560px;height:560px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(229,50,45,.08),transparent 62%);transform:translate(-50%,-50%);left:-999px;top:-999px}
+main{position:relative;z-index:1}
+.hero h1 em,.serif{font-family:'Instrumental Serif',serif;font-style:italic;font-weight:400;color:var(--red);letter-spacing:0}
+.hero h1 em{font-size:1.05em}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#0d0b09;padding:15px 0;margin-top:56px}
+.marquee-track{display:flex;align-items:center;gap:26px;width:max-content;animation:mq 30s linear infinite}
+.marquee-track span{font-weight:900;text-transform:uppercase;font-size:clamp(1.3rem,3.4vw,2.1rem);letter-spacing:.01em;white-space:nowrap}
+.marquee-track span.out{color:transparent;-webkit-text-stroke:1px #6b5f4c}
+.marquee-track i{color:var(--red);font-style:normal;font-size:1.1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.35) 50%,transparent 68%);transform:translateX(-130%);transition:transform .65s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(130%)}
+.plan{position:relative}
+.plan::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(229,50,45,.13),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.plan:hover::before{opacity:1}
+.stage-panel.on>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.stage-panel.on>*:nth-child(2){animation-delay:.07s}.stage-panel.on>*:nth-child(3){animation-delay:.14s}.stage-panel.on>*:nth-child(4){animation-delay:.21s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.stage .bub{font-size:13.5px;padding:9px 12px}.stage-panel{padding:18px}}
+@media (prefers-reduced-motion:reduce){.marquee-track,.call-ava,.ring-dot{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><img src="assets/img/logo-spr.png" alt="Servicios PR"><span>Servicios PR<small>RECEPCIONISTA CON IA</small></span></div>
+    <a class="btn sm" href="#planes">Activa a Sofia</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO + DEMO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Recepcionista con IA · Puerto Rico</div>
+    <h1>¿Cuántas llamadas pierde tu negocio <em>cuando nadie contesta?</em></h1>
+    <p class="lede"><b>Asegura todas las llamadas de tu negocio con el servicio de agentes AI.</b> Sofia contesta 24/7 en español e inglés, agenda citas durante la llamada y te envía el resumen al terminar. Sin señal de ocupado, aunque entren diez llamadas a la vez.</p>
+    <div class="chips">
+      <span class="chip"><b>24/7</b> cobertura</span>
+      <span class="chip"><b>10</b> llamadas simultáneas</span>
+      <span class="chip"><b>ES · EN</b> sin mezclar</span>
+      <span class="chip">Desde <b>$440/mes</b></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#planes">Activa a Sofia</a>
+      <a class="btn ghost" href="#demo-sec">Escuchar a Sofia ↓</a>
+    </div>
+
+    
+  </div>
+</div>
+
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<span>Contesta</span><i>•</i><span class="out">Agenda</span><i>•</i><span>Documenta</span><i>•</i><span class="out">24/7</span><i>•</i><span>Español · Inglés</span><i>•</i><span class="out">Sin ocupado</span><i>•</i>
+<span>Contesta</span><i>•</i><span class="out">Agenda</span><i>•</i><span>Documenta</span><i>•</i><span class="out">24/7</span><i>•</i><span>Español · Inglés</span><i>•</i><span class="out">Sin ocupado</span><i>•</i>
+</div></div>
+<!-- ================= CAPÍTULOS · SCROLLYTELLING ================= -->
+<div class="story-sec" id="historia">
+  <div class="wrap">
+    <div class="kicker">La llamada, paso a paso</div>
+    <h2 style="font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;line-height:1.05;margin-top:12px">Así trabaja Sofia,<br><span class="serif">llamada tras llamada</span></h2>
+    <div class="story">
+      <div class="stage" id="stage" data-state="0">
+        <div class="stage-panel on" data-panel="0">
+          <div class="call-card">
+            <div class="call-ava">S</div>
+            <div class="call-name">Llamada entrante</div>
+            <div class="call-sub">Tu negocio · Ahora mismo</div>
+            <div class="wave live" style="justify-content:center;margin-top:22px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="stage-panel" data-panel="1">
+          <div class="bub sofia"><small>SOFIA</small>Gracias por llamar. ¿En qué le puedo ayudar?</div>
+          <div class="bub client"><small>CLIENTE</small>Buenas, necesito una cita para esta semana.</div>
+          <div class="bub sofia"><small>SOFIA</small>Claro que sí. Tengo espacio este jueves a las diez de la mañana. ¿Le funciona?</div>
+          <div class="bub client"><small>CLIENTE</small>Perfecto.</div>
+        </div>
+        <div class="stage-panel" data-panel="2">
+          <div class="cal-card"><b>Tu calendario</b>
+            <div class="cal-row"><span>Paciente</span>Cliente nuevo</div>
+            <div class="cal-row"><span>Fecha</span>Jueves</div>
+            <div class="cal-row"><span>Hora</span>10:00 a. m.</div>
+            <div class="cal-row"><span>Estado</span><span class="okline">✓ Agendada y confirmada</span></div>
+          </div>
+        </div>
+        <div class="stage-panel" data-panel="3">
+          <div class="sum-card"><b>Resumen de la llamada</b>
+            <div class="cal-row"><span>Quién llamó</span>Cliente nuevo</div>
+            <div class="cal-row"><span>Qué necesitaba</span>Una cita esta semana</div>
+            <div class="cal-row"><span>Resultado</span><span class="okline">✓ Cita agendada · Jueves 10:00 a. m.</span></div>
+            <div class="cal-row"><span>Audio y transcripción</span>Disponibles</div>
+          </div>
+        </div>
+      </div>
+      <div class="chapters">
+        <div class="chapter" data-ch="0"><div class="cnum">CAPÍTULO 01</div><h3>Suena</h3><p>El teléfono suena — de día, de noche, fines de semana y feriados — y siempre hay alguien: Sofia contesta al primer timbre, saludando con el nombre de tu negocio.</p></div>
+        <div class="chapter" data-ch="1"><div class="cnum">CAPÍTULO 02</div><h3>Contesta</h3><p>Conversación natural en español o en inglés, un idioma por llamada y sin mezclar. Responde precios, horarios y servicios con la información real de tu negocio.</p></div>
+        <div class="chapter" data-ch="2"><div class="cnum">CAPÍTULO 03</div><h3>Agenda</h3><p>Verifica tu disponibilidad real y la cita queda agendada durante la misma llamada, con confirmación por mensaje para el cliente. Sin idas y vueltas.</p></div>
+        <div class="chapter" data-ch="3"><div class="cnum">CAPÍTULO 04</div><h3>Documenta</h3><p>Al colgar recibes el resumen de cada llamada: quién llamó, qué necesitaba y qué quedó agendado. Nada se pierde, todo queda registrado.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DEMO JUGABLE ================= -->
+<section class="blk" id="demo-sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">▶</div><div><div class="kicker">Demostración</div><h2>Ahora pruébala <em>tú mismo</em></h2></div></div>
+    <p class="lead">Esta es la misma Sofia que contestaría en tu negocio. Inicia la llamada y elige las preguntas.</p>
+<div class="demo-card" id="demo" data-reveal>
+      <span class="sim-tag">Simulación interactiva · Voz real pregrabada</span>
+      <div class="demo-grid">
+        <div>
+          <div class="step-k">Paso 1 · Tipo de negocio</div>
+          <div class="choice-row" id="play-biz" role="group" aria-label="Tipo de negocio">
+            <button class="choice on" data-biz="clinica">Clínica</button>
+            <button class="choice" data-biz="restaurante">Restaurante</button>
+            <button class="choice" data-biz="taller">Taller / Servicios</button>
+          </div>
+          <div class="step-k">Paso 2 · Inicia y contesta la llamada</div>
+          <button class="btn wfull" id="btn-ring">☎&nbsp; Iniciar la llamada</button>
+          <div class="step-k">Paso 3 · Elige la pregunta del cliente</div>
+          <div id="play-phrases">
+            <button class="choice phrase" data-intent="cita" disabled>“Buenas, necesito una cita para esta semana.”</button>
+            <button class="choice phrase" data-intent="horario" disabled>“¿Cuál es el horario? ¿Abren el sábado?”</button>
+            <button class="choice phrase" data-intent="precio" disabled>“¿Cuánto cuesta el servicio?”</button>
+          </div>
+          <button class="btn ghost wfull" id="btn-replay" style="display:none">↻&nbsp; Repetir la llamada</button>
+          <p style="color:var(--mut);font-size:13.5px;margin-top:16px">El audio solo se reproduce cuando lo solicitas. En tu línea real, Sofia responde con tus servicios, precios y horarios.</p>
+        </div>
+        <div class="stagebox">
+          <div class="ring-head">
+            <div class="ring-ava">S</div>
+            <div>
+              <div id="ring-state">Demostración lista</div>
+              <div id="ring-sub">Selecciona «Iniciar la llamada» para comenzar.</div>
+            </div>
+          </div>
+          <div class="wave" id="wave-play" aria-hidden="true"></div>
+          <div id="transcript" aria-live="polite" aria-label="Transcripción de la llamada"></div>
+          <div class="mini-cal" id="mini-cal"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 · LA PÉRDIDA ================= -->
+<section class="blk" id="perdida">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">01</div><div><div class="kicker">La pérdida, en números</div><h2>Calcula el costo de las <em>llamadas perdidas</em></h2></div></div>
+    <p class="lead">Introduce tus propios números. La calculadora estima el ingreso mensual que podrías estar perdiendo por llamadas sin contestar y recomienda un plan según tu volumen total.</p>
+    <div class="calc-grid">
+      <div class="card" data-reveal>
+        <div class="f-row"><div class="f-lab"><label for="r-missed">Llamadas sin contestar por semana</label><output id="o-missed">6</output></div><input type="range" id="r-missed" min="0" max="60" value="6"></div>
+        <div class="f-row"><div class="f-lab"><label for="r-value">Valor de un cliente nuevo</label><output id="o-value">$150</output></div><input type="range" id="r-value" min="25" max="2000" step="25" value="150"></div>
+        <div class="f-row"><div class="f-lab"><label for="r-rate">Porcentaje que se convertiría en cliente</label><output id="o-rate">40%</output></div><input type="range" id="r-rate" min="5" max="100" step="5" value="40"></div>
+        <div class="f-row"><div class="f-lab"><label for="r-total">Llamadas totales que recibe tu negocio al mes</label><output id="o-total">100</output></div><input type="range" id="r-total" min="10" max="2500" step="10" value="100"></div>
+        <p class="formula">Estimación mensual = llamadas perdidas por semana × 4.33 × porcentaje de conversión × valor de un cliente nuevo.</p>
+      </div>
+      <div class="card" data-reveal>
+        <div class="loss-lab">Pérdida estimada al mes</div>
+        <div id="loss-num">$1,560</div>
+        <p id="loss-text"></p>
+        <div class="anchor-strip">
+          <div class="anchor"><small>Lo que pierdes</small><b id="anchor-loss">$1,560/mes</b></div>
+          <div class="anchor win"><small>Sofia, desde</small><b>$440/mes</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="reco" data-reveal>
+      <div><div class="loss-lab">Recomendación según tu volumen</div><b id="reco-name">Negocio · $660/mes</b><p id="reco-text"></p></div>
+      <a class="btn" id="reco-btn" href="#planes">Activar el plan</a>
+    </div>
+    <div class="compare">
+      <div class="card" data-reveal><h3>Una persona contestando</h3><ul>
+        <li><span class="x">✕</span>Una llamada a la vez; las demás pueden escuchar ocupado</li>
+        <li><span class="x">✕</span>Cobertura limitada por horario, días libres y vacaciones</li>
+        <li><span class="x">✕</span>La atención se detiene cuando esa persona está ocupada</li>
+        <li><span class="x">✕</span>Notas manuales y seguimiento inconsistente</li>
+      </ul></div>
+      <div class="card" data-reveal><h3>Sofia · Servicios PR</h3><ul>
+        <li><span class="ok">✓</span>Hasta 10 llamadas simultáneas</li>
+        <li><span class="ok">✓</span>Cobertura 24/7, incluidos fines de semana y feriados</li>
+        <li><span class="ok">✓</span>Español e inglés, un idioma por llamada</li>
+        <li><span class="ok">✓</span>Agenda de citas y resumen de cada llamada</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 · ANTES / DESPUÉS ================= -->
+<section class="blk" id="hora-pico">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">02</div><div><div class="kicker">Antes / después · Hora pico</div><h2>10 llamadas simultáneas, <em>sin ocupado</em></h2></div></div>
+    <p class="lead">Compara el resultado cuando diez clientes llaman al mismo tiempo: una persona solo puede atender una llamada; Sofia puede atender las diez.</p>
+    <div style="margin-top:22px"><button class="btn" id="btn-peak">Simular 10 llamadas simultáneas</button></div>
+    <div class="peak-grid">
+      <div class="card" data-reveal><h3>Una persona contestando</h3><div class="peak-count"><span id="peak-human">0</span> / 10 atendidas</div><p class="peak-note" id="peak-human-lost">Atiende una llamada a la vez; las demás pueden escuchar ocupado o abandonar.</p><div class="peak-dots" id="dots-human"></div></div>
+      <div class="card" data-reveal><h3>Sofia · Servicios PR</h3><div class="peak-count"><span id="peak-sofia">0</span> / 10 atendidas</div><p class="peak-note" id="peak-sofia-lost">Atiende hasta diez llamadas al mismo tiempo, sin señal de ocupado.</p><div class="peak-dots" id="dots-sofia"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 · EL SERVICIO ================= -->
+<section class="blk" id="resumen">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">03</div><div><div class="kicker">El servicio en 20 segundos</div><h2>Lo esencial, en <em>20 segundos</em></h2></div></div>
+    <p class="lead">Sofia es una recepcionista con IA configurada para tu negocio. Esto es exactamente lo que hace, la cobertura que recibes y cuánto cuesta empezar.</p>
+    <div class="fact-grid">
+      <article class="fact" data-reveal><small>Qué hace</small><b>Contesta y agenda</b><p>Saluda con el nombre de tu negocio, responde con tu información y agenda citas durante la llamada.</p></article>
+      <article class="fact" data-reveal><small>Cobertura</small><b>24/7 · ES/EN</b><p>Atiende de día, de noche, fines de semana y feriados, en español o en inglés.</p></article>
+      <article class="fact" data-reveal><small>Capacidad</small><b>10 a la vez</b><p>Hasta diez llamadas simultáneas para que tus clientes no escuchen señal de ocupado en hora pico.</p></article>
+      <article class="fact" data-reveal><small>Inversión</small><b>Desde $440/mes</b><p>Configuración inicial de $500, una sola vez, incluida en el primer pago.</p></article>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal><i>PASO 1</i><b>Elige tu plan</b><p>Selecciona el volumen de llamadas que mejor corresponde a tu negocio.</p></div>
+      <div class="step" data-reveal><i>PASO 2</i><b>Comparte tu información</b><p>Servicios, precios, horarios y la forma en que quieres que Sofia atienda.</p></div>
+      <div class="step" data-reveal><i>PASO 3</i><b>Revisa y activa</b><p>Confirmamos la configuración contigo antes de ponerla a trabajar.</p></div>
+    </div>
+    <p class="fineprint">Las demostraciones de esta página están identificadas como simulaciones. En tu línea, Sofia trabaja con la información real de tu negocio.</p>
+  </div>
+</section>
+
+<!-- ================= 04 · PLANES ================= -->
+<section class="blk" id="planes">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">04</div><div><div class="kicker">Planes y precios</div><h2>Precios claros según <em>tu volumen</em></h2></div></div>
+    <p class="lead">Elige por la cantidad de llamadas mensuales. El primer pago incluye tu mensualidad y la configuración inicial de $500; desde el segundo mes pagas solo la mensualidad indicada. El pago se procesa con Stripe.</p>
+    <div class="plan-grid" id="plan-grid" data-reveal></div>
+    <div class="includes">
+      <span class="chip">Todos los planes incluyen</span><span class="chip">Recepcionista 24/7</span><span class="chip">Español e inglés</span><span class="chip">Hasta 10 llamadas simultáneas</span><span class="chip">Agenda de citas</span><span class="chip">Resumen de cada llamada</span>
+    </div>
+    <p class="ent-note">¿5,000+ llamadas al mes o varias localidades? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tuserviciospr@gmail.com&su=Cotizaci%C3%B3n%20plan%20Empresarial" target="_blank" rel="noopener">Pide la cotización Empresarial →</a></p>
+  </div>
+</section>
+
+<!-- ================= 05 · SEGURIDAD ================= -->
+<section class="blk" id="seguridad">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">05</div><div><div class="kicker">Seguridad y cumplimiento</div><h2>Confianza respaldada por <em>estándares internacionales</em></h2></div></div>
+    <p class="lead">Nuestro servicio opera sobre infraestructura certificada SOC 2 Tipo I y II e ISO 27001. Cada riesgo, nombrado y cubierto:</p>
+    <div class="risk-list">
+      <div class="risk-row"><span class="risk-name">Información de salud de tus pacientes</span><span class="risk-ok">✓ Acuerdos BAA firmados</span></div>
+      <div class="risk-row"><span class="risk-name">Datos personales de tus clientes</span><span class="risk-ok">✓ Cumplimiento HIPAA y GDPR</span></div>
+      <div class="risk-row"><span class="risk-name">Seguridad de la información</span><span class="risk-ok">✓ Infraestructura ISO 27001:2022</span></div>
+      <div class="risk-row"><span class="risk-name">Controles de seguridad auditados</span><span class="risk-ok">✓ SOC 2 Tipo I y II</span></div>
+      <div class="risk-row"><span class="risk-name">Privacidad de la información</span><span class="risk-ok">✓ ISO 27701:2019</span></div>
+      <div class="risk-row"><span class="risk-name">Gestión responsable de la IA</span><span class="risk-ok">✓ ISO 42001:2023</span></div>
+    </div>
+<div class="trust-grid">
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M60 20l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19V25z" fill="none" stroke="#ff4a3d" stroke-width="2.5" stroke-linejoin="round"/><path d="M53 36l5 5 9-10" fill="none" stroke="#f5f2ec" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="82" text-anchor="middle" font-size="19" font-weight="900" fill="#f5f2ec">SOC 2</text><text class="mono" x="60" y="97" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">TIPO I · II</text></svg>
+      <b>SOC 2</b><span>Tipo I y II · controles de seguridad</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M54 24h12v8h8v12h-8v8H54v-8h-8V32h8z" fill="#ff4a3d"/><text x="60" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#f5f2ec">HIPAA</text><text class="mono" x="60" y="98" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">ACUERDOS BAA</text></svg>
+      <b>HIPAA</b><span>Protección de información de salud</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><g fill="#ff4a3d"><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(30 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(60 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(90 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(120 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(150 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(180 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(210 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(240 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(270 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(300 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(330 60 54)"/></g><text x="60" y="62" text-anchor="middle" font-size="18" font-weight="900" fill="#f5f2ec">GDPR</text><text class="mono" x="60" y="104" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">PRIVACIDAD</text></svg>
+      <b>GDPR</b><span>Protección de datos personales</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">27001</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2022</text></svg>
+      <b>ISO 27001:2022</b><span>Seguridad de la información</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">27701</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2019</text></svg>
+      <b>ISO 27701:2019</b><span>Privacidad de la información</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">42001</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2023</text></svg>
+      <b>ISO 42001:2023</b><span>Gestión responsable de IA</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="92" height="92" rx="18" fill="#141419" stroke="#e8261c" stroke-width="2"/><rect x="22" y="22" width="76" height="76" rx="13" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M53 40v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#ff4a3d" stroke-width="2.5"/><rect x="47" y="40" width="26" height="19" rx="4" fill="none" stroke="#ff4a3d" stroke-width="2.5"/><circle cx="60" cy="49.5" r="3" fill="#f5f2ec"/><text x="60" y="86" text-anchor="middle" font-size="19" font-weight="900" fill="#f5f2ec">CCPA</text><text class="mono" x="60" y="99" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">PRIVACIDAD</text></svg>
+      <b>CCPA</b><span>Privacidad del consumidor</span>
+    </div>
+  </div>
+    <p class="fineprint">Las certificaciones y distintivos corresponden a la infraestructura tecnológica sobre la que opera el servicio.</p>
+  </div>
+</section>
+
+<!-- ================= 06 · PREGUNTAS ================= -->
+<section class="blk" id="preguntas">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><div class="sec-num">06</div><div><div class="kicker">Preguntas frecuentes</div><h2>Preguntas frecuentes antes de <em>activar</em></h2></div></div>
+    <div class="faq">
+<details><summary>¿Contesta con el nombre de mi negocio?</summary><p>Sí. Sofia saluda con el nombre de tu negocio y responde con tu información: servicios, precios, horarios y la forma en que quieres que atienda. Se configura contigo antes de activarla.</p></details>
+<details><summary>¿Qué pasa si entran varias llamadas a la vez?</summary><p>Se atienden todas. Un agente atiende hasta 10 llamadas simultáneas, así que en tu hora pico nadie escucha señal de ocupado ni espera en fila.</p></details>
+<details><summary>¿Atiende en inglés también?</summary><p>Sí, en español e inglés. Cada llamada se atiende completa en el idioma que el cliente elija, sin mezclar.</p></details>
+<details><summary>¿Cómo me entero de lo que pasó en cada llamada?</summary><p>Al colgar recibes el resumen: quién llamó, qué pidió, la cita agendada si aplica y el próximo paso. Tú solo das seguimiento y cierras la venta.</p></details>
+<details><summary>¿Cuánto cuesta empezar?</summary><p>Tu plan mensual más $500 de configuración inicial, que se paga una sola vez y va incluida en el primer pago. Desde el segundo mes pagas únicamente tu mensualidad. El pago es seguro con Stripe.</p></details>
+<details><summary>¿Y si necesito que una persona tome la llamada?</summary><p>Sofia puede transferir la llamada a tu equipo presentando el caso, para que quien conteste ya sepa quién llama y qué necesita.</p></details>
+<details><summary>¿Cómo se activa el servicio?</summary><p>Eliges el plan según tu volumen, compartes la información de tu negocio y revisamos la configuración contigo antes de activar a Sofia en tu línea.</p></details>
+<details><summary>¿La demostración usa información real de mi negocio?</summary><p>No. La demostración es una simulación con ejemplos generales. Tu servicio real se configura con tus servicios, precios, horarios y forma de atender.</p></details>
+    </div>
+    <div class="cta-band" data-reveal><p>¿Listo para que ninguna llamada se pierda? <b>Desde $440/mes.</b></p><a class="btn" href="#planes">Activa a Sofia</a></div>
+  </div>
+</section>
+
+<!-- ================= CIERRE ================= -->
+<div class="final">
+  <div class="wrap">
+    <div class="kicker" style="margin-bottom:16px">Servicios PR</div>
+    <h2>Activa tu recepcionista 24/7</h2>
+    <p>Elige tu plan desde $440/mes o escríbenos por Gmail si quieres confirmar cuál volumen corresponde a tu negocio antes de pagar.</p>
+    <div class="hero-cta" style="justify-content:center">
+      <a class="btn" href="#planes">Activa a Sofia</a>
+      <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&fs=1&to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Servicios PR · Recepcionista con IA 24/7 para negocios en Puerto Rico — Contesta, agenda y documenta cada llamada.</span>
+    <span><a href="#demo">Demostración</a> · <a href="#perdida">Calculadora</a> · <a href="#planes">Planes</a> · <a href="#seguridad">Seguridad</a> · <a href="#preguntas">Preguntas</a></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var money=function(v){return "$"+Math.round(v).toLocaleString("en-US")};
+
+/* ================= PLANES ================= */
+var plans=[
+ {n:"Básico",cap:50,c:"50 llamadas / mes · 1 línea",p:440,hot:false,url:"https://buy.stripe.com/eVqeVc6VzbWI49LgEy2oE00"},
+ {n:"Negocio",cap:100,c:"100 llamadas / mes · 1 línea",p:660,hot:true,url:"https://buy.stripe.com/7sY6oGgw98KwcGh8822oE01"},
+ {n:"Empresa",cap:200,c:"200 llamadas / mes · 2 líneas",p:1100,hot:false,url:"https://buy.stripe.com/3cIfZg93Hd0M9u5aga2oE02"},
+ {n:"Alto volumen",cap:500,c:"500 llamadas / mes · 3 líneas",p:2200,hot:false,url:"https://buy.stripe.com/00wdR8bbP2m8gWxewq2oE03"},
+ {n:"Escala",cap:1000,c:"1,000 llamadas / mes · 4 líneas",p:4000,hot:false,url:"https://buy.stripe.com/14A4gydjX9OA5dP3RM2oE04"},
+ {n:"Escala Plus",cap:2000,c:"2,000 llamadas / mes · 5 líneas",p:7000,hot:false,url:"https://buy.stripe.com/bJedR8eo19OA0Xzdsm2oE05"}
+];
+(function(){
+  var g=$("#plan-grid"); if(!g)return;
+  plans.forEach(function(p){
+    var d=document.createElement("article"); d.className="plan"+(p.hot?" hot":"");
+    d.innerHTML=(p.hot?'<span class="tag">EL MÁS ELEGIDO</span>':"")+
+      "<h3>"+p.n+"</h3><div class='vol'>"+p.c+"</div>"+
+      "<div class='price'>"+money(p.p)+"<small>/mes</small></div>"+
+      "<p class='first'>Primer pago "+money(p.p+500)+" — incluye la configuración inicial de $500. Desde el segundo mes, "+money(p.p)+"/mes.</p>"+
+      "<a class='btn' href='"+p.url+"' target='_blank' rel='noopener'>Activar plan</a>";
+    g.appendChild(d);
+  });
+})();
+
+/* ================= DEMO ================= */
+var SALUDOS={
+ clinica:{file:"assets/audio/saludo-clinica.mp3",text:"Gracias por llamar a la clínica. Le atiende Sofia. ¿En qué le puedo ayudar hoy?"},
+ restaurante:{file:"assets/audio/saludo-restaurante.mp3",text:"Gracias por llamar al restaurante. Le atiende Sofia. ¿Desea reservar una mesa o hacer una orden?"},
+ taller:{file:"assets/audio/saludo-taller.mp3",text:"Gracias por llamar al taller. Le atiende Sofia. ¿En qué le puedo ayudar hoy?"}};
+var RESPUESTAS={
+ cita:{file:"assets/audio/respuesta-cita.mp3",client:"Buenas, necesito una cita para esta semana.",text:"Claro que sí. Tengo espacio este jueves a las diez de la mañana. ¿Le funciona? Perfecto, su cita queda agendada y le envío la confirmación por mensaje."},
+ horario:{file:"assets/audio/respuesta-horario.mp3",client:"¿Cuál es el horario? ¿Abren el sábado?",text:"Abrimos de lunes a sábado, de nueve de la mañana a seis de la tarde. Si gusta, le puedo agendar una cita ahora mismo."},
+ precio:{file:"assets/audio/respuesta-precio.mp3",client:"¿Cuánto cuesta el servicio?",text:"Con gusto le explico. El precio depende del servicio que necesite, y se lo confirmo antes de agendar, sin sorpresas. ¿Qué servicio busca?"}};
+(function(){
+  var biz="clinica", audio=new Audio(), started=false;
+  audio.preload="auto";
+  var wave=$("#wave-play");
+  for(var i=0;i<28;i++){wave.appendChild(document.createElement("i"));}
+  function state(t,s){$("#ring-state").textContent=t;$("#ring-sub").textContent=s;}
+  function bub(who,label,text){
+    var d=document.createElement("div"); d.className="bub "+who;
+    d.innerHTML="<small>"+label+"</small>"+text;
+    $("#transcript").appendChild(d); return d;
+  }
+  function play(file,el,done){
+    $$("#transcript .bub").forEach(function(b){b.classList.remove("speaking")});
+    if(el)el.classList.add("speaking");
+    wave.classList.add("live");
+    audio.src=file;
+    audio.onended=function(){wave.classList.remove("live"); if(el)el.classList.remove("speaking"); if(done)done();};
+    audio.onerror=function(){wave.classList.remove("live"); if(done)done();};
+    var p=audio.play(); if(p&&p.catch)p.catch(function(){wave.classList.remove("live"); if(done)done();});
+  }
+  $$("#play-biz .choice").forEach(function(b){
+    b.addEventListener("click",function(){
+      $$("#play-biz .choice").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on"); biz=b.getAttribute("data-biz");
+      if(started) reset();
+    });
+  });
+  function reset(){
+    started=false; audio.pause();
+    $("#transcript").innerHTML=""; $("#mini-cal").className="mini-cal"; $("#mini-cal").innerHTML="";
+    $$("#play-phrases .phrase").forEach(function(x){x.disabled=true});
+    $("#btn-replay").style.display="none"; $("#btn-ring").style.display="";
+    state("Demostración lista","Selecciona «Iniciar la llamada» para comenzar.");
+    wave.classList.remove("live");
+  }
+  $("#btn-ring").addEventListener("click",function(){
+    started=true; $("#btn-ring").style.display="none";
+    state("Llamada entrante…","Suena el teléfono de tu negocio.");
+    setTimeout(function(){
+      state("Sofia está contestando","Toca ▶ en el reproductor si el audio no inicia solo.");
+      var g=SALUDOS[biz];
+      var el=bub("sofia","SOFIA · TU RECEPCIONISTA",g.text);
+      play(g.file,el,function(){
+        state("Llamada en curso","Elige la pregunta del cliente para continuar.");
+        $$("#play-phrases .phrase").forEach(function(x){x.disabled=false});
+      });
+    },1100);
+  });
+  $$("#play-phrases .phrase").forEach(function(b){
+    b.addEventListener("click",function(){
+      $$("#play-phrases .phrase").forEach(function(x){x.disabled=true});
+      var r=RESPUESTAS[b.getAttribute("data-intent")];
+      bub("client","CLIENTE",r.client);
+      var el=bub("sofia","SOFIA · TU RECEPCIONISTA",r.text);
+      play(r.file,el,function(){
+        var cal=$("#mini-cal");
+        if(b.getAttribute("data-intent")==="cita"){
+          cal.innerHTML="<b>Tu calendario</b> — Cita agendada ✓ · Jueves, 10:00 a. m. · Confirmación enviada por mensaje.";
+        }else{
+          cal.innerHTML="<b>Resumen de la llamada</b> — Pregunta respondida con tu información. El resumen llega a tu correo al colgar.";
+        }
+        cal.classList.add("show");
+        state("Llamada completada","Así atiende Sofia en tu negocio, 24/7.");
+        $("#btn-replay").style.display="";
+      });
+    });
+  });
+  $("#btn-replay").addEventListener("click",reset);
+})();
+
+/* ================= CALCULADORA ================= */
+(function(){
+  var ids=["r-missed","r-value","r-rate","r-total"];
+  if(!$("#r-missed"))return;
+  function currentLoss(){return (+$("#r-missed").value)*4.33*((+$("#r-rate").value)/100)*(+$("#r-value").value)}
+  function recommendedPlan(){
+    var total=+$("#r-total").value;
+    for(var i=0;i<plans.length;i++){if(total<=plans[i].cap)return{plan:plans[i],cap:plans[i].cap};}
+    return{plan:plans[plans.length-1],cap:2000};
+  }
+  function update(){
+    var missed=+$("#r-missed").value, val=+$("#r-value").value, rate=+$("#r-rate").value;
+    $("#o-missed").textContent=missed;
+    $("#o-value").textContent=money(val);
+    $("#o-rate").textContent=rate+"%";
+    $("#o-total").textContent=(+$("#r-total").value).toLocaleString("en-US");
+    var loss=currentLoss();
+    $("#loss-num").textContent=money(loss);
+    $("#anchor-loss").textContent=money(loss)+"/mes";
+    var lp=loss>=660?"el plan Negocio ($660/mes)":loss>=440?"el plan Básico ($440/mes)":null;
+    $("#loss-text").textContent=lp
+      ?"Eso supera "+lp+". La recepcionista se paga sola con recuperar una fracción de esas llamadas — y trabaja también de noche y fines de semana."
+      :"Recuperar una parte de esas llamadas ya cubre el plan inicial — y Sofia trabaja también de noche y fines de semana.";
+    var r=recommendedPlan(), pl=r.plan;
+    $("#reco-name").textContent=pl.n+" · "+money(pl.p)+"/mes";
+    var need=Math.max(1,Math.ceil(pl.p/val));
+    $("#reco-text").textContent="Cubre hasta "+r.cap.toLocaleString("en-US")+" llamadas al mes. Primer pago "+money(pl.p+500)+" (incluye la configuración inicial de $500); desde el segundo mes, "+money(pl.p)+"/mes. Con recuperar "+need+(need===1?" cliente":" clientes")+" de "+money(val)+" al mes, el plan se paga solo.";
+    var btn=$("#reco-btn"); btn.href=pl.url; btn.textContent="Activar el plan "+pl.n;
+  }
+  ids.forEach(function(id){$("#"+id).addEventListener("input",update)});
+  update();
+})();
+
+/* ================= HORA PICO ================= */
+(function(){
+  var btn=$("#btn-peak"); if(!btn)return;
+  function dots(id){var c=$(id); c.innerHTML=""; var a=[]; for(var i=0;i<10;i++){var d=document.createElement("i"); c.appendChild(d); a.push(d);} return a;}
+  var dh=dots("#dots-human"), ds=dots("#dots-sofia"), running=false;
+  btn.addEventListener("click",function(){
+    if(running)return; running=true; btn.textContent="Simulando…"; btn.setAttribute("disabled","");
+    dh.forEach(function(d){d.className=""}); ds.forEach(function(d){d.className=""});
+    $("#peak-human").textContent="0"; $("#peak-sofia").textContent="0";
+    var h=0;
+    var ih=setInterval(function(){
+      h++;
+      if(h===1){dh[0].className="good"; $("#peak-human").textContent="1";}
+      if(h>1&&h<=10){dh[h-1].className="bad";}
+      if(h>=10){clearInterval(ih); $("#peak-human-lost").textContent="1 atendida · 9 escucharon ocupado o abandonaron.";}
+    },260);
+    var s=0;
+    var is=setInterval(function(){
+      s++;
+      if(s<=10){ds[s-1].className="good"; $("#peak-sofia").textContent=s;}
+      if(s>=10){clearInterval(is); $("#peak-sofia-lost").textContent="10 atendidas al mismo tiempo, sin señal de ocupado."; btn.textContent="↻ Repetir la simulación"; btn.removeAttribute("disabled"); running=false;}
+    },260);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'); if(!stage)return;
+  var panels=stage.querySelectorAll('.stage-panel');
+  function setState(n){panels.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-panel')==n)});stage.setAttribute('data-state',n);}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)setState(e.target.getAttribute('data-ch'));});},{threshold:.55});
+  document.querySelectorAll('.chapter').forEach(function(c){io.observe(c);});
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  /* progreso de lectura */
+  var pr=document.getElementById('progress');
+  function onScroll(){var d=document.documentElement;var max=d.scrollHeight-d.clientHeight;pr.style.transform='scaleX('+(max>0?(d.scrollTop||document.body.scrollTop)/max:0)+')';}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  /* resplandor que sigue el cursor (solo puntero fino) */
+  if(window.matchMedia&&matchMedia('(pointer:fine)').matches){
+    var gl=document.getElementById('glow'),gx=-999,gy=-999,tx=-999,ty=-999;
+    window.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;},{passive:true});
+    (function loop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;gl.style.left=gx+'px';gl.style.top=gy+'px';requestAnimationFrame(loop);})();
+  }
+  /* luz en tarjetas de planes */
+  document.querySelectorAll('.plan').forEach(function(card){
+    card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+  });
+  /* GSAP: entrada del hero + reveals */
+  if(window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.hero .kicker,.hero h1,.hero .lede,.hero .chips,.hero .hero-cta',{y:36,opacity:0,duration:1,stagger:.1,ease:'power3.out',clearProps:'all'});
+    gsap.utils.toArray('[data-reveal]').forEach(function(el){
+      gsap.from(el,{y:38,opacity:0,duration:.9,ease:'power3.out',clearProps:'transform,opacity',scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+    /* contador de la pérdida la primera vez que se ve */
+    var ln=document.getElementById('loss-num');
+    if(ln){
+      var done=false;
+      ScrollTrigger.create({trigger:ln,start:'top 85%',onEnter:function(){
+        if(done)return;done=true;
+        var target=parseFloat(ln.textContent.replace(/[^0-9.]/g,''))||0;
+        var obj={v:0};
+        var kill=function(){obj.t&&obj.t.kill();};
+        ['r-missed','r-value','r-rate','r-total'].forEach(function(id){var s=document.getElementById(id);s&&s.addEventListener('input',kill,{once:true});});
+        obj.t=gsap.to(obj,{v:target,duration:1.4,ease:'power2.out',onUpdate:function(){ln.textContent='$'+Math.round(obj.v).toLocaleString('en-US');}});
+      }});
+    }
+  }
+})();
+</script>
+</body>
+</html>
