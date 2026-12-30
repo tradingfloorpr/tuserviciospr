@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/img/logo-spr.png">
+<title>Servicios PR | Recepcionista con IA 24/7 para negocios</title>
+<meta name="description" content="Sofia contesta las llamadas de tu negocio 24/7 en español e inglés, agenda citas y envía el resumen de cada llamada. Hasta 10 llamadas simultáneas. Planes desde $440/mes.">
+<meta property="og:title" content="Servicios PR — Recepcionista con IA 24/7">
+<meta property="og:description" content="Contesta, agenda y documenta cada llamada. Español e inglés, hasta 10 llamadas simultáneas y planes desde $440/mes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tuserviciospr.com/assets/img/logo-spr.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#101013;--ink:#f5f2ec;--mut:#a7a29a;--red:#e8261c;--red2:#ff4a3d;--green:#ff4a3d;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;text-align:center;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,a,input,select,summary{min-height:36px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+img{max-width:100%}button{font:inherit;cursor:pointer}
+::selection{background:var(--red);color:#fff}
+/* ---------- top bar ---------- */
+.top{position:fixed;text-align:left;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:18px;padding:13px clamp(16px,4vw,44px);background:rgba(0,0,0,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);pointer-events:none;transition:opacity .45s}
+.top>*{pointer-events:auto}.top.hide{opacity:0;transform:translateY(-110%);pointer-events:none}.top.hide>*{pointer-events:none}
+.brand{font-weight:900;letter-spacing:.02em;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand b{color:var(--red2)}.brand small{display:block;font:500 9px 'IBM Plex Mono';letter-spacing:.28em;color:var(--mut)}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}.top nav a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 13px;border-radius:99px}.top nav a:hover{background:rgba(255,255,255,.09)}
+.cta{background:var(--red);color:#fff!important;box-shadow:0 8px 30px #e8261c55}.cta:hover{background:var(--red2)!important}
+@media(max-width:720px){.top nav a:not(.cta){display:none}}
+/* ---------- EL VIAJE: teléfono → logo → adentro de la app ---------- */
+.journey{height:200vh;position:relative}
+.stage{position:sticky;top:0;height:100dvh;overflow:hidden;background:radial-gradient(820px 620px at 50% 46%,rgba(232,38,28,.16),transparent 62%),#000}
+.grid-bg{position:absolute;inset:-20%;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;transform:perspective(900px) rotateX(58deg) translateY(38%);transform-origin:bottom;mask-image:linear-gradient(transparent 30%,#000 75%)}
+.progress{position:fixed;z-index:70;top:0;left:0;height:3px;background:var(--red);width:0}
+/* copia de entrada (fuera del teléfono) */
+.intro-copy{position:absolute;z-index:6;left:clamp(18px,5vw,72px);top:50%;transform:translateY(-52%);width:min(480px,38vw);will-change:opacity,transform}
+.kicker{font:600 11px 'IBM Plex Mono';letter-spacing:.3em;color:var(--red2);text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px}.kicker:before,.kicker:after{content:"";flex:0 1 34px;min-width:10px;height:2px;background:var(--red)}
+.intro-copy h1{font-size:clamp(38px,4.2vw,62px);line-height:.98;letter-spacing:-.03em;font-weight:900;margin:16px 0;text-wrap:balance}
+.intro-copy h1 em{font-style:italic;color:var(--red2)}
+.intro-copy p{color:#d8d3ca;font-size:clamp(15px,1.25vw,18px);line-height:1.55;max-width:44ch}
+.proof{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.chip{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:500 12px 'IBM Plex Mono';background:rgba(16,16,19,.8);backdrop-filter:blur(6px)}.chip b{color:#ff4a3d}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;border-radius:14px;padding:15px 22px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}.btn:active{transform:scale(.97)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 14px 38px #e8261c4d}.btn-red:hover{background:var(--red2)}
+.btn-ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+/* teléfono */
+.layer-phone{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}
+#phoneZoom{will-change:transform,opacity,filter;transform-origin:50% 50%}
+.phone{position:relative;width:min(480px,92vw,44.5dvh);aspect-ratio:252/507;filter:drop-shadow(0 36px 70px rgba(232,38,28,.28))}
+.phone .frame{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.screen{position:absolute;z-index:2;left:3.6%;right:3.6%;top:1.8%;bottom:1.8%;border-radius:12.5%/6.2%;overflow:hidden;color:#f5f2ec;background:radial-gradient(340px 340px at 50% 50%,rgba(232,38,28,.22),transparent 68%),#000}
+.island{position:absolute;z-index:30;top:11px;left:50%;transform:translateX(-50%);width:min(108px,36%);height:29px;border-radius:99px;background:#000;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}.island i{width:9px;height:9px;border-radius:50%;background:#1d2b3a;box-shadow:inset 0 0 3px #4da3ff}
+.statusbar{position:absolute;z-index:29;top:0;left:0;right:0;padding:15px 24px 0;display:flex;justify-content:space-between;align-items:center;font:600 12.5px Archivo;color:#fff;text-shadow:0 1px 8px #0008}.sb-right{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.04em}.sb-bars{display:flex;align-items:flex-end;gap:1.5px}.sb-bars i{width:3px;border-radius:1px;background:#fff}.sb-bars i:nth-child(1){height:4px}.sb-bars i:nth-child(2){height:6px}.sb-bars i:nth-child(3){height:8px}.sb-bars i:nth-child(4){height:10px}.sb-batt{width:23px;height:11px;border:1px solid rgba(255,255,255,.65);border-radius:3.5px;padding:1.5px}.sb-batt i{display:block;height:100%;width:72%;background:#fff;border-radius:1.5px}
+.home-clock{text-align:center;margin-top:54px}.home-clock .time{font-size:62px;font-weight:800;letter-spacing:-.04em;line-height:1}.home-clock .date{color:#d8d3ca;font-size:15px;font-weight:600}
+.notif{margin:16px 18px 0;background:#ffffff1c;backdrop-filter:blur(14px);border:1px solid #ffffff24;border-radius:22px;padding:13px 15px;display:flex;gap:12px;align-items:center}
+.notif .n-ico{width:38px;height:38px;border-radius:11px;flex:none;background:linear-gradient(145deg,#ff4a3d,#a50f07);display:grid;place-items:center;color:#fff}.notif .n-ico svg{width:19px;height:19px}
+.notif b{font-size:14px;display:block}.notif span{font-size:12.5px;color:#d8d3ca}
+/* LA APP: logo de ServiciosPR, centro exacto de la pantalla = la puerta */
+.spr-app{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;aspect-ratio:1}
+.spr-app img{width:100%;height:100%;border-radius:26%;display:block;box-shadow:0 24px 60px #000a,0 0 0 2px #e8261c88,0 0 70px #e8261c66}
+.spr-app:before,.spr-app:after{content:"";position:absolute;inset:-9%;border-radius:30%;border:2px solid #e8261c99;animation:appring 2.2s ease-out infinite;pointer-events:none}
+.spr-app:after{animation-delay:1.1s}
+@keyframes appring{from{transform:scale(.94);opacity:1}to{transform:scale(1.22);opacity:0}}
+.spr-app .spr-label{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.spr-app .spr-label b{display:block;font-size:17px;font-weight:900;letter-spacing:.01em;text-shadow:0 2px 14px #000}
+.spr-app .spr-label span{font:600 11px 'IBM Plex Mono';letter-spacing:.16em;color:var(--green)}
+.icons{position:absolute;left:22px;right:22px;bottom:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 10px;text-align:center;opacity:.82}
+.icon{font-size:10.5px;color:#ddd;font-weight:600;min-width:0;white-space:nowrap}.icon .tile{width:min(52px,100%);aspect-ratio:1;height:auto;margin:0 auto 5px;border-radius:15px;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.35)}.icon .tile svg,.menu-row .mt svg{width:24px;height:24px}
+.t-call,.t-chat,.t-cal,.t-plan{background:#1c1c22;color:#ff4a3d!important;border:1px solid rgba(255,255,255,.14)}
+.hint{position:absolute;z-index:12;bottom:12px;left:50%;transform:translateX(-50%);text-align:center;font:600 11px 'IBM Plex Mono';letter-spacing:.3em;color:#6f6a5f;text-transform:uppercase;transition:opacity .4s;pointer-events:none}
+.hint .chev{width:18px;height:18px;margin:0 auto;border-right:3px solid #ff4a3d;border-bottom:3px solid #ff4a3d;transform:rotate(45deg);animation:chev 1.6s ease-in-out infinite}
+@keyframes chev{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.5}50%{transform:rotate(45deg) translate(5px,5px);opacity:1}}
+.entry-copy{position:absolute;z-index:6;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;pointer-events:none;will-change:opacity,transform}
+.entry-copy h1{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.035em;font-weight:900;margin:18px 0 16px;max-width:14ch;text-wrap:balance}
+.entry-copy h1 em{font-style:italic;color:var(--red2)}
+.entry-copy p{color:#d8d3ca;font-size:clamp(15px,1.6vw,19px);line-height:1.55;max-width:52ch}
+.entry-copy .proof{margin-top:24px}
+/* ---------- ADENTRO DE LA APP ---------- */
+.inside{position:relative;background:radial-gradient(900px 620px at 50% 4%,rgba(232,38,28,.10),transparent 62%),#000}
+.inside-bar{position:absolute;text-align:left;z-index:9;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,4vw,44px)}
+.inside-bar b{font-size:17px;font-weight:900}.inside-bar b i{color:var(--red2);font-style:normal}
+.inside-bar small{display:block;font:500 9px 'IBM Plex Mono';letter-spacing:.26em;color:var(--mut)}
+.live-pill{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid rgba(232,38,28,.5);background:rgba(232,38,28,.14);color:#ff8a7d;border-radius:99px;padding:8px 14px;font:600 11.5px 'IBM Plex Mono';letter-spacing:.08em}
+.live-pill i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #e8261c66}50%{box-shadow:0 0 0 7px #e8261c00}}
+.scene{position:relative;display:grid;grid-template-columns:minmax(320px,520px) minmax(320px,428px);gap:clamp(28px,5vw,84px);align-items:center;justify-content:center;min-height:100svh;padding:80px clamp(18px,5vw,72px) 56px;overflow:hidden}
+.scene-copy,.visual{will-change:transform}
+.menu-row{cursor:pointer}
+.scene-copy h2{font-size:clamp(36px,4.4vw,62px);line-height:.99;letter-spacing:-.03em;font-weight:900;margin:16px 0;text-wrap:balance}
+.scene-copy h2 em{font-style:italic;color:var(--red2)}
+.scene-copy{text-align:center}.scene-copy p{color:#d8d3ca;font-size:clamp(15px,1.25vw,18px);line-height:1.58;max-width:46ch;margin-inline:auto}
+.visual{position:relative;text-align:left;height:min(640px,76dvh);border-radius:42px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 44px 84px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.06);background:#0b0b0e;color:#f5f2ec}
+.app{position:absolute;inset:0;padding:36px 24px 28px;overflow:hidden}
+.app h3{font-size:25px;font-weight:900;letter-spacing:-.02em}.app .sub{color:#b9b4aa;font-size:13.5px;margin-top:5px;line-height:1.45}
+/* dashboard */
+#app-dash{background:radial-gradient(440px 340px at 85% 0%,#e8261c33,transparent),linear-gradient(#16161c,#0b0b0e)}
+.dash-head{display:flex;align-items:center;gap:14px}
+.dash-head .dash-ava{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,#ff4a3d,#8f0d06);display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;flex:none;box-shadow:0 10px 28px #e8261c4d}
+.dash-head b{font-size:20px;font-weight:900;display:block}.dash-head span{color:var(--green);font-size:12.5px;font-weight:700}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:24px}
+.stat{background:#ffffff08;border:1px solid var(--line);border-radius:19px;padding:16px}
+.stat b{font-size:29px;font-weight:900;letter-spacing:-.02em;display:block}.stat b i{color:var(--red2);font-style:normal}
+.stat span{color:#b9b4aa;font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+.menu{margin-top:18px;display:grid;gap:9px}
+.menu-row{display:flex;align-items:center;gap:13px;background:#ffffff06;border:1px solid var(--line);border-radius:17px;padding:14px 16px}
+.menu-row .mt{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}.menu-row .mt svg{width:20px;height:20px}
+.menu-row b{font-size:15px;display:block}.menu-row span{color:#b9b4aa;font-size:12.5px}
+.menu-row .go{margin-left:auto;color:var(--red2);font-weight:900}
+[data-rise]{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s cubic-bezier(.2,1.2,.4,1)}
+[data-rise].in{opacity:1;transform:none}
+/* llamada */
+#app-call{background:radial-gradient(420px 420px at 50% 18%,#e8261c38,transparent),linear-gradient(#191920,#0b0b0e);text-align:center}
+.avatar{width:116px;height:116px;border-radius:50%;margin:34px auto 16px;background:linear-gradient(145deg,#ff4a3d,#8f0d06);display:grid;place-items:center;font-size:46px;font-weight:900;position:relative}
+.avatar:before,.avatar:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid #e8261c66;animation:ring 1.8s ease-out infinite}.avatar:after{animation-delay:.9s}
+@keyframes ring{from{transform:scale(.82);opacity:1}to{transform:scale(1.35);opacity:0}}
+#call-name{font-size:30px;font-weight:900}#call-state{color:#c9c4ba;margin-top:6px;font-size:15px}
+#call-timer{font:600 17px 'IBM Plex Mono';color:var(--green);margin-top:8px;min-height:22px}
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:56px;margin:20px 0 6px}.wave i{width:5px;border-radius:4px;background:linear-gradient(#ff7a6e,var(--red));height:12px;transition:height .12s}
+.call-btns{display:flex;justify-content:center;gap:34px;margin-top:24px}
+.cbtn{cursor:pointer;width:72px;height:72px;border-radius:50%;border:0;font-size:29px;color:#fff;display:grid;place-items:center}
+.cbtn.answer{background:var(--red);box-shadow:0 12px 34px #e8261c55;animation:bounce 1s ease-in-out infinite alternate}
+.cbtn.decline{background:#3a3a40}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.sofia-tag{margin:24px auto 0;max-width:300px;background:#ffffff12;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13px;color:#e8e3da;line-height:1.45}
+/* conversación */
+#app-chat{background:linear-gradient(#141419,#0b0b0e)}
+.bubbles{margin-top:20px;display:flex;flex-direction:column;gap:11px}
+.bub{max-width:84%;padding:12px 15px;border-radius:20px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(16px) scale(.96);transition:all .45s cubic-bezier(.2,1.4,.4,1)}
+.bub.show{opacity:1;transform:none}.bub small{display:block;font:600 10px 'IBM Plex Mono';letter-spacing:.14em;opacity:.65;margin-bottom:4px}
+.bub.them{background:#26262e;align-self:flex-start;border-bottom-left-radius:6px}
+.bub.me{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.typing{align-self:flex-end;background:#e8261c33;border-radius:20px;padding:12px 16px;display:none;gap:5px}.typing.on{display:flex}.typing i{width:7px;height:7px;border-radius:50%;background:#ff8a7d;animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+/* calendario */
+#app-cal{background:linear-gradient(#16161c,#0b0b0e);color:#f5f2ec}
+#app-cal .sub{color:#b9b4aa}
+.cal-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}.cal-head b{font-size:21px}.cal-head span{color:var(--red);font-weight:800}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px;text-align:center}
+.week small{font:600 10px 'IBM Plex Mono';color:#8a857a;letter-spacing:.1em}
+.day{aspect-ratio:.82;border-radius:13px;background:#1e1e26;display:grid;place-items:center;font-weight:700;font-size:15px;position:relative;border:1px solid rgba(255,255,255,.1)}
+.day.today{background:#f5f2ec;color:#000}.day.booked{background:var(--red);color:#fff;box-shadow:0 10px 24px #e8261c55}
+.day.booked:after{content:"✓";position:absolute;top:3px;right:6px;font-size:11px}
+.slots{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.slot{cursor:pointer;background:#1e1e26;border:1.5px solid rgba(255,255,255,.14);border-radius:15px;padding:14px;font-weight:700;font-size:14.5px;text-align:left;color:#f5f2ec}
+.slot small{display:block;font-weight:500;color:#a7a29a;margin-top:2px}
+.slot.taken{background:var(--red);color:#fff;border-color:var(--red);transform:scale(1.03);box-shadow:0 14px 30px #e8261c55}.slot.taken small{color:#fff}
+.confirm{margin-top:18px;background:var(--red);color:#fff;border-radius:16px;padding:15px 17px;font-weight:700;font-size:14.5px;display:flex;gap:11px;align-items:center;opacity:0;transform:translateY(14px);transition:all .5s}.confirm.show{opacity:1;transform:none}
+/* planes dentro de la app */
+#app-plan{background:linear-gradient(#191920,#0b0b0e)}
+.plan-row{margin-top:13px;border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;background:#ffffff06;transition:all .4s}
+.plan-row b{font-size:16px}.plan-row small{display:block;color:#b9b4aa;margin-top:2px}.plan-row .price{font-size:21px;font-weight:900}.plan-row .price small{display:inline;font-size:12px;color:#b9b4aa}
+.plan-row.hot{border-color:var(--red);background:#e8261c1a;transform:scale(1.035);box-shadow:0 18px 40px #e8261c33}
+.badge{background:var(--red);color:#fff;font:700 10px 'IBM Plex Mono';letter-spacing:.12em;padding:4px 9px;border-radius:99px;vertical-align:2px;margin-left:7px}
+.scene-actions{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media(max-width:900px){
+ .top{padding:11px 16px}.brand{font-size:17px}.brand small{display:none}
+ .intro-copy{left:20px;right:20px;width:auto;top:68px;transform:none;text-align:left}
+ .intro-copy h1{font-size:26px;line-height:1.04;margin:8px 0 6px;max-width:15ch}
+ .intro-copy p{font-size:13px;max-width:36ch;line-height:1.42}
+ .intro-copy .proof{display:none}.kicker{font-size:9.5px;letter-spacing:.22em}
+ .phone{width:min(92vw,44.5dvh)}
+ .spr-app .spr-label{top:calc(100% + 10px)}.spr-app .spr-label b{font-size:15px}
+ .home-clock{margin-top:46px}.home-clock .time{font-size:46px}.home-clock .date{font-size:13px}
+ .notif{display:none}
+ .icons{left:14px;right:14px;bottom:20px;gap:10px 6px}.icon{font-size:9px}
+ .icon .tile{width:min(46px,100%);border-radius:13px}.island{height:24px;top:9px}.statusbar{padding:12px 17px 0;font-size:11.5px}.sb-bars{display:none}.icon .tile svg{width:21px;height:21px}
+ .scene{grid-template-columns:1fr;gap:16px;padding:62px 18px 42px;align-content:center;min-height:auto}
+ .scene-copy h2{font-size:28px;margin:9px 0 7px}.scene-copy p{font-size:14px;line-height:1.5}
+ .scene-copy .proof{display:none}.scene-actions{margin-top:14px}
+ .visual{height:min(500px,47dvh);width:min(400px,94vw);margin:0 auto;border-radius:32px}
+ .app{padding:24px 19px 20px}.app h3{font-size:22px}
+ .live-pill{padding:7px 11px;font-size:10px;white-space:nowrap}
+ .inside-bar{padding:13px 16px;gap:10px}
+ .inside-bar b{font-size:15.5px}.inside-bar small{display:none}
+ .dash-head .dash-ava{width:38px;height:38px;font-size:17px}.dash-head b{font-size:17px}
+ .stat-grid{gap:9px;margin-top:14px}.stat{padding:10px 13px;border-radius:16px}
+ .stat b{font-size:19px}.stat span{font-size:11px}
+ .menu{gap:7px;margin-top:11px}.menu-row{padding:6px 11px;border-radius:14px}
+ .menu-row .mt{width:31px;height:31px;border-radius:10px}.menu-row .mt svg{width:16px;height:16px}
+ .menu-row b{font-size:13.5px}.menu-row span{display:none}.menu-row .go{display:block}
+ .avatar{width:78px;height:78px;font-size:32px;margin:14px auto 10px}
+ #call-name{font-size:24px}.wave{height:38px;margin:12px 0 2px}
+ .call-btns{gap:28px;margin-top:14px}.cbtn{width:58px;height:58px;font-size:23px}
+ .sofia-tag{margin-top:14px;font-size:12.5px;padding:10px 12px}
+ .bubbles{gap:8px;margin-top:14px}.bub{font-size:13.5px;padding:10px 13px}
+ .week{margin-top:12px;gap:5px}.slots{gap:8px;margin-top:14px}
+ .slot{padding:11px 12px;font-size:13.5px}.confirm{margin-top:12px;padding:12px 14px;font-size:13.5px}
+ .plan-row{margin-top:10px;padding:13px 15px}.plan-row .price{font-size:19px}
+}
+/* ---------- después del viaje ---------- */
+section.blk{padding:clamp(48px,7vw,84px) clamp(18px,6vw,84px);max-width:1180px;margin:auto}
+.sec-k{font:600 11px 'IBM Plex Mono';letter-spacing:.3em;color:var(--red2);text-transform:uppercase}
+section.blk h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.03em;line-height:1;font-weight:900;margin:14px auto;max-width:18ch;text-wrap:balance}
+section.blk h2 em{font-style:italic;color:var(--red2)}
+.lead{color:#cfc9be;font-size:17px;line-height:1.6;max-width:62ch;margin-inline:auto}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:30px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:26px;box-shadow:0 18px 44px rgba(0,0,0,.5);padding:clamp(22px,3vw,36px)}
+.card label{font-weight:700;font-size:15px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.card label output{font:600 15px 'IBM Plex Mono';color:var(--red2)}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.loss-num{font-size:clamp(46px,5.5vw,76px);font-weight:900;letter-spacing:-.04em;color:#ff4a3d;line-height:1}
+.loss-card{background:linear-gradient(150deg,#200a08,#0d0d10);border-color:#e8261c55;color:#f5f2ec}
+.loss-card p{color:#d8d3ca;line-height:1.55;margin-top:12px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.vs div{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);cursor:pointer;transition:border-color .25s,background .25s}.vs b{font-size:17px}.vs ul{list-style:none;margin-top:12px;display:grid;gap:9px;color:#cfc9be;font-size:14.5px;line-height:1.45}
+.vs .win{border-color:var(--red);background:rgba(232,38,28,.10)}
+@media(max-width:860px){.calc,.vs{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.plan{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,background .2s;box-shadow:0 14px 36px rgba(0,0,0,.5)}
+.plan{cursor:pointer}.plan:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.4)}
+.plan.hot{border-color:var(--red);background:linear-gradient(165deg,#200a08,#101013);box-shadow:0 26px 60px rgba(232,38,28,.25)}
+.plan h3{font-size:20px}
+.plan-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-height:24px;margin-top:10px}
+.plan-badges .badge,.plan-badges .reco-badge{margin-left:0;vertical-align:baseline;white-space:nowrap;font-size:9.5px;letter-spacing:.1em;padding:5px 11px;line-height:1.35}
+.plan .calls{color:var(--mut);font-size:14px;margin-top:9px}
+.enterprise{margin-top:28px;color:var(--mut);font-size:15px;line-height:1.55;text-align:center}
+.enterprise a{display:block;width:fit-content;margin:9px auto 0;color:var(--red2);font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.plan .amt{font-size:44px;font-weight:900;letter-spacing:-.03em;margin:18px 0 2px}.plan .amt small{font-size:15px;color:var(--mut);font-weight:600}
+.plan .first{color:#cfc9be;font-size:13.5px;line-height:1.5;margin-top:12px;margin-bottom:20px}
+.plan a{margin-top:auto;text-align:center}
+@media(max-width:960px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:600px){.plans{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}summary{padding:22px 4px;font-weight:800;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:center;gap:14px;align-items:center;text-align:center}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--red2);font-size:24px;flex:none}details[open] summary:after{content:"–"}
+details p{color:#cfc9be;line-height:1.65;padding:0 4px 24px;max-width:70ch;margin-inline:auto}
+.final{text-align:center;padding:clamp(60px,9vw,110px) 20px;background:radial-gradient(800px 480px at 50% 110%,#e8261c33,transparent),#100f0d;color:#f5f2ec}
+.final h2{font-size:clamp(40px,6.5vw,84px);font-weight:900;letter-spacing:-.035em;line-height:.98;max-width:16ch;margin:0 auto 18px;text-wrap:balance}
+.final h2 em{font-style:italic;color:#ff4a3d}.final p{color:#cfc9be;font-size:17px;max-width:52ch;margin:0 auto 30px;line-height:1.6}
+.final .btn-ghost{background:rgba(255,255,255,.07);color:#f5f2ec;border-color:rgba(245,242,236,.28)}
+footer{border-top:1px solid var(--line);padding:34px clamp(18px,6vw,84px) 44px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;color:var(--mut);font-size:14px}
+footer a{color:var(--ink);text-decoration:none;font-weight:600;padding:6px 2px}
+@media(prefers-reduced-motion:reduce){.spr-app:before,.spr-app:after,.avatar:before,.avatar:after,.cbtn.answer,.hint .chev,.live-pill i{animation:none}}
+.loss-num{transition:transform .18s}
+[data-fx]{will-change:transform,opacity}
+/* ---------- demos interactivas ---------- */
+.sim-tag{display:inline-block;font:600 10.5px 'IBM Plex Mono';letter-spacing:.22em;color:#ff8a7d;border:1px solid rgba(232,38,28,.45);background:rgba(232,38,28,.1);border-radius:99px;padding:6px 13px;text-transform:uppercase;margin-top:14px}
+.demo{margin-top:32px;text-align:left}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+@media(max-width:860px){.demo-grid{grid-template-columns:1fr}}
+.step-k{font:600 11px 'IBM Plex Mono';letter-spacing:.24em;color:var(--red2);text-transform:uppercase;margin:20px 0 10px}
+.step-k:first-child{margin-top:0}
+.choice-row{display:flex;gap:9px;flex-wrap:wrap}
+.choice{border:1.5px solid var(--line);background:#16161c;color:var(--ink);border-radius:16px;padding:13px 17px;font-weight:800;font-size:15px;transition:border-color .2s,background .2s,transform .15s}
+.choice:hover{border-color:rgba(255,255,255,.45)}
+.choice.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 28px #e8261c44}
+.choice:disabled{opacity:.38;cursor:not-allowed}
+.phrase{display:block;width:100%;text-align:left;margin-bottom:9px;line-height:1.4}
+.ring-stage{position:relative;border:1px solid var(--line);border-radius:26px;padding:30px 24px;text-align:center;background:radial-gradient(420px 320px at 50% 0%,rgba(232,38,28,.2),transparent),#0d0d10;overflow:hidden}
+.ring-ava{width:92px;height:92px;border-radius:50%;margin:6px auto 14px;background:linear-gradient(145deg,#ff4a3d,#8f0d06);display:grid;place-items:center;font-size:38px;font-weight:900;position:relative}
+.ringing .ring-ava{animation:shake .5s ease-in-out infinite}
+.ringing .ring-ava:before,.ringing .ring-ava:after{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px solid #e8261c77;animation:ring 1.4s ease-out infinite}
+.ringing .ring-ava:after{animation-delay:.7s}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(5deg)}40%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-4deg)}}
+#ring-state{font-weight:900;font-size:21px}
+#ring-sub{color:#b9b4aa;font-size:14px;margin-top:5px;min-height:20px}
+.answer-btn{width:78px;height:78px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:32px;display:grid;place-items:center;margin:20px auto 4px;box-shadow:0 14px 36px rgba(232,38,28,.5);transition:transform .15s,opacity .2s}
+.answer-btn:not(:disabled){animation:bounce .8s ease-in-out infinite alternate}
+.answer-btn:disabled{opacity:.3;animation:none;cursor:not-allowed}
+.wave-css{display:flex;gap:4px;justify-content:center;align-items:center;height:52px;margin:14px 0 4px}
+.wave-css i{width:5px;border-radius:4px;background:linear-gradient(#ff7a6e,var(--red));height:10px}
+.playing .wave-css i{animation:wv .7s ease-in-out infinite alternate}
+@keyframes wv{from{height:8px}to{height:44px}}
+.transcript{margin-top:18px;display:flex;flex-direction:column;gap:10px;min-height:118px}
+.t-line{max-width:88%;padding:11px 15px;border-radius:18px;font-size:14.5px;line-height:1.5;animation:tin .35s cubic-bezier(.2,1.4,.4,1)}
+.t-line small{display:block;font:600 10px 'IBM Plex Mono';letter-spacing:.14em;opacity:.65;margin-bottom:3px}
+.t-line.sofia{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.t-line.client{background:#26262e;align-self:flex-start;border-bottom-left-radius:6px}
+.t-line .pending{opacity:.35}
+@keyframes tin{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.mini-cal{margin-top:18px;border:1px solid var(--line);border-radius:20px;padding:16px;background:#101013}
+.mini-cal h4{font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mini-cal h4 span{color:#ff8a7d;font:600 10.5px 'IBM Plex Mono';letter-spacing:.16em}
+.cal-drop{margin-top:12px;background:linear-gradient(145deg,#e8261c,#a50f07);color:#fff;border-radius:15px;padding:14px 16px;font-weight:800;font-size:15px;opacity:0;transform:translateY(-26px) scale(.94);transition:all .55s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.cal-drop.show{opacity:1;transform:none}
+.cal-drop small{display:block;font-weight:600;opacity:.88;margin-top:3px;font-size:13px}
+.cal-empty{margin-top:12px;border:1.5px dashed rgba(255,255,255,.2);border-radius:15px;padding:14px 16px;color:#8a857a;font-size:14px;text-align:center}
+.cal-empty.hide{display:none}
+/* hora pico */
+.peak-btn{font-size:17px;padding:18px 30px;border-radius:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;text-align:left}
+@media(max-width:700px){.split{grid-template-columns:1fr 1fr;gap:10px}}
+.split-col{border:1.5px solid var(--line);border-radius:24px;padding:20px;background:var(--panel)}
+.split-col.sofia-col{border-color:rgba(232,38,28,.6);background:linear-gradient(165deg,#200a08,#101013)}
+.split-col h3{font-size:17px}
+.split-col .sub2{color:#b9b4aa;font-size:13px;margin-top:3px;line-height:1.45}
+.big-count{font-size:clamp(38px,5vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:16px 0 4px}
+.big-count small{font-size:14px;color:#b9b4aa;font-weight:600;letter-spacing:0}
+.call-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px}
+@media(max-width:700px){.call-chips{grid-template-columns:repeat(2,1fr)}}
+.call-chip{border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;font:600 11px 'IBM Plex Mono';color:#777;opacity:.35;transform:scale(.9);transition:all .35s cubic-bezier(.2,1.5,.4,1)}
+.call-chip.in{opacity:1;transform:none;color:#e8e3da}
+.call-chip.ok{background:#f5f2ec;border-color:#f5f2ec;color:#000;font-weight:700}
+.call-chip.lost{background:rgba(232,38,28,.16);border-color:rgba(232,38,28,.6);color:#ff8a7d;text-decoration:line-through}
+.peak-verdict{margin-top:22px;font-size:clamp(18px,2.4vw,24px);font-weight:800;line-height:1.45;min-height:1.5em}
+.peak-verdict em{font-style:italic;color:var(--red2)}
+/* calculadora mejorada */
+.tick-line{margin-top:16px;border:1px solid rgba(232,38,28,.45);background:rgba(232,38,28,.09);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5}
+.tick-line b{color:#ff6b5e;font-variant-numeric:tabular-nums}
+.reco{margin-top:16px;border:1.5px solid var(--red);border-radius:18px;padding:18px;background:linear-gradient(150deg,rgba(232,38,28,.16),rgba(232,38,28,.04))}
+.reco .sec-k{margin-bottom:6px}
+.reco b{font-size:21px}
+.reco p{margin-top:6px}
+.plan.recommended{border-color:#f5f2ec;box-shadow:0 0 0 2px rgba(245,242,236,.65),0 26px 60px rgba(232,38,28,.3)}
+.reco-badge{display:none;background:#f5f2ec;color:#000;font:700 10px 'IBM Plex Mono';letter-spacing:.12em;padding:4px 9px;border-radius:99px;vertical-align:2px;margin-left:7px}
+.plan.recommended .reco-badge{display:inline-block}
+/* CTA fijo móvil */
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:0;z-index:65;display:none;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.sticky-cta a{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:#fff;text-decoration:none;font-weight:900;font-size:16px;border-radius:17px;padding:17px 20px;margin-bottom:12px;box-shadow:0 16px 40px rgba(232,38,28,.5);transition:opacity .35s,transform .35s}
+.sticky-cta.hide{display:none}
+.sticky-cta a{animation:cta-in .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes cta-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.sticky-cta{display:block}body{padding-bottom:86px}}
+@media(prefers-reduced-motion:reduce){
+ .ringing .ring-ava,.ringing .ring-ava:before,.ringing .ring-ava:after,.answer-btn:not(:disabled),.playing .wave-css i{animation:none}
+ .t-line{animation:none}
+ .cal-drop,.call-chip,.sticky-cta a{transition:none}
+ html{scroll-behavior:auto}
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ============================================================
+   UI MÓVIL — pasada dedicada a celular (≤900px).
+   La vista de laptop no se toca: todo vive dentro de este bloque.
+   ============================================================ */
+@media(max-width:900px){
+  html{-webkit-text-size-adjust:100%}
+  body{-webkit-tap-highlight-color:transparent}
+  button,a,summary,input,select{touch-action:manipulation}
+  section.blk,.scene{scroll-margin-top:66px}
+
+  /* barra superior: compacta, objetivo táctil cómodo */
+  .top{padding:10px 14px;gap:10px;transition:opacity .45s,transform .45s}
+  .brand{font-size:17px;min-height:44px}
+  .top nav a.cta{padding:12px 17px;font-size:14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+
+  /* entrada: menos scroll muerto antes del contenido */
+  .journey{height:165dvh}
+  .entry-copy{padding:20px 22px}
+  .entry-copy h1{font-size:39px;margin:14px 0 12px}
+  .entry-copy p{font-size:15px;line-height:1.55}
+  .entry-copy .kicker{font-size:10px;letter-spacing:.2em}
+  .entry-copy .proof{margin-top:18px;gap:8px}
+  .chip{padding:7px 12px;font-size:11.5px}
+  .hint{bottom:max(14px,env(safe-area-inset-bottom,0px))}
+
+  /* escenas: la tarjeta-app crece con su contenido, nada se recorta */
+  .scene{gap:18px;padding:52px 16px 40px}
+  .scene-copy h2{font-size:30px;line-height:1.04}
+  .scene-copy p{font-size:14.5px;line-height:1.55;max-width:38ch}
+  .kicker{font-size:10px;letter-spacing:.2em}
+  .visual{height:auto;width:100%;max-width:420px;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 4px rgba(255,255,255,.06)}
+  .app{position:relative;inset:auto;padding:24px 20px 22px}
+  .menu-row{min-height:52px}
+  .slot{min-height:56px}
+
+  /* secciones generales */
+  section.blk{padding:46px 16px}
+  section.blk h2{font-size:32px;line-height:1.04;margin:12px auto}
+  .lead{font-size:15.5px;line-height:1.58}
+  .sec-k{font-size:10.5px;letter-spacing:.22em}
+  .sim-tag{font-size:10px;letter-spacing:.16em;line-height:1.5;margin-top:12px}
+  .card{padding:20px;border-radius:22px}
+  .btn{justify-content:center;min-height:52px;padding:15px 20px}
+
+  /* llamada jugable */
+  .demo{margin-top:24px}
+  .demo-grid{gap:16px}
+  .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .choice{min-height:52px;padding:13px 12px;font-size:14.5px;text-align:center}
+  .choice-row .choice:last-child{grid-column:1/-1}
+  .phrase{text-align:left;font-size:14.5px;padding:14px 16px;min-height:52px}
+  .step-k{margin:18px 0 10px;font-size:10.5px;letter-spacing:.18em}
+  .ring-stage{padding:26px 18px 22px;border-radius:22px}
+  .ring-ava{width:84px;height:84px;font-size:35px}
+  #ring-state{font-size:20px;line-height:1.25}
+  .transcript{min-height:0;margin-top:14px}
+  .t-line{max-width:92%;font-size:14.5px}
+  .mini-cal{margin-top:14px;padding:15px;border-radius:18px}
+  .cal-drop{font-size:14.5px}
+
+  /* hora pico: comparación legible en dos columnas estrechas */
+  .peak-btn{width:100%;font-size:16px;padding:17px 18px}
+  .split{gap:10px;margin-top:20px}
+  .split-col{padding:16px 13px;border-radius:20px}
+  .split-col h3{font-size:15.5px;line-height:1.25}
+  .split-col .sub2{font-size:12px;line-height:1.45}
+  .big-count{font-size:36px;margin:13px 0 3px;white-space:nowrap}
+  .big-count small{display:block;font-size:12.5px;margin-top:3px}
+  .call-chips{grid-template-columns:repeat(5,1fr);gap:5px;margin-top:13px}
+  .call-chip{padding:8px 0;font-size:10.5px;border-radius:9px}
+  .peak-verdict{font-size:18px;margin-top:18px}
+
+
+  /* calculadora */
+  .calc{gap:16px;margin-top:24px}
+  .card label{flex-direction:column;gap:3px;font-size:15px;line-height:1.4}
+  .card label output{font-size:17px}
+  input[type=range]{height:46px}
+  .loss-num{font-size:54px}
+  .tick-line{font-size:14.5px;padding:13px 15px}
+  .reco{padding:16px}
+  .reco b{font-size:20px}
+  .reco .btn,.loss-card>.btn{width:100%}
+  .vs{gap:12px;margin-top:16px}
+  .vs div{padding:17px;text-align:left}
+  .vs ul{font-size:14px}
+
+  /* crea tu Sofia */
+
+  /* planes */
+  .plans{gap:14px;margin-top:24px}
+  .plan{padding:24px 20px;border-radius:22px}
+  .plan .amt{font-size:42px}
+  .plan a{width:100%}
+  .enterprise{font-size:15px}
+  .enterprise a{min-height:44px;align-items:center}
+
+  /* preguntas y cierre */
+  summary{font-size:16.5px;padding:19px 2px;min-height:58px;line-height:1.35}
+  details p{font-size:15px;padding-bottom:20px}
+  .final{padding:58px 18px 64px}
+  .final h2{font-size:39px}
+  .final p{font-size:15.5px}
+  .final .btn{flex:1 1 100%;max-width:360px}
+  footer{padding:30px 18px 40px;line-height:1.9}
+  footer a{display:inline-block;padding:7px 3px}
+
+  /* CTA fijo: más bajo, sin tapar de más */
+  .sticky-cta{left:14px;right:14px}
+  .sticky-cta a{font-size:15.5px;padding:16px 18px;margin-bottom:12px;border-radius:16px;min-height:54px}
+}
+@media(max-width:380px){
+  .entry-copy h1{font-size:35px}
+  .scene-copy h2{font-size:27px}
+  section.blk h2{font-size:29px}
+  .split-col{padding:14px 11px}
+  .big-count{font-size:31px}
+  .loss-num{font-size:47px}
+  .final h2{font-size:35px}
+}
+/* ============================================================
+   UI LAPTOP — pasada dedicada a pantallas grandes (≥901px).
+   El móvil no se toca: todo vive dentro de este bloque.
+   Objetivo: usar el ancho real de la laptop, llenar las
+   tarjetas-app, dar ritmo (zigzag), jerarquía y respuesta
+   al cursor en cada control.
+   ============================================================ */
+.side-nav{display:none}
+@media(min-width:901px){
+  html{scrollbar-color:#3a3a40 #000}
+  body{font-size:17px}
+  section.blk,.scene{scroll-margin-top:84px}
+
+  /* ---------- barra superior: cristal, nav en píldora, sección activa ---------- */
+  .top{padding:14px clamp(24px,3.5vw,52px);background:rgba(0,0,0,.72);transition:opacity .45s,transform .45s}
+  .brand{font-size:21px}
+  .brand small{font-size:9.5px}
+  .top nav{gap:2px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:99px;padding:5px}
+  .top nav a{font-size:14px;padding:9px 15px;transition:background .2s,color .2s}
+  .top nav a.on{background:rgba(232,38,28,.18);color:#ff8a7d}
+  .top nav a.cta{padding:11px 20px;margin-left:6px}
+  .top nav a.cta:hover{transform:translateY(-1px)}
+
+  /* ---------- entrada: teléfono protagonista, fondo con profundidad ---------- */
+  .journey{height:182vh}
+  .stage{background:radial-gradient(1100px 760px at calc(50% + var(--mx,0)*36px) calc(46% + var(--my,0)*24px),rgba(232,38,28,.2),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(232,38,28,.07),transparent 65%),radial-gradient(700px 500px at 88% 12%,rgba(255,255,255,.05),transparent 65%),#000}
+  .stage:before{content:"";position:absolute;inset:auto -10% -12% -10%;height:46%;background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:76px 76px;transform:perspective(900px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000 55%);-webkit-mask-image:linear-gradient(transparent,#000 55%);pointer-events:none}
+  .phone{width:min(520px,92vw,47dvh)}
+  .entry-copy h1{font-size:clamp(56px,6.4vw,96px)}
+  .entry-copy p{font-size:20px;max-width:56ch}
+  .chip{padding:9px 16px;font-size:12.5px}
+  .hint{bottom:26px}
+
+  /* ---------- escenas: ancho real, zigzag, tarjeta-app llena ---------- */
+  .inside{background:radial-gradient(1000px 640px at 85% 2%,rgba(232,38,28,.09),transparent 60%),radial-gradient(900px 700px at 8% 46%,rgba(232,38,28,.06),transparent 62%),radial-gradient(1000px 640px at 88% 92%,rgba(232,38,28,.08),transparent 60%),#000}
+  .scene{grid-template-columns:minmax(400px,560px) minmax(400px,472px);gap:clamp(48px,6vw,112px);max-width:1340px;margin-inline:auto;padding:96px clamp(32px,5vw,72px) 64px}
+  .scene:nth-child(even) .scene-copy{order:2}
+  .scene:nth-child(even) .visual{order:1}
+  .scene-copy h2{font-size:clamp(44px,4.6vw,68px);margin:20px 0}
+  .scene-copy p{font-size:18.5px;line-height:1.62;max-width:44ch}
+  .scene-copy .proof{margin-top:28px;gap:12px}
+  /* la tarjeta crece con su contenido: el alto es un mínimo, nunca un
+     techo que recorte filas en pantallas bajas */
+  .visual{height:auto;border-radius:46px;box-shadow:0 54px 110px rgba(0,0,0,.68),0 0 0 6px rgba(255,255,255,.06),0 0 90px rgba(232,38,28,.14)}
+  .app{position:relative;inset:auto;height:100%;min-height:min(704px,84dvh);padding:38px 32px 32px;display:flex;flex-direction:column}
+  .app h3{font-size:28px}
+  .app .sub{font-size:14.5px}
+  /* panel */
+  .dash-head .dash-ava{width:58px;height:58px;font-size:25px}
+  .dash-head b{font-size:21px}
+  .stat-grid{gap:12px;margin-top:24px;margin-bottom:18px}
+  .stat{padding:16px 18px;border-radius:20px}
+  .stat b{font-size:31px}
+  .stat span{font-size:13px}
+  #app-dash .menu{margin-top:auto;gap:10px}
+  .menu-row{padding:14px 18px;border-radius:18px;transition:border-color .2s,background .2s,transform .2s}
+  .menu-row:hover{border-color:rgba(232,38,28,.55);background:rgba(232,38,28,.08);transform:translateX(4px)}
+  .menu-row .mt{width:40px;height:40px;border-radius:13px}
+  .menu-row b{font-size:15.5px}
+  .menu-row span{font-size:13px}
+  /* llamada */
+  #app-call{align-items:center}
+  .avatar{width:134px;height:134px;font-size:54px;margin:52px auto 20px}
+  #call-name{font-size:34px}
+  #call-state{font-size:16px}
+  .wave{height:64px;margin:26px 0 8px}
+  .call-btns{gap:42px;margin-top:30px}
+  .cbtn{width:80px;height:80px;transition:transform .18s,background .18s}
+  .cbtn:hover{transform:scale(1.07)}
+  .sofia-tag{margin-top:auto;max-width:340px;font-size:14px;padding:15px 17px}
+  /* conversación */
+  #app-chat .bubbles{margin-block:auto;gap:14px}
+  .bub{font-size:15.5px;padding:15px 18px;border-radius:22px}
+  /* calendario */
+  .cal-head b{font-size:24px}
+  .week{gap:8px;margin-top:24px}
+  .day{font-size:17px;border-radius:15px}
+  #app-cal .slots{margin-top:auto;gap:12px}
+  .slot{padding:18px;font-size:15.5px;border-radius:17px;transition:border-color .2s,transform .18s}
+  .slot:hover{border-color:rgba(255,255,255,.45);transform:translateY(-2px)}
+  .confirm{margin-top:16px;padding:17px 19px;font-size:15px}
+  /* planes en la app */
+  #app-plan .plan-row:first-of-type{margin-top:auto}
+  .plan-row{margin-top:15px;padding:20px 22px;border-radius:20px;transition:border-color .2s,background .2s,transform .2s}
+  .plan-row:hover{border-color:rgba(255,255,255,.45)}
+  .plan-row b{font-size:17px}
+  .plan-row .price{font-size:24px}
+
+  /* ---------- secciones: más aire, titulares a escala de laptop ---------- */
+  section.blk{max-width:1300px;padding:104px clamp(32px,5vw,72px)}
+  section.blk h2{font-size:clamp(46px,4.8vw,70px);margin:18px auto}
+  .lead{font-size:18.5px;line-height:1.62}
+  .sec-k{font-size:11.5px}
+  .sim-tag{margin-top:18px}
+  .btn{justify-content:center;text-align:center;padding:16px 26px;font-size:15.5px;border-radius:15px;transition:transform .18s,background .18s,box-shadow .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.45)}
+  .card{padding:38px;border-radius:28px}
+
+  /* llamada jugable */
+  .demo{margin-top:42px}
+  .demo-grid{grid-template-columns:1.02fr .98fr;gap:28px}
+  .choice{text-align:center;padding:15px 20px;font-size:15.5px;transition:border-color .2s,background .2s,transform .15s}
+  .choice:not(:disabled):hover{transform:translateY(-2px)}
+  .phrase{text-align:center}
+  .ring-stage{padding:38px 30px;border-radius:28px}
+  .ring-ava{width:104px;height:104px;font-size:43px}
+  #ring-state{font-size:23px}
+  .answer-btn{width:86px;height:86px}
+  .answer-btn:not(:disabled):hover{transform:scale(1.06)}
+  .transcript{min-height:150px}
+  .t-line{font-size:15px;padding:13px 17px}
+  .mini-cal{padding:20px;border-radius:22px}
+
+  /* hora pico */
+  .peak-btn{font-size:18px;padding:20px 38px;border-radius:19px}
+  .split{gap:22px;margin-top:36px}
+  .split-col{padding:30px;border-radius:27px}
+  .split-col h3{font-size:19px}
+  .split-col .sub2{font-size:14px}
+  .big-count{font-size:68px;margin:20px 0 6px}
+  .call-chips{gap:9px;margin-top:22px}
+  .call-chip{padding:13px 4px;font-size:12px;border-radius:13px}
+  .peak-verdict{margin-top:30px;font-size:27px}
+
+
+  /* calculadora: etiquetas legibles, sliders con pulgar propio */
+  .calc{gap:28px;margin-top:42px}
+  .card label{justify-content:space-between;font-size:16px}
+  .card label output{font-size:16px}
+  input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:44px;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--red),rgba(255,255,255,.16))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#f5f2ec;border:3px solid var(--red);box-shadow:0 6px 18px rgba(232,38,28,.5);transition:transform .15s}
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+  input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.16)}
+  input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--red)}
+  input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#f5f2ec;border:3px solid var(--red)}
+  .loss-num{font-size:clamp(62px,6vw,88px)}
+  .vs{gap:22px;margin-top:28px}
+  .vs div{padding:26px;border-radius:22px;text-align:left;transition:border-color .25s,background .25s,transform .2s}
+  .vs div:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.4)}
+  .vs b{font-size:18px}
+  .vs ul{font-size:15px}
+
+  /* crea tu Sofia */
+
+  /* planes */
+  .plans{gap:20px;margin-top:42px}
+  .plan{padding:34px 30px;border-radius:27px}
+  .plan h3{font-size:22px}
+  .plan .amt{font-size:52px;margin:22px 0 4px}
+  .plan .first{font-size:14px;line-height:1.55}
+  .plan.hot{box-shadow:0 34px 74px rgba(232,38,28,.32)}
+  .plan a{justify-content:center;text-align:center}
+  .enterprise{margin-top:36px;font-size:16px}
+
+  /* preguntas: columna de lectura, pregunta a la izquierda */
+  #preguntas details{max-width:920px;margin-inline:auto}
+  summary{justify-content:space-between;text-align:left;font-size:18.5px;padding:26px 8px;transition:color .2s}
+  summary:hover{color:#ff8a7d}
+  details p{text-align:left;margin-inline:0;padding:0 8px 28px;font-size:16px;max-width:74ch}
+
+  /* cierre y pie */
+  .final{padding:140px 24px 128px}
+  .final h2{font-size:clamp(58px,6.8vw,98px)}
+  .final p{font-size:19px}
+  footer{flex-direction:row;justify-content:space-between;text-align:left;max-width:1300px;margin-inline:auto;padding:40px clamp(32px,5vw,72px) 48px;line-height:1.7}
+  footer a{transition:color .2s}
+  footer a:hover{color:#ff8a7d}
+
+  /* navegación lateral por puntos (solo laptops anchas) */
+  .side-nav{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:14px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .side-nav.show{opacity:1;pointer-events:auto}
+  .side-nav a{position:relative;width:11px;height:11px;min-height:0;border-radius:50%;border:2px solid rgba(255,255,255,.4);transition:background .25s,border-color .25s,transform .25s}
+  .side-nav a:hover{transform:scale(1.3);border-color:#fff}
+  .side-nav a.on{background:var(--red);border-color:var(--red);transform:scale(1.25)}
+  .side-nav a span{position:absolute;right:22px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font:600 11px 'IBM Plex Mono';letter-spacing:.14em;text-transform:uppercase;color:#f5f2ec;background:rgba(16,16,19,.92);border:1px solid var(--line);border-radius:99px;padding:6px 12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .side-nav a:hover span,.side-nav a:focus-visible span{opacity:1;transform:translateY(-50%)}
+}
+@media(min-width:901px) and (max-width:1179px){.side-nav{display:none}}
+@media(min-width:1600px){
+  section.blk{max-width:1400px}
+  .scene{max-width:1460px}
+  .scene-copy h2{font-size:72px}
+  section.blk h2{font-size:74px}
+}
+/* ============================================================
+   LAPTOP DE PANTALLA BAJA (1366×768, 1280×720 y altos parecidos,
+   contando la barra del navegador y la escala de Windows).
+   La escena completa —titular y tarjeta-app con todas sus filas—
+   debe caber en el alto visible sin recortar nada. La laptop
+   grande (alto ≥861px) y el móvil no se tocan.
+   ============================================================ */
+@media(min-width:901px) and (max-height:860px){
+  .top{padding:10px clamp(24px,3.5vw,52px)}
+  .brand{font-size:19px}
+  .top nav a{font-size:13.5px;padding:8px 13px}
+  .top nav a.cta{padding:10px 17px}
+
+  .journey{height:170vh}
+  .phone{width:min(460px,92vw,45dvh)}
+  .entry-copy h1{font-size:clamp(50px,5.4vw,74px)}
+  .entry-copy p{font-size:18px}
+  .entry-copy .proof{margin-top:18px}
+  .intro-copy h1{font-size:clamp(40px,3.8vw,52px)}
+  .intro-copy p{font-size:16px}
+
+  /* escenas: caben enteras en el alto de la pantalla */
+  .scene{grid-template-columns:minmax(350px,520px) minmax(370px,456px);gap:clamp(40px,4.8vw,76px);max-width:1280px;padding:72px clamp(28px,4vw,56px) 32px}
+  .scene-copy h2{font-size:clamp(40px,4vw,54px);margin:14px 0}
+  .scene-copy p{font-size:16.5px;line-height:1.56}
+  .scene-copy .proof{margin-top:20px;gap:10px}
+  .chip{padding:8px 14px;font-size:12px}
+  .visual{border-radius:40px}
+  .app{min-height:min(540px,calc(100dvh - 116px));padding:22px 26px 18px}
+  .app h3{font-size:25px}
+  .app .sub{font-size:14px}
+  /* panel */
+  .dash-head .dash-ava{width:46px;height:46px;font-size:21px}
+  .dash-head b{font-size:20px}
+  .stat-grid{gap:10px;margin-top:14px;margin-bottom:11px}
+  .stat{padding:11px 14px;border-radius:17px}
+  .stat b{font-size:26px}
+  .stat span{font-size:12px;line-height:1.3}
+  #app-dash .menu{gap:8px}
+  .menu-row{padding:9px 15px;border-radius:16px}
+  .menu-row .mt{width:34px;height:34px;border-radius:11px}
+  .menu-row .mt svg{width:18px;height:18px}
+  .menu-row b{font-size:15px}
+  .menu-row span{font-size:12.5px}
+  /* llamada */
+  .avatar{width:92px;height:92px;font-size:38px;margin:18px auto 13px}
+  #call-name{font-size:29px}
+  #call-state{font-size:15px}
+  #call-timer{font-size:16px;margin-top:6px;min-height:21px}
+  .wave{height:46px;margin:16px 0 4px}
+  .call-btns{gap:36px;margin-top:20px;margin-bottom:18px}
+  .cbtn{width:66px;height:66px;font-size:26px}
+  .sofia-tag{max-width:330px;font-size:13.5px;padding:13px 15px}
+  /* conversación */
+  #app-chat .bubbles{gap:9px;padding-block:10px}
+  .bub{font-size:15px;padding:11px 15px;border-radius:20px}
+  /* calendario */
+  .cal-head{margin-top:10px}
+  .cal-head b{font-size:22px}
+  .week{gap:7px;margin-top:16px}
+  .day{font-size:16px;border-radius:14px}
+  #app-cal .slots{padding-top:14px;gap:10px}
+  .slot{padding:14px 16px;font-size:15px;border-radius:16px}
+  .confirm{margin-top:14px;padding:14px 16px;font-size:14.5px}
+  /* planes en la app */
+  #app-plan h3+.sub{margin-bottom:14px}
+  .plan-row{margin-top:11px;padding:15px 19px;border-radius:18px}
+  .plan-row b{font-size:16px}
+  .plan-row .price{font-size:22px}
+
+  /* secciones: ritmo vertical acorde al alto */
+  section.blk{padding:74px clamp(32px,5vw,72px)}
+  section.blk h2{font-size:clamp(42px,4.2vw,58px);margin:15px auto}
+  .lead{font-size:17.5px}
+  .demo{margin-top:34px}
+  .ring-stage{padding:32px 26px}
+  .ring-ava{width:92px;height:92px;font-size:38px}
+  .transcript{min-height:118px}
+  .split{margin-top:30px}
+  .split-col{padding:25px}
+  .big-count{font-size:58px}
+  .call-chip{padding:11px 4px}
+  .peak-verdict{margin-top:24px;font-size:24px}
+  .calc{gap:24px;margin-top:34px}
+  .card{padding:32px}
+  .loss-num{font-size:clamp(56px,5.4vw,76px)}
+  .vs{margin-top:24px}
+  .plans{margin-top:34px}
+  .plan{padding:29px 27px}
+  .plan .amt{font-size:47px}
+  summary{padding:22px 8px;font-size:17.5px}
+  .final{padding:104px 24px 92px}
+  .final h2{font-size:clamp(54px,6.2vw,84px)}
+  .final p{font-size:18px}
+  footer{padding:34px clamp(32px,5vw,72px) 40px}
+}
+/* alto muy bajo: 720p con escala, ventanas recortadas */
+@media(min-width:901px) and (max-height:640px){
+  .top{padding:8px clamp(20px,3vw,44px)}
+  .brand{font-size:18px}
+  .top nav a{font-size:13px;padding:7px 12px}
+  .top nav a.cta{padding:9px 15px}
+
+  .journey{height:160vh}
+  .phone{width:min(420px,92vw,44dvh)}
+  .entry-copy h1{font-size:clamp(44px,4.8vw,60px);margin:12px 0 10px}
+  .entry-copy p{font-size:16.5px}
+  .entry-copy .proof{margin-top:16px}
+  .intro-copy h1{font-size:40px}
+  .intro-copy p{font-size:15px}
+
+  .scene{grid-template-columns:minmax(330px,480px) minmax(350px,428px);gap:clamp(32px,4vw,56px);padding:57px clamp(24px,3.5vw,48px) 19px}
+  .scene-copy h2{font-size:clamp(34px,3.4vw,44px);margin:11px 0}
+  .scene-copy p{font-size:15px;line-height:1.52}
+  .scene-copy .proof{margin-top:16px}
+  .kicker{font-size:10px;letter-spacing:.24em}
+  .chip{padding:7px 12px;font-size:11.5px}
+  .visual{border-radius:36px}
+  .app{min-height:min(462px,calc(100dvh - 94px));padding:16px 21px 14px}
+  .app h3{font-size:23px}
+  .app .sub{font-size:13.5px}
+  .dash-head .dash-ava{width:44px;height:44px;font-size:20px}
+  .dash-head b{font-size:18px}
+  .dash-head span{font-size:12px}
+  .stat-grid{gap:8px;margin-top:10px;margin-bottom:9px}
+  .stat{padding:7px 10px;border-radius:15px}
+  .stat b{font-size:21px}
+  .stat span{font-size:11.5px;line-height:1.28}
+  #app-dash .menu{gap:6px}
+  .menu-row{padding:8px 13px;border-radius:14px}
+  .menu-row .mt{width:26px;height:26px;border-radius:10px}
+  .menu-row .mt svg{width:16px;height:16px}
+  .menu-row b{font-size:14px}
+  .menu-row span{font-size:12px}
+  .avatar{width:78px;height:78px;font-size:32px;margin:13px auto 10px}
+  #call-name{font-size:26px}
+  #call-state{font-size:14px}
+  #call-timer{font-size:15px;min-height:20px}
+  .wave{height:36px;margin:12px 0 2px}
+  .call-btns{gap:32px;margin-top:16px;margin-bottom:14px}
+  .cbtn{width:58px;height:58px;font-size:23px}
+  .sofia-tag{font-size:13px;padding:11px 14px}
+  #app-chat .bubbles{gap:7px;padding-block:8px}
+  .bub{font-size:13.5px;padding:9px 13px;border-radius:18px}
+  .cal-head{margin-top:8px}
+  .cal-head b{font-size:20px}
+  .week{gap:6px;margin-top:13px}
+  .day{font-size:15px;border-radius:12px}
+  #app-cal .slots{padding-top:11px;gap:9px}
+  .slot{padding:12px 14px;font-size:14.5px;border-radius:14px}
+  .confirm{margin-top:11px;padding:12px 14px;font-size:14px}
+  #app-plan h3+.sub{margin-bottom:11px}
+  .plan-row{margin-top:8px;padding:11px 15px;border-radius:16px}
+  .plan-row b{font-size:15px}
+  .plan-row .price{font-size:19px}
+
+  section.blk{padding:58px clamp(28px,4.5vw,64px)}
+  section.blk h2{font-size:clamp(36px,3.8vw,48px);margin:13px auto}
+  .lead{font-size:16.5px}
+  .demo{margin-top:28px}
+  .ring-stage{padding:26px 22px}
+  .ring-ava{width:80px;height:80px;font-size:33px}
+  .transcript{min-height:96px}
+  .split{margin-top:24px}
+  .split-col{padding:21px}
+  .big-count{font-size:48px}
+  .peak-verdict{margin-top:20px;font-size:21px}
+  .calc{gap:20px;margin-top:28px}
+  .card{padding:27px}
+  .loss-num{font-size:clamp(50px,4.8vw,66px)}
+  .plans{margin-top:28px}
+  .plan{padding:25px 24px}
+  .plan .amt{font-size:42px}
+  summary{padding:19px 8px;font-size:16.5px}
+  .final{padding:78px 20px 70px}
+  .final h2{font-size:clamp(46px,5.4vw,66px)}
+  .final p{font-size:17px}
+  footer{padding:28px clamp(28px,4.5vw,64px) 34px}
+}
+/* alto extremo: laptop 768p con escala + barra del navegador (alto útil ~534) */
+@media(min-width:901px) and (max-height:560px){
+  .top{padding:6px clamp(20px,3vw,44px)}
+  .brand{font-size:17px}
+  .top nav a{font-size:12.5px;padding:6px 11px}
+  .top nav a.cta{padding:8px 14px}
+  .journey{height:150vh}
+  .phone{width:min(400px,92vw,42dvh)}
+  .entry-copy h1{font-size:clamp(38px,4.2vw,52px);margin:10px 0 8px}
+  .entry-copy p{font-size:15.5px}
+  .entry-copy .proof{margin-top:13px}
+  .intro-copy h1{font-size:36px}
+  .intro-copy p{font-size:14.5px}
+
+  .scene{grid-template-columns:minmax(320px,460px) minmax(340px,420px);gap:clamp(28px,3.5vw,48px);padding:52px clamp(22px,3vw,44px) 16px}
+  .scene-copy h2{font-size:clamp(30px,3vw,38px);margin:9px 0}
+  .scene-copy p{font-size:14px;line-height:1.5}
+  .scene-copy .proof{margin-top:13px}
+  .chip{padding:6px 11px;font-size:11px}
+  .visual{border-radius:32px}
+  .app{min-height:min(440px,calc(100dvh - 76px));padding:14px 19px 12px}
+  .app h3{font-size:21px}
+  .app .sub{font-size:13px}
+  .dash-head .dash-ava{width:34px;height:34px;font-size:15px}
+  .dash-head b{font-size:17px}
+  .dash-head span{font-size:11.5px}
+  .stat-grid{gap:7px;margin-top:8px;margin-bottom:8px}
+  .stat{padding:7px 9px;border-radius:14px}
+  .stat b{font-size:20px}
+  .stat span{font-size:10.5px;line-height:1.25}
+  #app-dash .menu{gap:6px}
+  .menu-row{padding:6px 11px;border-radius:13px}
+  .menu-row .mt{width:24px;height:24px;border-radius:9px}
+  .menu-row .mt svg{width:14px;height:14px}
+  .menu-row b{font-size:13.5px}
+  .menu-row span{font-size:11.5px}
+  .avatar{width:68px;height:68px;font-size:28px;margin:10px auto 8px}
+  #call-name{font-size:24px}
+  #call-state{font-size:13.5px}
+  .wave{height:30px;margin:10px 0 2px}
+  .call-btns{gap:28px;margin-top:13px;margin-bottom:11px}
+  .cbtn{width:52px;height:52px;font-size:21px}
+  .sofia-tag{font-size:12.5px;padding:10px 12px}
+  #app-chat .bubbles{gap:6px;padding-block:6px}
+  .bub{font-size:13px;padding:8px 12px;border-radius:16px}
+  .cal-head{margin-top:6px}
+  .cal-head b{font-size:19px}
+  .week{gap:5px;margin-top:10px}
+  .day{font-size:14px;border-radius:11px}
+  #app-cal .slots{padding-top:9px;gap:7px}
+  .slot{padding:10px 12px;font-size:14px;border-radius:13px}
+  .confirm{margin-top:9px;padding:10px 12px;font-size:13.5px}
+  #app-plan h3+.sub{margin-bottom:9px}
+  .plan-row{margin-top:7px;padding:10px 14px;border-radius:14px}
+  .plan-row b{font-size:14.5px}
+  .plan-row .price{font-size:18px}
+
+  section.blk{padding:48px clamp(26px,4vw,60px)}
+  section.blk h2{font-size:clamp(32px,3.4vw,42px);margin:11px auto}
+  .lead{font-size:15.5px}
+  .demo{margin-top:24px}
+  .ring-stage{padding:22px 20px}
+  .ring-ava{width:70px;height:70px;font-size:29px}
+  .transcript{min-height:84px}
+  .split{margin-top:20px}
+  .split-col{padding:18px}
+  .big-count{font-size:42px}
+  .peak-verdict{margin-top:17px;font-size:19px}
+  .calc{gap:18px;margin-top:24px}
+  .card{padding:24px}
+  .loss-num{font-size:clamp(44px,4.4vw,58px)}
+  .plans{margin-top:24px}
+  .plan{padding:22px 21px}
+  .plan .amt{font-size:38px}
+  summary{padding:16px 8px;font-size:15.5px}
+  .final{padding:64px 20px 58px}
+  .final h2{font-size:clamp(40px,4.8vw,56px)}
+  .final p{font-size:16px}
+  footer{padding:24px clamp(26px,4vw,60px) 30px}
+}
+@media(min-width:901px) and (prefers-reduced-motion:reduce){
+  .top,.btn,.choice,.menu-row,.slot,.vs div,.side-nav,.side-nav a,.side-nav a span{transition:none}
+  .btn:hover,.choice:not(:disabled):hover:hover,.vs div:hover,.slot:hover,.cbtn:hover,.answer-btn:not(:disabled):hover{transform:none}
+}
+/* ============================================================
+   CAPA PROFESIONAL — información directa, jerarquía sobria y
+   lectura rápida. Mantiene la marca negra/roja y las demos,
+   pero reduce el ruido visual y ordena cada decisión.
+   ============================================================ */
+:root{--panel:#0d0d10;--panel-2:#121216;--mut:#b8b2a8;--line:rgba(255,255,255,.13)}
+body{letter-spacing:-.006em;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.skip-link{position:fixed;z-index:100;left:16px;top:-80px;background:#f5f2ec;color:#000;font-weight:900;text-decoration:none;border-radius:12px;padding:13px 17px;transition:top .2s}
+.skip-link:focus{top:14px}
+.kicker,.sec-k{letter-spacing:.24em}
+.lead{color:#d8d3ca}
+.btn{border-radius:13px;min-height:52px;box-shadow:none}
+.btn-red{box-shadow:0 12px 30px rgba(232,38,28,.28)}
+.btn-ghost{background:rgba(255,255,255,.035)}
+.card,.split-col,.ring-stage,.mini-cal{border-color:var(--line);box-shadow:0 22px 54px rgba(0,0,0,.42)}
+.card,.split-col{border-radius:22px}
+.choice{border-radius:12px}
+.sim-tag{letter-spacing:.18em}
+.plan{border-radius:21px;box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.plan:hover{transform:translateY(-3px)}
+.plan.hot{box-shadow:0 24px 58px rgba(232,38,28,.22)}
+.include-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 18px;margin:28px auto 0;max-width:980px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:18px;padding:16px 20px;color:#d8d3ca;font-size:14.5px;line-height:1.5}
+.include-strip b{color:#fff}
+.include-strip span:before{content:"✓";color:var(--red2);font-weight:900;margin-right:7px}
+.formula-note{margin-top:8px;color:#a7a29a;font-size:13.5px;line-height:1.55;text-align:center}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;text-align:left}
+.fact-card{border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border-radius:21px;padding:23px;min-height:218px}
+.fact-card small{display:block;font:600 10.5px 'IBM Plex Mono';letter-spacing:.2em;text-transform:uppercase;color:#ff8a7d}
+.fact-card b{display:block;font-size:27px;line-height:1.08;letter-spacing:-.025em;margin:13px 0 10px}
+.fact-card p{color:#cfc9be;font-size:14.5px;line-height:1.58}
+.process{margin-top:16px;border:1px solid rgba(232,38,28,.42);background:linear-gradient(150deg,rgba(232,38,28,.12),rgba(255,255,255,.025) 55%);border-radius:23px;padding:26px;text-align:left}
+.process-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.process-head h3{font-size:25px;letter-spacing:-.02em}
+.process-head p{color:#cfc9be;line-height:1.55;max-width:48ch}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.process-step{border:1px solid var(--line);background:rgba(0,0,0,.34);border-radius:18px;padding:20px}
+.process-step i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:900;margin-bottom:14px}
+.process-step b{display:block;font-size:17px;margin-bottom:7px}
+.process-step p{color:#cfc9be;font-size:14.5px;line-height:1.58}
+.summary-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.summary-note{margin-top:16px;color:#a7a29a;font-size:13.5px;line-height:1.55}
+.menu-row[role="button"],.slot[role="button"]{width:100%;font:inherit;text-align:left}
+.menu-row[data-rise]{opacity:1;transform:none}
+.menu-row:focus-visible,.slot:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+@media(min-width:901px) and (max-width:1180px){
+  .top{padding-inline:20px}
+  .top nav a{padding:8px 10px;font-size:13px}
+  .top nav a[href="#hora-pico"],.top nav a[href="#preguntas"]{display:none}
+}
+@media(max-width:980px){
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .process-grid{grid-template-columns:1fr}
+  .process-head{display:block}
+  .process-head p{margin-top:8px}
+}
+@media(max-width:900px){
+  .summary-grid{gap:10px;margin-top:26px}
+  .fact-card{min-height:0;padding:18px 16px;border-radius:18px}
+  .fact-card b{font-size:22px;margin:10px 0 8px}
+  .fact-card p{font-size:13.5px;line-height:1.52}
+  .process{padding:20px 16px;border-radius:20px}
+  .process-head h3{font-size:22px}
+  .process-step{padding:17px}
+  .summary-actions .btn{flex:1 1 100%}
+  .include-strip{justify-content:flex-start;text-align:left;padding:16px;gap:8px 14px}
+  .include-strip span{flex:1 1 42%}
+}
+@media(max-width:430px){
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .fact-card{padding:16px 14px}
+  .fact-card small{font-size:9.5px;letter-spacing:.15em}
+  .fact-card b{font-size:20px}
+  .include-strip span{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}.plan:hover{transform:none}}
+/* ============ SEGURIDAD Y CUMPLIMIENTO ============ */
+.trust-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:38px}
+.trust-badge{flex:1 1 148px;max-width:180px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-radius:21px;padding:24px 14px 20px;transition:border-color .25s,transform .2s}
+.trust-badge:hover{border-color:rgba(232,38,28,.65);transform:translateY(-3px)}
+.trust-badge svg{width:94px;height:94px;display:block;margin:0 auto}
+.trust-badge text{font-family:Archivo,system-ui,sans-serif}
+.trust-badge .mono{font-family:'IBM Plex Mono',monospace}
+.trust-badge b{display:block;font-size:16px;margin-top:15px;letter-spacing:-.01em}
+.trust-badge span{display:block;color:var(--mut);font-size:13px;line-height:1.45;margin-top:5px}
+.trust-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;text-align:left}
+.trust-point{display:flex;gap:16px;align-items:flex-start;border:1px solid rgba(232,38,28,.42);background:linear-gradient(150deg,rgba(232,38,28,.11),rgba(255,255,255,.02) 55%);border-radius:21px;padding:24px}
+.trust-point .tp-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(232,38,28,.16);color:#ff6b5e;border:1px solid rgba(232,38,28,.45)}
+.trust-point .tp-ico svg{width:23px;height:23px}
+.trust-point p{font-size:16.5px;font-weight:700;line-height:1.5}
+.trust-note{margin-top:20px;color:#a7a29a;font-size:13.5px;line-height:1.6;max-width:72ch;margin-inline:auto}
+@media(max-width:700px){.trust-points{grid-template-columns:1fr}.trust-badge{flex-basis:140px;padding:20px 10px 17px}.trust-badge svg{width:84px;height:84px}.trust-point{padding:20px}.trust-point p{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.trust-badge{transition:none}.trust-badge:hover{transform:none}}
+</style>
+<style>
+.cta-band{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;max-width:1060px;margin:8px auto 0;padding:22px 26px;border:1px solid #2b2320;border-radius:18px;background:#141010}
+.cta-band p{margin:0;font-size:19px;color:#f3efe9}
+.cta-band p b{color:#ff5a4d}
+.btn{transition:transform .12s ease}
+.btn:active{transform:scale(.97)}
+.risk-list{max-width:760px;margin:22px auto 6px;text-align:left}
+.risk-row{display:flex;justify-content:space-between;gap:16px;padding:13px 4px;border-bottom:1px solid #262019}
+.risk-row:last-child{border-bottom:none}
+.risk-name{color:#d8d2c8}
+.risk-ok{color:#ff5a4d;font-weight:600;white-space:nowrap}
+#transcript .bub.speaking,#transcript .bubble.speaking,#transcript>div.speaking{outline:2px solid #e5322d;outline-offset:2px}
+@media (max-width:640px){.risk-row{flex-direction:column;gap:2px}.cta-band{justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#jugable">Saltar a la demostración</a>
+<div class="progress" id="progress"></div>
+<nav class="side-nav" id="side-nav" aria-label="Secciones">
+  <a href="#jugable" data-sec="jugable" aria-label="Demostración interactiva"><span>Demostración</span></a>
+  <a href="#perdida" data-sec="perdida" aria-label="Calculadora de llamadas perdidas"><span>Calculadora</span></a>
+  <a href="#hora-pico" data-sec="hora-pico" aria-label="Capacidad de llamadas"><span>10 llamadas</span></a>
+  <a href="#resumen" data-sec="resumen" aria-label="Resumen del servicio"><span>Resumen</span></a>
+  <a href="#planes" data-sec="planes" aria-label="Planes y precios"><span>Planes</span></a>
+  <a href="#seguridad" data-sec="seguridad" aria-label="Seguridad y cumplimiento"><span>Seguridad</span></a>
+  <a href="#preguntas" data-sec="preguntas" aria-label="Preguntas frecuentes"><span>Preguntas</span></a>
+</nav>
+<header class="top hide" id="topbar">
+  <a class="brand" href="#inicio"><span>Servicios <b>PR</b><small>RECEPCIONISTA CON IA 24/7</small></span></a>
+  <nav>
+    <a href="#resumen">Resumen</a><a href="#jugable">Demostración</a><a href="#hora-pico">Capacidad</a><a href="#perdida">Calculadora</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a>
+    <a class="cta" href="#planes">Ver planes</a>
+  </nav>
+</header>
+<main>
+
+<!-- ============ EL VIAJE: teléfono → app ServiciosPR → adentro ============ -->
+<div class="journey" id="inicio">
+  <div class="stage" id="stage">
+
+    <!-- EL TELÉFONO con la app de ServiciosPR en el centro -->
+    <div class="layer-phone">
+      <div id="phoneZoom">
+        <div class="phone">
+          <img class="frame" src="assets/img/iphone.png" width="252" height="507" fetchpriority="high" alt="Teléfono con la aplicación de Servicios PR">
+          <div class="screen">
+            <div class="island"><i></i></div>
+
+            <div class="spr-app" id="sprApp">
+              <img src="assets/img/logo-spr.png" width="256" height="256" fetchpriority="high" alt="Aplicación de Servicios PR">
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry-copy" id="entryCopy">
+      <div class="kicker">Recepcionista con IA · Puerto Rico</div>
+      <h1>¿Cuántas llamadas pierde tu negocio <em>cuando nadie contesta?</em></h1>
+      <p>Asegura todas las llamadas de tu negocio con el servicio de agentes AI. Sofia contesta 24/7 en español e inglés, agenda citas y te envía el resumen de cada llamada. Hasta 10 llamadas simultáneas, sin señal de ocupado.</p>
+      <div class="proof"><span class="chip"><b>24/7</b> cobertura</span><span class="chip"><b>10</b> llamadas simultáneas</span><span class="chip"><b>ES · EN</b></span><span class="chip">Desde <b>$440/mes</b></span></div>
+      <div style="margin:26px 0 4px"><a class="btn btn-red" href="#planes">Activa a Sofia</a></div>
+      <div class="wave" id="wave3" style="margin:22px 0 8px"></div>
+      <p style="font:600 11px 'IBM Plex Mono';letter-spacing:.28em;color:#ff8a7d">DESLIZA PARA VER CÓMO FUNCIONA</p>
+    </div>
+    <div class="hint" id="hint" aria-hidden="true"><div class="chev"></div></div>
+  </div>
+</div>
+
+<!-- ADENTRO DE LA APP: flujo continuo, sin huecos -->
+<div class="inside" id="inside">
+
+      <!-- 1 · PANEL -->
+      <div class="scene" data-scene="0">
+        <div class="scene-copy">
+          <div class="kicker">El servicio, de un vistazo</div>
+          <h2>Contesta. Agenda. <em>Documenta.</em></h2>
+          <p>Sofia atiende a tus clientes con la información de tu negocio, agenda la cita durante la llamada y te entrega el resumen al terminar. Sin que tengas que tocar el teléfono.</p>
+          <div class="proof"><span class="chip">Cobertura 24/7</span><span class="chip">Español e inglés</span><span class="chip">Resumen de cada llamada</span></div>
+        </div>
+        <div class="visual"><div class="app" id="app-dash">
+          <div class="dash-head"><span class="dash-ava">S</span><div><b>Servicios PR</b><span>● Sofia disponible 24/7</span></div></div>
+          <div class="stat-grid">
+            <div class="stat" data-rise><b>24<i>/7</i></b><span>Todos los días, a toda hora</span></div>
+            <div class="stat" data-rise><b>10</b><span>Llamadas simultáneas, sin ocupado</span></div>
+            <div class="stat" data-rise><b>ES<i>·</i>EN</b><span>Español e inglés, sin mezclar</span></div>
+            <div class="stat" data-rise><b>✓</b><span>Resumen de cada llamada</span></div>
+          </div>
+          <div class="menu">
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><b>Llamada entrante</b><span>Respuesta inmediata, 24/7</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div><b>Conversación</b><span>Con tu información exacta</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div><b>Calendario</b><span>Agenda durante la llamada</span></div><span class="go">›</span></div>
+            <div class="menu-row" data-rise role="button" tabindex="0" aria-label="Ver esta parte del servicio"><span class="mt t-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span><div><b>Planes</b><span>Desde $440 al mes</span></div><span class="go">›</span></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 2 · LLAMADA -->
+      <div class="scene" data-scene="1">
+        <div class="scene-copy">
+          <div class="kicker">01 · Respuesta</div>
+          <h2>Cada llamada recibe <em>respuesta</em>.</h2>
+          <p>De día, de noche, en fin de semana o feriado: Sofia contesta saludando con el nombre de tu negocio, incluso cuando estás ocupado o fuera de horario.</p>
+          <div class="proof"><span class="chip">24/7</span><span class="chip">Fuera de horario incluido</span></div>
+        </div>
+        <div class="visual"><div class="app" id="app-call">
+          <div class="avatar">S</div>
+          <div id="call-name">Cliente nuevo</div>
+          <div id="call-state">Llamada entrante · línea de tu negocio</div>
+          <div id="call-timer"></div>
+          <div class="wave" id="wave"></div>
+          <div class="call-btns">
+            <button type="button" class="cbtn decline" id="btn-decline" aria-label="Ver qué ocurre si no se contesta">✕</button>
+            <button type="button" class="cbtn answer" id="btn-answer" aria-label="Ver la conversación con Sofia">☎</button>
+          </div>
+          <div class="sofia-tag" id="sofia-tag">Sofia saluda con el nombre de tu negocio y atiende en español o inglés.</div>
+        </div></div>
+      </div>
+
+      <!-- 3 · CONVERSACIÓN -->
+      <div class="scene" data-scene="2">
+        <div class="scene-copy">
+          <div class="kicker">02 · Conversación</div>
+          <h2>Responde con <em>tu información</em>.</h2>
+          <p>Usa tus servicios, precios, horarios y forma de atender. Cada llamada se completa en español o en inglés, según el cliente, sin mezclar idiomas.</p>
+          <div class="proof"><span class="chip">ES · EN sin mezclar</span><span class="chip">Tu información exacta</span></div>
+        </div>
+        <div class="visual"><div class="app" id="app-chat">
+          <h3>Conversación</h3><p class="sub">Transcripción en vivo. Un solo idioma por llamada.</p>
+          <div class="bubbles" id="bubbles">
+            <div class="bub me"><small>SOFIA · TU RECEPCIONISTA</small><span id="greet-bub">Gracias por llamar. ¿En qué le puedo ayudar?</span></div>
+            <div class="bub them"><small>CLIENTE</small>Buenas, necesito una cita para esta semana.</div>
+            <div class="bub me"><small>SOFIA</small>Claro. Tengo el jueves a las 10:00 a. m. ¿Le funciona?</div>
+            <div class="bub them"><small>CLIENTE</small>Perfecto, ese me sirve.</div>
+            <div class="bub me"><small>SOFIA</small>Queda agendada. Le envío la confirmación por mensaje.</div>
+            <div class="typing" id="typing"><i></i><i></i><i></i></div>
+          </div>
+        </div></div>
+      </div>
+
+      <!-- 4 · CALENDARIO -->
+      <div class="scene" data-scene="3">
+        <div class="scene-copy">
+          <div class="kicker">03 · Agenda</div>
+          <h2>La cita queda <em>agendada</em> en la llamada.</h2>
+          <p>Sofia ofrece los espacios disponibles, confirma los detalles con el cliente y envía la confirmación por mensaje antes de terminar la llamada.</p>
+          <div class="proof"><span class="chip">Espacios disponibles</span><span class="chip">Confirmación por mensaje</span></div>
+        </div>
+        <div class="visual"><div class="app" id="app-cal">
+          <h3>Calendario</h3><p class="sub">La cita se registra durante la llamada.</p>
+          <div class="cal-head"><b id="cal-month">—</b><span>● En vivo</span></div>
+          <div class="week" id="week"></div>
+          <div class="slots">
+            <div class="slot" data-slot role="button" tabindex="0" aria-label="Ver cómo Sofia agenda este espacio">9:00 a. m.<small>Disponible</small></div>
+            <div class="slot" data-slot id="slot-main" role="button" tabindex="0" aria-label="Espacio de las 10 de la mañana">10:00 a. m.<small>Disponible</small></div>
+            <div class="slot" data-slot role="button" tabindex="0" aria-label="Ver cómo Sofia agenda este espacio">11:30 a. m.<small>Disponible</small></div>
+            <div class="slot" data-slot role="button" tabindex="0" aria-label="Ver cómo Sofia agenda este espacio">2:00 p. m.<small>Disponible</small></div>
+          </div>
+          <div class="confirm" id="confirm">✓ <span>Cita confirmada y enviada al cliente por mensaje.</span></div>
+        </div></div>
+      </div>
+
+      <!-- 5 · PLANES -->
+      <div class="scene" data-scene="4">
+        <div class="scene-copy">
+          <div class="kicker">04 · Precio</div>
+          <h2>Planes desde <em>$440 al mes</em>.</h2>
+          <p>Todos los planes incluyen la misma recepcionista 24/7. Eliges según la cantidad de llamadas que recibes al mes; la configuración inicial es $500, una sola vez.</p>
+          <div class="proof"><span class="chip">Desde $440/mes</span><span class="chip">Configuración inicial $500</span><span class="chip">Pago con Stripe</span></div>
+        </div>
+        <div class="visual"><div class="app" id="app-plan">
+          <h3>Planes según tu volumen</h3><p class="sub">Configuración inicial $500, una sola vez.</p>
+          <div class="plan-row" data-planrow><div><b>Básico</b><small>50 llamadas / mes</small></div><div class="price">$440<small>/mes</small></div></div>
+          <div class="plan-row" data-planrow id="plan-hot"><div><b>Negocio<span class="badge">EL MÁS ELEGIDO</span></b><small>100 llamadas / mes</small></div><div class="price">$660<small>/mes</small></div></div>
+          <div class="plan-row" data-planrow><div><b>Empresa</b><small>200 llamadas / mes</small></div><div class="price">$1,100<small>/mes</small></div></div>
+          <div class="plan-row" data-planrow><div><b>Alto volumen</b><small>500 llamadas / mes</small></div><div class="price">$2,200<small>/mes</small></div></div>
+          <p class="sub" style="margin-top:16px">Todos incluyen cobertura 24/7, español e inglés y hasta 10 llamadas simultáneas.</p>
+        </div></div>
+      </div>
+</div>
+
+<!-- ============ RESUMEN EJECUTIVO ============ -->
+<section class="blk" id="jugable">
+  <div class="sec-k">01 · Demostración interactiva</div>
+  <h2>Escucha cómo <em>contesta Sofia</em></h2>
+  <p class="lead">Elige un tipo de negocio, contesta la llamada y selecciona lo que diría tu cliente. Escucharás la voz pregrabada de Sofia y verás la transcripción y el resultado en el calendario.</p>
+  <div><span class="sim-tag">Simulación interactiva · Voz real pregrabada</span></div>
+  <div class="demo demo-grid">
+    <div class="card">
+      <div class="step-k">Paso 1 · Tipo de negocio</div>
+      <div class="choice-row" id="play-biz" role="group" aria-label="Tipo de negocio">
+        <button class="choice on" data-biz="clinica">Clínica</button>
+        <button class="choice" data-biz="restaurante">Restaurante</button>
+        <button class="choice" data-biz="taller">Taller / Servicios</button>
+      </div>
+      <div class="step-k">Paso 2 · Inicia y contesta la llamada</div>
+      <button class="btn btn-red" id="btn-ring" style="width:100%;justify-content:center">☎ &nbsp;Iniciar la llamada</button>
+      <div class="step-k">Paso 3 · Elige la pregunta del cliente</div>
+      <div id="play-phrases">
+        <button class="choice phrase" data-intent="cita" disabled>“Buenas, necesito una cita para esta semana.”</button>
+        <button class="choice phrase" data-intent="horario" disabled>“¿Cuál es el horario? ¿Abren el sábado?”</button>
+        <button class="choice phrase" data-intent="precio" disabled>“¿Cuánto cuesta el servicio?”</button>
+      </div>
+      <button class="btn btn-ghost" id="btn-replay" style="width:100%;justify-content:center;display:none">↻ &nbsp;Repetir la llamada</button>
+      <p style="color:#a7a29a;font-size:13.5px;line-height:1.55;margin-top:16px">El audio solo se reproduce cuando lo solicitas. En tu línea real, Sofia responde con tus servicios, precios y horarios.</p>
+    </div>
+    <div>
+      <div class="ring-stage" id="ring-stage">
+        <div class="ring-ava" aria-hidden="true">S</div>
+        <div id="ring-state">Demostración lista</div>
+        <div id="ring-sub">Selecciona «Iniciar la llamada» para comenzar.</div>
+        <div class="wave-css" id="wave-play" aria-hidden="true"></div>
+        <button class="answer-btn" id="btn-answer-play" disabled aria-label="Contestar la llamada">☎</button>
+        <div style="font:600 11px 'IBM Plex Mono';letter-spacing:.22em;color:#8a857a;margin-top:8px">CONTESTAR</div>
+      </div>
+      <div class="transcript" id="transcript" aria-live="polite" aria-label="Transcripción de la llamada"></div>
+      <div class="mini-cal">
+        <h4>Tu calendario <span>EN VIVO</span></h4>
+        <div class="cal-empty" id="cal-empty">La cita agendada aparecerá aquí.</div>
+        <div class="cal-drop" id="cal-drop">✓ Jueves · 10:00 a. m. — Cita agendada<small>Confirmación enviada al cliente por mensaje.</small></div>
+      </div>
+    </div>
+  </div>
+  <audio id="sofia-audio" preload="none"></audio>
+</section>
+
+<section class="blk" id="perdida">
+  <div class="sec-k">02 · La pérdida, en números</div>
+  <h2>Calcula el costo de las <em>llamadas perdidas</em></h2>
+  <p class="lead">Introduce tus propios números. La calculadora estima el ingreso mensual que podrías estar perdiendo por llamadas sin contestar y recomienda un plan según tu volumen total.</p>
+  <div class="calc">
+    <div class="card">
+      <label>Llamadas sin contestar por semana <output id="o-missed">6</output></label>
+      <input type="range" id="r-missed" min="1" max="40" value="6" aria-label="Llamadas perdidas por semana">
+      <label>Valor de un cliente nuevo <output id="o-value">$150</output></label>
+      <input type="range" id="r-value" min="25" max="1000" step="25" value="150" aria-label="Valor de un cliente nuevo">
+      <label>Porcentaje que se convertiría en cliente <output id="o-rate">40%</output></label>
+      <input type="range" id="r-rate" min="10" max="90" step="5" value="40" aria-label="Porcentaje que se convierte en cliente">
+      <label>Llamadas totales que recibe tu negocio al mes <output id="o-total">100</output></label>
+      <input type="range" id="r-total" min="20" max="2000" step="10" value="100" aria-label="Llamadas totales al mes">
+      <p class="formula-note">Estimación mensual = llamadas perdidas por semana × 4.33 × porcentaje de conversión × valor de un cliente nuevo.</p>
+    </div>
+    <div class="card loss-card">
+      <div class="sec-k">Pérdida estimada al mes</div>
+      <div class="loss-num" id="loss-num">$1,560</div>
+      <p id="loss-text">Eso es más del doble del plan Negocio ($660/mes). La recepcionista se paga sola con recuperar una fracción de esas llamadas — y trabaja también de noche y fines de semana.</p>
+      <div class="tick-line" aria-hidden="true">⏱ Estimación acumulada mientras revisas esta sección: <b id="tick-num">$0.00</b> </div>
+      <div class="reco">
+        <div class="sec-k">Recomendación según tu volumen</div>
+        <b id="reco-name">Negocio · $660/mes</b>
+        <p id="reco-text"></p>
+        <a class="btn btn-red" id="reco-cta" href="https://buy.stripe.com/7sY6oGgw98KwcGh8822oE01" target="_blank" rel="noopener" style="margin-top:14px">Activar el plan Negocio →</a>
+      </div>
+      <a class="btn btn-ghost" href="#planes" style="margin-top:16px">Ver todos los planes</a>
+    </div>
+  </div>
+  <div class="vs">
+    <div><b>Una persona contestando</b><ul>
+      <li>✕ &nbsp;Una llamada a la vez; las demás pueden escuchar ocupado</li>
+      <li>✕ &nbsp;Cobertura limitada por horario, días libres y vacaciones</li>
+      <li>✕ &nbsp;La atención se detiene cuando esa persona está ocupada</li>
+      <li>✕ &nbsp;Notas manuales y seguimiento inconsistente</li></ul></div>
+    <div class="win"><b>Sofia · Servicios PR</b><ul>
+      <li>✓ &nbsp;Hasta 10 llamadas simultáneas</li>
+      <li>✓ &nbsp;Cobertura 24/7, incluidos fines de semana y feriados</li>
+      <li>✓ &nbsp;Español e inglés, un idioma por llamada</li>
+      <li>✓ &nbsp;Agenda de citas y resumen de cada llamada</li></ul></div>
+  </div>
+</section>
+
+
+  <div class="cta-band"><p>Recupera esas llamadas <b>desde $440/mes</b>.</p><a class="btn btn-red" href="#planes">Activa a Sofia</a></div>
+
+
+<section class="blk" id="hora-pico" style="padding-top:20px">
+  <div class="sec-k">03 · Antes / después</div>
+  <h2>10 llamadas simultáneas, <em>sin ocupado</em></h2>
+  <p class="lead">Compara el resultado cuando diez clientes llaman al mismo tiempo: una persona solo puede atender una llamada; Sofia puede atender las diez.</p>
+  <div><span class="sim-tag">Simulación</span></div>
+  <div style="margin-top:28px"><button class="btn btn-red peak-btn" id="btn-peak">Simular 10 llamadas simultáneas</button></div>
+  <div class="split">
+    <div class="split-col">
+      <h3>Una persona contestando</h3>
+      <p class="sub2">Atiende una llamada a la vez; las demás pueden escuchar ocupado o abandonar.</p>
+      <div class="big-count"><span id="peak-human">0</span><small> / 10 atendidas</small></div>
+      <div style="color:#ff8a7d;font-weight:800" id="peak-human-lost">—</div>
+      <div class="call-chips" id="chips-human" aria-hidden="true"></div>
+    </div>
+    <div class="split-col sofia-col">
+      <h3>Sofia · Servicios PR</h3>
+      <p class="sub2">Atiende hasta diez llamadas al mismo tiempo, sin señal de ocupado.</p>
+      <div class="big-count"><span id="peak-sofia">0</span><small> / 10 atendidas</small></div>
+      <div style="color:#f5f2ec;font-weight:800" id="peak-sofia-lost">—</div>
+      <div class="call-chips" id="chips-sofia" aria-hidden="true"></div>
+    </div>
+  </div>
+  <p class="peak-verdict" id="peak-verdict" aria-live="polite"></p>
+</section>
+
+<section class="blk" id="resumen">
+  <div class="sec-k">04 · El servicio en 20 segundos</div>
+  <h2>Lo esencial, en <em>20 segundos</em></h2>
+  <p class="lead">Sofia es una recepcionista con IA configurada para tu negocio. Esto es exactamente lo que hace, la cobertura que recibes y cuánto cuesta empezar.</p>
+  <div class="summary-grid">
+    <article class="fact-card"><small>Qué hace</small><b>Contesta y agenda</b><p>Saluda con el nombre de tu negocio, responde con tu información y agenda citas durante la llamada.</p></article>
+    <article class="fact-card"><small>Cobertura</small><b>24/7 · ES/EN</b><p>Atiende de día, de noche, fines de semana y feriados, en español o en inglés.</p></article>
+    <article class="fact-card"><small>Capacidad</small><b>10 a la vez</b><p>Hasta diez llamadas simultáneas para que tus clientes no escuchen señal de ocupado en hora pico.</p></article>
+    <article class="fact-card"><small>Inversión</small><b>Desde $440/mes</b><p>Configuración inicial de $500, una sola vez, incluida en el primer pago.</p></article>
+  </div>
+  <div class="process">
+    <div class="process-head"><h3>Activación en tres pasos</h3><p>Un proceso claro, revisado contigo antes de que Sofia empiece a contestar en tu línea.</p></div>
+    <div class="process-grid">
+      <div class="process-step"><i>1</i><b>Elige tu plan</b><p>Selecciona el volumen de llamadas que mejor corresponde a tu negocio.</p></div>
+      <div class="process-step"><i>2</i><b>Comparte tu información</b><p>Servicios, precios, horarios y la forma en que quieres que Sofia atienda.</p></div>
+      <div class="process-step"><i>3</i><b>Revisa y activa</b><p>Confirmamos la configuración contigo antes de ponerla a trabajar.</p></div>
+    </div>
+  </div>
+  <div class="summary-actions"><a class="btn btn-red" href="#planes">Activa a Sofia</a></div>
+  <p class="summary-note">Las demostraciones de esta página están identificadas como simulaciones. En tu línea, Sofia trabaja con la información real de tu negocio.</p>
+</section>
+
+<section class="blk" id="planes" style="padding-top:20px">
+  <div class="sec-k">05 · Planes y precios</div>
+  <h2>Precios claros según <em>tu volumen</em></h2>
+  <p class="lead">Elige por la cantidad de llamadas mensuales. El primer pago incluye tu mensualidad y la configuración inicial de $500; desde el segundo mes pagas solo la mensualidad indicada. El pago se procesa con Stripe.</p>
+  <div class="include-strip" aria-label="Incluido en todos los planes"><b>Todos los planes incluyen</b><span>Recepcionista 24/7</span><span>Español e inglés</span><span>Hasta 10 llamadas simultáneas</span><span>Agenda de citas</span><span>Resumen de cada llamada</span></div>
+  <div class="plans" id="plan-grid"></div>
+  <p class="enterprise">¿5,000+ llamadas al mes o varias localidades?<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Cotizaci%C3%B3n%20plan%20Empresarial" target="_blank" rel="noopener">Pide la cotización Empresarial →</a></p>
+</section>
+
+<section class="blk" id="seguridad">
+  <div class="sec-k">06 · Seguridad y cumplimiento</div>
+  <h2>Confianza respaldada por <em>estándares internacionales</em></h2>
+  <p class="lead">Nuestro servicio opera sobre infraestructura certificada SOC 2 Tipo I y II e ISO 27001.</p>
+  <div class="risk-list">
+    <div class="risk-row"><span class="risk-name">Información de salud de tus pacientes</span><span class="risk-ok">✓ Acuerdos BAA firmados</span></div>
+    <div class="risk-row"><span class="risk-name">Datos personales de tus clientes</span><span class="risk-ok">✓ Cumplimiento HIPAA y GDPR</span></div>
+    <div class="risk-row"><span class="risk-name">Seguridad de la información</span><span class="risk-ok">✓ Infraestructura ISO 27001:2022</span></div>
+    <div class="risk-row"><span class="risk-name">Controles de seguridad auditados</span><span class="risk-ok">✓ SOC 2 Tipo I y II</span></div>
+    <div class="risk-row"><span class="risk-name">Privacidad de la información</span><span class="risk-ok">✓ ISO 27701:2019</span></div>
+    <div class="risk-row"><span class="risk-name">Gestión responsable de la IA</span><span class="risk-ok">✓ ISO 42001:2023</span></div>
+  </div></p>
+  <div class="trust-grid">
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M60 20l14 5v10c0 9-6 15-14 19-8-4-14-10-14-19V25z" fill="none" stroke="#ff4a3d" stroke-width="2.5" stroke-linejoin="round"/><path d="M53 36l5 5 9-10" fill="none" stroke="#f5f2ec" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="82" text-anchor="middle" font-size="19" font-weight="900" fill="#f5f2ec">SOC 2</text><text class="mono" x="60" y="97" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">TIPO I · II</text></svg>
+      <b>SOC 2</b><span>Tipo I y II · controles de seguridad</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M54 24h12v8h8v12h-8v8H54v-8h-8V32h8z" fill="#ff4a3d"/><text x="60" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#f5f2ec">HIPAA</text><text class="mono" x="60" y="98" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">ACUERDOS BAA</text></svg>
+      <b>HIPAA</b><span>Protección de información de salud</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#141419" stroke="#e8261c" stroke-width="2"/><g fill="#ff4a3d"><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(30 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(60 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(90 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(120 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(150 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(180 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(210 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(240 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(270 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(300 60 54)"/><polygon points="60,15.5 61.3,19 65,19.1 62.1,21.3 63.1,24.9 60,22.8 56.9,24.9 57.9,21.3 55,19.1 58.7,19" transform="rotate(330 60 54)"/></g><text x="60" y="62" text-anchor="middle" font-size="18" font-weight="900" fill="#f5f2ec">GDPR</text><text class="mono" x="60" y="104" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">PRIVACIDAD</text></svg>
+      <b>GDPR</b><span>Protección de datos personales</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">27001</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2022</text></svg>
+      <b>ISO 27001:2022</b><span>Seguridad de la información</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">27701</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2019</text></svg>
+      <b>ISO 27701:2019</b><span>Privacidad de la información</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,6 106.8,33 106.8,87 60,114 13.2,87 13.2,33" fill="#141419" stroke="#e8261c" stroke-width="2" stroke-linejoin="round"/><polygon points="60,14 99.8,37 99.8,83 60,106 20.2,83 20.2,37" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/><text class="mono" x="60" y="41" text-anchor="middle" font-size="10" letter-spacing="3" fill="#ff8a7d">ISO/IEC</text><text x="60" y="69" text-anchor="middle" font-size="24" font-weight="900" fill="#f5f2ec">42001</text><text class="mono" x="60" y="89" text-anchor="middle" font-size="12" fill="#b8b2a8">:2023</text></svg>
+      <b>ISO 42001:2023</b><span>Gestión responsable de IA</span>
+    </div>
+    <div class="trust-badge">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="14" width="92" height="92" rx="18" fill="#141419" stroke="#e8261c" stroke-width="2"/><rect x="22" y="22" width="76" height="76" rx="13" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="2 4"/><path d="M53 40v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#ff4a3d" stroke-width="2.5"/><rect x="47" y="40" width="26" height="19" rx="4" fill="none" stroke="#ff4a3d" stroke-width="2.5"/><circle cx="60" cy="49.5" r="3" fill="#f5f2ec"/><text x="60" y="86" text-anchor="middle" font-size="19" font-weight="900" fill="#f5f2ec">CCPA</text><text class="mono" x="60" y="99" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="#ff8a7d">PRIVACIDAD</text></svg>
+      <b>CCPA</b><span>Privacidad del consumidor</span>
+    </div>
+  </div>
+  <div class="trust-points">
+    <div class="trust-point"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg></span><p>Firmamos acuerdos BAA para proteger la información de salud de tus pacientes.</p></div>
+    <div class="trust-point"><span class="tp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/></svg></span><p>Cumplimiento HIPAA y GDPR en el manejo de datos.</p></div>
+  </div>
+  <p class="trust-note">Las certificaciones y distintivos corresponden a la infraestructura tecnológica sobre la que opera el servicio.</p>
+</section>
+
+
+  <div class="cta-band"><p>Tu negocio, protegido y <b>contestado 24/7</b>.</p><a class="btn btn-red" href="#planes">Activa a Sofia</a></div>
+
+
+<section class="blk" id="preguntas" style="padding-top:20px">
+  <div class="sec-k">07 · Preguntas frecuentes</div>
+  <h2>Preguntas frecuentes antes de <em>activar</em></h2>
+  <div style="margin-top:22px">
+    <details><summary>¿Contesta con el nombre de mi negocio?</summary><p>Sí. Sofia saluda con el nombre de tu negocio y responde con tu información: servicios, precios, horarios y la forma en que quieres que atienda. Se configura contigo antes de activarla.</p></details>
+    <details><summary>¿Qué pasa si entran varias llamadas a la vez?</summary><p>Se atienden todas. Un agente atiende hasta 10 llamadas simultáneas, así que en tu hora pico nadie escucha señal de ocupado ni espera en fila.</p></details>
+    <details><summary>¿Atiende en inglés también?</summary><p>Sí, en español e inglés. Cada llamada se atiende completa en el idioma que el cliente elija, sin mezclar.</p></details>
+    <details><summary>¿Cómo me entero de lo que pasó en cada llamada?</summary><p>Al colgar recibes el resumen: quién llamó, qué pidió, la cita agendada si aplica y el próximo paso. Tú solo das seguimiento y cierras la venta.</p></details>
+    <details><summary>¿Cuánto cuesta empezar?</summary><p>Tu plan mensual más $500 de configuración inicial, que se paga una sola vez y va incluida en el primer pago. Desde el segundo mes pagas únicamente tu mensualidad. El pago es seguro con Stripe.</p></details>
+    <details><summary>¿Y si necesito que una persona tome la llamada?</summary><p>Sofia puede transferir la llamada a tu equipo presentando el caso, para que quien conteste ya sepa quién llama y qué necesita.</p></details>
+    <details><summary>¿Cómo se activa el servicio?</summary><p>Eliges el plan según tu volumen, compartes la información de tu negocio y revisamos la configuración contigo antes de activar a Sofia en tu línea.</p></details>
+    <details><summary>¿La demostración usa información real de mi negocio?</summary><p>No. La demostración es una simulación con ejemplos generales. Tu servicio real se configura con tus servicios, precios, horarios y forma de atender.</p></details>
+  </div>
+</section>
+
+<div class="final">
+  <h2>Activa tu recepcionista <em>24/7</em></h2>
+  <p>Elige tu plan desde $440/mes o escríbenos por Gmail si quieres confirmar cuál volumen corresponde a tu negocio antes de pagar.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-red" href="#planes">Ver planes y activar</a>
+    <a class="btn btn-ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com&amp;su=Quiero%20mi%20recepcionista%20con%20IA" target="_blank" rel="noopener">tuserviciospr@gmail.com</a>
+  </div>
+</div>
+</main>
+<footer>
+  <span><b style="color:var(--ink)">Servicios PR</b> · Recepcionista con IA 24/7 para negocios en Puerto Rico<br>Contesta, agenda y documenta cada llamada.</span>
+  <span><a href="#resumen">Resumen</a> · <a href="#jugable">Demostración</a> · <a href="#hora-pico">Capacidad</a> · <a href="#perdida">Calculadora</a> · <a href="#planes">Planes</a> · <a href="#seguridad">Seguridad</a> · <a href="#preguntas">Preguntas</a> · <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tuserviciospr@gmail.com" target="_blank" rel="noopener">tuserviciospr@gmail.com</a></span>
+</footer>
+
+<div class="sticky-cta hide" id="sticky-cta"><a id="sticky-cta-link" href="#planes">Ver planes desde $440/mes →</a></div>
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var smooth=function(t){t=clamp(t,0,1);return t*t*(3-2*t)};
+
+/* reloj real */
+function tickClock(){var d=new Date();
+  var meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  $("#cal-month").textContent=meses[d.getMonth()][0].toUpperCase()+meses[d.getMonth()].slice(1)+" "+d.getFullYear();}
+tickClock();setInterval(tickClock,20000);
+
+/* calendario real: semana actual */
+(function(){var d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);
+  var names=["L","M","X","J","V","S","D"],html=names.map(function(n){return "<small>"+n+"</small>"}).join("");
+  for(var i=0;i<7;i++){var day=new Date(mon);day.setDate(mon.getDate()+i);
+    var cls="day"+(day.getDate()===d.getDate()&&day.getMonth()===d.getMonth()?" today":"");
+    html+='<div class="'+cls+'" '+(i===3?'id="cal-thu"':'')+'>'+day.getDate()+"</div>";}
+  $("#week").innerHTML=html;})();
+
+/* ondas */
+function buildWave(el,n){var out=[];for(var i=0;i<n;i++){var b=document.createElement("i");el.appendChild(b);out.push(b)}return out}
+var waveBars=buildWave($("#wave"),26),wave3Bars=buildWave($("#wave3"),34);
+var waveOn=false,entryWaveOn=false,t0=performance.now();
+(function animWave(now){var t=(now-t0)/1000;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+    waveBars.concat(wave3Bars).forEach(function(b,i){b.style.height=(12+(i%5)*5)+"px"});
+    return;}
+  waveBars.forEach(function(b,i){b.style.height=(waveOn?10+Math.abs(Math.sin(t*6+i*.55))*42:10+Math.abs(Math.sin(t*2+i*.4))*8)+"px"});
+  wave3Bars.forEach(function(b,i){b.style.height=(entryWaveOn?10+Math.abs(Math.sin(t*6.4+i*.5))*44:8)+"px"});
+  requestAnimationFrame(animWave)})(t0);
+
+
+/* ============ EL VIAJE + TODO LO DEMÁS, CON SCROLL ============
+   Teléfono grande → entras por el logo → titular → y de inmediato,
+   en flujo continuo, cada escena y cada bloque se mueve y cambia
+   mientras escroleas. Nada queda oculto esperando: no hay huecos. */
+var journey=$(".journey"),phoneZoom=$("#phoneZoom"),entryCopy=$("#entryCopy"),topbar=$("#topbar"),sprApp=$("#sprApp");
+var scenes=$$(".scene"),mouseX=0,mouseY=0,RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+addEventListener("pointermove",function(e){mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2;
+  document.documentElement.style.setProperty("--mx",mouseX.toFixed(3));
+  document.documentElement.style.setProperty("--my",mouseY.toFixed(3));});
+var callStart=null,slotBooked=null,counted=false,countAnim=null;
+
+var _lastY=-1,_lastMX=99,_frame=0;
+var _rise=$$("[data-rise]"),_bubs=$$("#bubbles .bub"),
+    _prows=$$("[data-planrow]"),_fx=null;
+function render(){
+  _frame++;
+  if(scrollY===_lastY&&mouseX===_lastMX&&(_frame%24)!==0){requestAnimationFrame(render);return}
+  _lastY=scrollY;_lastMX=mouseX;
+  var vh=innerHeight,total=Math.max(1,journey.offsetHeight-vh);
+  var p=clamp((scrollY-journey.offsetTop)/total,0,1);
+  var docH=Math.max(1,document.documentElement.scrollHeight-vh);
+  $("#progress").style.width=(clamp(scrollY/docH,0,1)*100)+"%";
+  $("#hint").style.opacity=p>.02?0:1;
+
+  /* entrada por el logo: empieza con el primer scroll, sin tramo muerto */
+  var zoomT=smooth(p/.8),mobile=innerWidth<=900;
+  var appW=sprApp.offsetWidth||150;
+  var maxScale=clamp(Math.max(innerWidth,vh)/appW,3.6,10);
+  var scale=lerp(1,maxScale,Math.pow(zoomT,1.55));
+  var tiltY=mobile?0:lerp(mouseX*3,0,zoomT),tiltX=mobile?0:lerp(-mouseY*2,0,zoomT);
+  phoneZoom.style.transform="perspective(1500px) rotateY("+tiltY+"deg) rotateX("+tiltX+"deg) scale("+scale+")";
+  phoneZoom.style.opacity=1-smooth((zoomT-.6)/.34);
+  phoneZoom.style.filter=zoomT>.55?"blur("+((zoomT-.55)*14).toFixed(1)+"px) brightness("+(1-(zoomT-.55)*.8).toFixed(2)+")":"none";
+  phoneZoom.style.visibility=zoomT>=.99?"hidden":"visible";
+
+  /* el titular nace del logo y te entrega directo a la primera escena */
+  var e=smooth((zoomT-.5)/.42);
+  entryCopy.style.opacity=e;entryWaveOn=e>.3;
+  entryCopy.style.transform="scale("+(lerp(.84,1,e)+(p>.8?(p-.8)*.14:0))+") translateY("+lerp(38,0,e)+"px)";
+  topbar.classList.toggle("hide",scrollY<journey.offsetTop+journey.offsetHeight-vh-6);
+
+  /* escenas en flujo: movimiento continuo durante todo su paso */
+  var amp=mobile?.25:1,qs=[];
+  scenes.forEach(function(sc){
+    var r=sc.getBoundingClientRect();
+    var q=clamp((vh-r.top)/(r.height+vh),0,1);qs.push(q);
+    if(!RM){
+      var copy=sc.querySelector(".scene-copy"),vis=sc.querySelector(".visual");
+      var peak=1-Math.abs(q-.5)*2;
+      copy.style.transform="translateY("+((.5-q)*72*amp).toFixed(1)+"px)";
+      vis.style.transform="perspective(1200px) rotateY("+(mouseX*3*amp).toFixed(2)+"deg) translateY("+((q-.5)*-52*amp).toFixed(1)+"px) rotate("+((q-.5)*2.4*amp).toFixed(2)+"deg) scale("+(.965+.035*peak).toFixed(3)+")";
+    }
+  });
+
+  /* panel: la info entra en cascada al escrolear */
+  _rise.forEach(function(el,i){el.classList.toggle("in",qs[0]>.07+i*.04)});
+
+  /* llamada: timbra → Sofia contesta sola */
+  var answered=qs[1]>.32,callVisible=qs[1]>.08&&qs[1]<.92;
+  waveOn=answered&&callVisible;
+  $("#call-state").textContent=answered?"En llamada · Sofia atendiendo":"Llamada entrante · línea de tu negocio";
+  $("#call-name").textContent=answered?"Sofia · tu recepcionista":"Cliente nuevo";
+  if(answered&&callVisible){if(!callStart)callStart=Date.now();
+    var sec=Math.floor((Date.now()-callStart)/1000);$("#call-timer").textContent="● "+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);}
+  else{$("#call-timer").textContent="";if(!callVisible)callStart=null}
+  $("#btn-answer").style.opacity=answered?.25:1;$("#btn-decline").style.opacity=answered?.25:1;
+
+  /* conversación: burbujas una a una con el scroll */
+  _bubs.forEach(function(b,i){b.classList.toggle("show",qs[2]>.11+i*.07)});
+  $("#typing").classList.toggle("on",qs[2]>.07&&qs[2]<.46&&Math.floor(qs[2]*10)%2===0);
+
+  /* calendario: la cita se agenda al pasar */
+  var booked=qs[3]>.34,thu=$("#cal-thu");
+  if(thu)thu.classList.toggle("booked",booked);
+  if(booked!==slotBooked){slotBooked=booked;var slot=$("#slot-main");
+    slot.classList.toggle("taken",booked);
+    slot.innerHTML=booked?'10:00 a. m.<small>✓ Cliente nuevo · cita agendada</small>':'10:00 a. m.<small>Disponible</small>';}
+  $("#confirm").classList.toggle("show",qs[3]>.43);
+
+
+  /* planes dentro de la app */
+  _prows.forEach(function(r,i){var on=qs[4]>.09+i*.06;
+    r.style.opacity=on?1:.25;
+    r.style.transform=on?(r.id==="plan-hot"&&qs[4]>.4?"scale(1.035)":"none"):"translateY(14px)"});
+  $("#plan-hot").classList.toggle("hot",qs[4]>.4);
+
+  /* bloques de abajo: entran y se mueven con el scroll, nunca quietos ni invisibles */
+  if(!RM){if(!_fx||!_fx.length)_fx=$$("[data-fx]");_fx.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    var entry=smooth(clamp((vh*.97-r.top)/(vh*.55)-(parseFloat(el.dataset.fx)||0),0,1));
+    if(entry>=.999){ /* ya entró: se suelta el transform para que el hover de laptop funcione */
+      if(el.style.transform){el.style.removeProperty("transform");el.style.removeProperty("opacity")}}
+    else{
+      el.style.opacity=(mobile?.5+.5*entry:.35+.65*entry).toFixed(3);
+      el.style.transform="translateY("+((1-entry)*(mobile?30:54)).toFixed(1)+"px) scale("+(.97+.03*entry).toFixed(3)+") rotate("+((1-entry)*(parseFloat(el.dataset.rot)||0)).toFixed(2)+"deg)";}
+  });}
+
+  /* la pérdida se cuenta sola la primera vez que llegas */
+  var lossCard=$(".loss-card");
+  if(lossCard&&!counted){var lr=lossCard.getBoundingClientRect();
+    if(lr.top<vh*.82&&lr.bottom>0){counted=true;
+      var target=(+$("#r-missed").value)*4.33*((+$("#r-rate").value)/100)*(+$("#r-value").value),tStart=performance.now();
+      (function countUp(now){var k=clamp((now-tStart)/950,0,1);
+        $("#loss-num").textContent=money(target*(1-Math.pow(1-k,3)));
+        if(k<1)countAnim=requestAnimationFrame(countUp);else calcLoss();})(tStart);}}
+
+  requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+$("#btn-answer").onclick=function(){scenes[2].scrollIntoView({behavior:"smooth"})};
+$("#btn-decline").onclick=function(){$("#sofia-tag").textContent="Sin cobertura, esa llamada puede perderse. Con Sofia, el cliente recibe respuesta también fuera de horario."};
+$$(".menu-row").forEach(function(row,i){row.onclick=function(){scenes[i+1].scrollIntoView({behavior:"smooth"})}});
+$$("[data-planrow]").forEach(function(row){row.style.cursor="pointer";row.onclick=function(){$("#planes").scrollIntoView({behavior:"smooth"})}});
+$$("[data-slot]").forEach(function(s){s.onclick=function(){if(s.id!=="slot-main"){$("#confirm").classList.add("show");$("#confirm span").textContent="Sofia puede ofrecer y agendar cualquier espacio disponible durante la llamada."}}});
+$$("[role=button]").forEach(function(el){el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}})});
+
+/* ============ calculadora de pérdida ============ */
+function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+function calcLoss(){
+  var missed=+$("#r-missed").value,val=+$("#r-value").value,rate=+$("#r-rate").value;
+  $("#o-missed").textContent=missed;$("#o-value").textContent=money(val);$("#o-rate").textContent=rate+"%";
+  var loss=missed*4.33*(rate/100)*val;
+  $("#loss-num").textContent=money(loss);
+  var plan=loss>=660?"el plan Negocio ($660/mes)":loss>=440?"el plan Básico ($440/mes)":null;
+  $("#loss-text").textContent=plan
+    ?"La pérdida estimada supera "+plan+". Recuperar una parte de esas llamadas puede cubrir el plan, además de la cobertura nocturna y de fines de semana."
+    :"La estimación es menor que el plan inicial, pero Sofia también cubre noches, fines de semana, feriados y hasta 10 llamadas simultáneas.";
+}
+["r-missed","r-value","r-rate"].forEach(function(id){$("#"+id).addEventListener("input",calcLoss)});calcLoss();
+
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ============ planes ============ */
+var plans=[
+ {n:"Básico",cap:50,c:"50 llamadas / mes · 1 línea",p:440,hot:false,url:"https://buy.stripe.com/eVqeVc6VzbWI49LgEy2oE00"},
+ {n:"Negocio",cap:100,c:"100 llamadas / mes · 1 línea",p:660,hot:true,url:"https://buy.stripe.com/7sY6oGgw98KwcGh8822oE01"},
+ {n:"Empresa",cap:200,c:"200 llamadas / mes · 2 líneas",p:1100,hot:false,url:"https://buy.stripe.com/3cIfZg93Hd0M9u5aga2oE02"},
+ {n:"Alto volumen",cap:500,c:"500 llamadas / mes · 3 líneas",p:2200,hot:false,url:"https://buy.stripe.com/00wdR8bbP2m8gWxewq2oE03"},
+ {n:"Escala",cap:1000,c:"1,000 llamadas / mes · 4 líneas",p:4000,hot:false,url:"https://buy.stripe.com/14A4gydjX9OA5dP3RM2oE04"},
+ {n:"Escala Plus",cap:2000,c:"2,000 llamadas / mes · 5 líneas",p:7000,hot:false,url:"https://buy.stripe.com/bJedR8eo19OA0Xzdsm2oE05"}
+];
+$("#plan-grid").innerHTML=plans.map(function(pl){
+  return '<div class="plan'+(pl.hot?" hot":"")+'"><h3>'+pl.n+'</h3>'
+  +'<div class="plan-badges">'+(pl.hot?'<span class="badge">EL MÁS ELEGIDO</span>':"")+'<span class="reco-badge">RECOMENDADO PARA TI</span></div>'
+  +'<div class="calls">'+pl.c+'</div><div class="amt">$'+pl.p.toLocaleString("en-US")+'<small>/mes</small></div>'
+  +'<div class="first">Primer pago $'+(pl.p+500).toLocaleString("en-US")+' (incluye configuración inicial de $500, una sola vez). Desde el segundo mes: $'+pl.p.toLocaleString("en-US")+'/mes.</div>'
+  +'<a class="btn '+(pl.hot?"btn-red":"btn-ghost")+'" href="'+pl.url+'" target="_blank" rel="noopener">Comprar '+pl.n+'</a></div>';
+}).join("");
+/* secciones vivas: se revelan al bajar y responden al toque */
+$$("section.blk > .sec-k, section.blk > h2, section.blk > .lead, section.blk > div > .sim-tag, .fact-card, .process, .summary-actions, .demo > *, .split > *, .calc > .card, .vs > div, .include-strip, .plan, .trust-badge, .trust-point, .trust-note, details, .final > *").forEach(function(el,i){
+  el.setAttribute("data-fx",((i%3)*.07).toFixed(2));
+  if(el.classList.contains("plan")||el.parentNode.classList.contains("vs"))el.dataset.rot=(i%2?1.6:-1.6);});
+$$(".vs > div").forEach(function(card){card.onclick=function(){
+  $$(".vs > div").forEach(function(x){x.classList.remove("win")});card.classList.add("win");}});
+$$(".plan").forEach(function(card){card.addEventListener("click",function(){
+  $$(".plan").forEach(function(x){x.classList.remove("hot")});card.classList.add("hot");});});
+["r-missed","r-value","r-rate"].forEach(function(id){$("#"+id).addEventListener("input",function(){
+  counted=true;if(countAnim)cancelAnimationFrame(countAnim);
+  var n=$("#loss-num");n.style.transform="scale(1.06)";setTimeout(function(){n.style.transform=""},160);});});
+/* ============ 1 · LLAMADA JUGABLE ============ */
+var GREET={
+ clinica:{file:"assets/audio/saludo-clinica.mp3",text:"Gracias por llamar a la clínica. Le atiende Sofia. ¿En qué le puedo ayudar hoy?"},
+ restaurante:{file:"assets/audio/saludo-restaurante.mp3",text:"Gracias por llamar al restaurante. Le atiende Sofia. ¿Desea reservar una mesa o hacer una orden?"},
+ taller:{file:"assets/audio/saludo-taller.mp3",text:"Gracias por llamar al taller. Le atiende Sofia. ¿En qué le puedo ayudar hoy?"}};
+var RESP={
+ cita:{file:"assets/audio/respuesta-cita.mp3",client:"Buenas, necesito una cita para esta semana.",text:"Claro que sí. Tengo espacio este jueves a las diez de la mañana. ¿Le funciona? Perfecto, su cita queda agendada y le envío la confirmación por mensaje."},
+ horario:{file:"assets/audio/respuesta-horario.mp3",client:"¿Cuál es el horario? ¿Abren el sábado?",text:"Abrimos de lunes a sábado, de nueve de la mañana a seis de la tarde. Si gusta, le puedo agendar una cita ahora mismo."},
+ precio:{file:"assets/audio/respuesta-precio.mp3",client:"¿Cuánto cuesta el servicio?",text:"Con gusto le explico. El precio depende del servicio que necesite, y se lo confirmo antes de agendar, sin sorpresas. ¿Qué servicio busca?"}};
+var playBiz="clinica",audio=$("#sofia-audio"),ringStage=$("#ring-stage");
+(function(){var w=$("#wave-play");for(var i=0;i<26;i++){var b=document.createElement("i");b.style.animationDelay=(i*0.045)+"s";b.style.animationDuration=(0.5+((i*37)%40)/100)+"s";w.appendChild(b)}})();
+function setRing(state,sub){$("#ring-state").textContent=state;$("#ring-sub").textContent=sub}
+function addLine(who,label,text){
+  var d=document.createElement("div");d.className="t-line "+who;
+  d.innerHTML="<small>"+label+"</small><span></span>";$("#transcript").appendChild(d);
+  d.querySelector("span").textContent=text;return d;}
+function speakLine(file,label,text,done){
+  var line=addLine("sofia",label,""),span=line.querySelector("span"),words=text.split(" ");
+  span.innerHTML=words.map(function(w){return '<span class="pending">'+escapeHtml(w)+"</span>"}).join(" ");
+  var spans=span.querySelectorAll("span"),finished=false;
+  function reveal(k){spans.forEach(function(s,i){s.classList.toggle("pending",i>=k)})}
+  function finish(){if(finished)return;finished=true;reveal(words.length);
+    ringStage.classList.remove("playing");audio.removeEventListener("timeupdate",onTime);
+    audio.removeEventListener("ended",finish);if(done)done()}
+  function onTime(){if(audio.duration&&isFinite(audio.duration))
+    reveal(Math.max(1,Math.ceil(words.length*clamp(audio.currentTime/audio.duration,0,1))))}
+  audio.src=file;audio.currentTime=0;
+  audio.addEventListener("timeupdate",onTime);audio.addEventListener("ended",finish);
+  ringStage.classList.add("playing");
+  var pr=audio.play();
+  if(pr&&pr.catch)pr.catch(function(){ /* sin audio: la transcripción avanza igual */
+    var i=0,iv=setInterval(function(){i++;reveal(i);if(i>=words.length){clearInterval(iv);finish()}},RM?60:260);});
+  setTimeout(function(){if(!finished&&audio.paused&&audio.currentTime===0){/* respaldo */}},4000);
+}
+function resetPlay(){
+  audio.pause();ringStage.classList.remove("ringing","playing");
+  $("#transcript").innerHTML="";$("#cal-drop").classList.remove("show");
+  $("#cal-empty").classList.remove("hide");
+  $$("#play-phrases .phrase").forEach(function(b){b.disabled=true;b.classList.remove("on")});
+  $("#btn-answer-play").disabled=true;$("#btn-ring").style.display="";
+  $("#btn-replay").style.display="none";
+  setRing("Demostración lista","Selecciona «Iniciar la llamada» para comenzar.");
+}
+$$("#play-biz .choice").forEach(function(b){b.onclick=function(){
+  $$("#play-biz .choice").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");playBiz=b.dataset.biz;resetPlay();}});
+$("#btn-ring").onclick=function(){
+  resetPlay();$("#btn-ring").style.display="none";
+  ringStage.classList.add("ringing");
+  setRing("☎ Llamada entrante","La línea de tu negocio está sonando.");
+  setTimeout(function(){$("#btn-answer-play").disabled=false;
+    setRing("☎ Está sonando","Selecciona el botón para contestar como tu cliente.");},RM?250:1400);};
+$("#btn-answer-play").onclick=function(){
+  this.disabled=true;ringStage.classList.remove("ringing");
+  setRing("Sofia contestó la llamada","Escucha el saludo que recibiría tu cliente.");
+  speakLine(GREET[playBiz].file,"SOFIA · TU RECEPCIONISTA",GREET[playBiz].text,function(){
+    setRing("Turno del cliente","Selecciona una de las preguntas disponibles.");
+    $$("#play-phrases .phrase").forEach(function(b){b.disabled=false});});};
+$$("#play-phrases .phrase").forEach(function(b){b.onclick=function(){
+  var intent=b.dataset.intent;
+  $$("#play-phrases .phrase").forEach(function(x){x.disabled=true;x.classList.toggle("on",x===b)});
+  addLine("client","TÚ · EL CLIENTE",RESP[intent].client);
+  setRing("Sofia está respondiendo","La transcripción aparece en vivo.");
+  speakLine(RESP[intent].file,"SOFIA",RESP[intent].text,function(){
+    var drop=$("#cal-drop");
+    if(intent==="cita"){drop.innerHTML="✓ Jueves · 10:00 a. m. — Cita agendada<small>Confirmación enviada al cliente por mensaje.</small>"}
+    else if(intent==="horario"){drop.innerHTML="✓ Jueves · 10:00 a. m. — Cita ofrecida y agendada<small>Sofia respondió el horario y convirtió la pregunta en una cita.</small>"}
+    else{drop.innerHTML="✓ Próximo paso anotado en tu calendario<small>Sofia explicó sin inventar precios y dejó el seguimiento listo para ti.</small>"}
+    $("#cal-empty").classList.add("hide");drop.classList.add("show");
+    setRing("Llamada completada","La solicitud quedó atendida y registrada en el calendario.");
+    $("#btn-replay").style.display="";});};});
+$("#btn-replay").onclick=resetPlay;
+
+/* ============ 2 · HORA PICO ============ */
+function buildChips(id){var c=$(id);for(var i=1;i<=10;i++){var d=document.createElement("div");
+  d.className="call-chip";d.textContent="☎ "+i;c.appendChild(d)}}
+buildChips("#chips-human");buildChips("#chips-sofia");
+var peakRunning=false;
+$("#btn-peak").onclick=function(){
+  if(peakRunning)return;peakRunning=true;
+  var btn=this;btn.disabled=true;btn.textContent="Simulando las 10 llamadas…";
+  var human=$$("#chips-human .call-chip"),sofia=$$("#chips-sofia .call-chip");
+  human.concat(sofia).forEach(function(c){c.className="call-chip"});
+  $("#peak-human").textContent="0";$("#peak-sofia").textContent="0";
+  $("#peak-human-lost").textContent="—";$("#peak-sofia-lost").textContent="—";
+  $("#peak-verdict").textContent="";
+  var step=RM?0:150;
+  for(var i=0;i<10;i++)(function(i){
+    setTimeout(function(){
+      human[i].classList.add("in");sofia[i].classList.add("in");
+      setTimeout(function(){
+        if(i===0){human[i].classList.add("ok");human[i].textContent="✓ 1"}
+        else{human[i].classList.add("lost");human[i].textContent="✕ "+(i+1)}
+        sofia[i].classList.add("ok");sofia[i].textContent="✓ "+(i+1);
+        $("#peak-human").textContent="1";
+        $("#peak-sofia").textContent=String(i+1);
+        if(i===9){
+          $("#peak-human-lost").textContent="9 no pudieron ser atendidas al mismo tiempo";
+          $("#peak-sofia-lost").textContent="Las 10 fueron atendidas";
+          $("#peak-verdict").innerHTML="Resultado: una persona atiende <em>1 de 10</em> al mismo tiempo. Sofia atiende <em>las 10</em>.";
+          btn.disabled=false;btn.textContent="↻ Repetir la simulación";peakRunning=false;
+        }
+      },RM?0:340);
+    },i*step);
+  })(i);
+};
+
+/* ============ 3 · CALCULADORA: contador en vivo + recomendación ============ */
+function currentLoss(){return (+$("#r-missed").value)*4.33*((+$("#r-rate").value)/100)*(+$("#r-value").value)}
+function recommendedPlan(){
+  var total=+$("#r-total").value;
+  for(var i=0;i<plans.length;i++){
+    var cap=plans[i].cap;
+    if(total<=cap)return{plan:plans[i],idx:i,cap:cap};}
+  return{plan:plans[plans.length-1],idx:plans.length-1,cap:2000};}
+function updateReco(){
+  $("#o-total").textContent=(+$("#r-total").value).toLocaleString("en-US");
+  var r=recommendedPlan(),pl=r.plan,val=+$("#r-value").value,loss=currentLoss();
+  $("#reco-name").textContent=pl.n+" · $"+pl.p.toLocaleString("en-US")+"/mes";
+  var need=Math.max(1,Math.ceil(pl.p/val));
+  $("#reco-text").textContent="Cubre hasta "+r.cap.toLocaleString("en-US")+" llamadas al mes. Primer pago $"+
+    (pl.p+500).toLocaleString("en-US")+" (incluye la configuración inicial de $500); desde el segundo mes, $"+
+    pl.p.toLocaleString("en-US")+"/mes. Con recuperar "+need+(need===1?" cliente":" clientes")+" de "+money(val)+
+    " al mes, el plan se paga solo"+(loss>pl.p?" — y hoy estás dejando ir "+money(loss)+" al mes.":".");
+  var cta=$("#reco-cta");cta.href=pl.url;cta.textContent="Activar el plan "+pl.n+" →";
+  $$("#plan-grid .plan").forEach(function(card,i){card.classList.toggle("recommended",i===r.idx)});
+}
+["r-missed","r-value","r-rate","r-total"].forEach(function(id){
+  $("#"+id).addEventListener("input",updateReco);});
+/* contador de dinero perdido mientras lees */
+var tickAccum=0,tickVisible=false,tickLast=Date.now();
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){tickVisible=es[0].isIntersecting;tickLast=Date.now()},
+    {threshold:.15}).observe($("#perdida"));}
+setInterval(function(){
+  var now=Date.now();
+  if(tickVisible){tickAccum+=currentLoss()/(30*24*3600)*((now-tickLast)/1000);
+    $("#tick-num").textContent="$"+tickAccum.toFixed(2);}
+  tickLast=now;},120);
+
+updateReco();
+
+/* ============ 4 · CTA FIJO MÓVIL QUE CAMBIA POR SECCIÓN ============ */
+var CTA_MAP=[
+ ["resumen","Ver planes desde $440/mes →","#planes"],
+ ["jugable","Ver planes y precios →","#planes"],
+ ["hora-pico","Activar capacidad para 10 llamadas →","#planes"],
+ ["perdida","Ver el plan recomendado →","#planes"],
+ ["preguntas","Ver planes y activar →","#planes"]];
+var ctaTick=false;
+function updateStickyCta(){
+  ctaTick=false;
+  var bar=$("#sticky-cta"),link=$("#sticky-cta-link"),vh=innerHeight;
+  var journeyEnd=journey.offsetTop+journey.offsetHeight;
+  var planes=$("#planes").getBoundingClientRect();
+  var inPlanes=planes.top<vh*.55&&planes.bottom>vh*.35;
+  /* en celular el CTA fijo no tapa la entrada ni las escenas de la app:
+     aparece recién en la llamada jugable y se retira en el cierre */
+  var jug=$("#jugable").getBoundingClientRect(),fin=$(".final").getBoundingClientRect();
+  if(scrollY<journeyEnd-vh*.65||inPlanes||jug.top>vh*.6||fin.top<vh*.78){bar.classList.add("hide");return}
+  bar.classList.remove("hide");
+  var current=CTA_MAP[CTA_MAP.length-1];
+  CTA_MAP.forEach(function(m){var el=document.getElementById(m[0]);
+    if(el&&el.getBoundingClientRect().top<=vh*.55)current=m;});
+  link.textContent=current[1];
+  link.href=current[2];
+}
+addEventListener("scroll",function(){
+  if(!ctaTick){ctaTick=true;requestAnimationFrame(updateStickyCta)}},{passive:true});
+addEventListener("resize",updateStickyCta);
+updateStickyCta();
+
+/* ============ LAPTOP: sección activa en la barra y puntos laterales ============ */
+(function(){
+  var sideNav=$("#side-nav"),dots=$$("#side-nav a"),navLinks=$$(".top nav a:not(.cta)");
+  var ids=dots.map(function(d){return d.dataset.sec});
+  function mark(id){
+    dots.forEach(function(d){d.classList.toggle("on",d.dataset.sec===id)});
+    navLinks.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id)});}
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting)mark(en.target.id)});},
+      {rootMargin:"-42% 0px -52% 0px"});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});}
+  var tick=false;
+  function toggleSide(){tick=false;
+    sideNav.classList.toggle("show",
+      scrollY>journey.offsetTop+journey.offsetHeight-innerHeight-6);}
+  addEventListener("scroll",function(){
+    if(!tick){tick=true;requestAnimationFrame(toggleSide)}},{passive:true});
+  toggleSide();
+})();
+
+/* ============ CONTACTO: abrir la app de Gmail (no la app de correo) ============
+   En el celular se intenta primero la app de Gmail; si no está instalada,
+   se abre Gmail en el navegador. En computadora, Gmail web en pestaña nueva. */
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a[href]"):null;
+  if(!a)return;
+  var href=a.href||"";
+  if(href.indexOf("https://mail.google.com/mail/")!==0)return;
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||
+    (navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/i.test(ua);
+  if(!isIOS&&!isAndroid)return; /* computadora: Gmail web (pestaña nueva) */
+  e.preventDefault();
+  var q={};
+  href.split("?")[1].split("&").forEach(function(part){
+    var i=part.indexOf("=");if(i>0)q[part.slice(0,i)]=decodeURIComponent(part.slice(i+1).replace(/\+/g," "));});
+  var to=q.to||"tuserviciospr@gmail.com",su=q.su||q.subject||"",body=q.body||"";
+  if(isIOS){
+    var opened=false;
+    var onHide=function(){opened=true;};
+    document.addEventListener("visibilitychange",onHide);
+    addEventListener("pagehide",onHide);
+    location.href="googlegmail:///co?to="+encodeURIComponent(to)+
+      (su?"&subject="+encodeURIComponent(su):"")+
+      (body?"&body="+encodeURIComponent(body):"");
+    setTimeout(function(){
+      document.removeEventListener("visibilitychange",onHide);
+      removeEventListener("pagehide",onHide);
+      if(!opened&&!document.hidden)location.href=href; /* sin la app: Gmail web */
+    },1400);
+  }else{
+    location.href="intent:mailto:"+encodeURIComponent(to)+
+      "?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(body)+
+      "#Intent;scheme=mailto;package=com.google.android.gm;"+
+      "S.browser_fallback_url="+encodeURIComponent(href)+";end";
+  }
+});
+</script>
+<script>
+(function(){
+  var t = document.getElementById('transcript');
+  if(!t || !window.MutationObserver) return;
+  function mark(node){
+    if(node.nodeType!==1) return;
+    var prev = t.querySelector('.speaking');
+    if(prev && prev!==node) prev.classList.remove('speaking');
+    node.classList.add('speaking');
+  }
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){ m.addedNodes.forEach(mark); });
+  }).observe(t,{childList:true});
+})();
+</script>
+</body>
+</html>
